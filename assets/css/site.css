@@ -354,6 +354,22 @@ blockquote{margin:1.4em 0;padding:.4em 1.1em;border-left:2px solid var(--accent)
 .filters input[type=search]{min-width:220px}
 .models-table{display:table;min-width:900px;font-size:.9rem}
 .prose:has(.models){max-width:none}
+/* #1541 models browser: search, per-task tabs (restyled for #1544) */
+.m-search{flex:1 1 100%;display:flex;flex-direction:column;gap:6px}
+.filters .m-search input[type=search]{width:100%;max-width:640px;padding:13px 16px;font-size:1.05rem;border-radius:var(--r-lg)}
+kbd{font-family:var(--mono);font-size:.8em;padding:1px 6px;border:1px solid var(--border);border-bottom-width:2px;border-radius:var(--sl-radius-tag);background:var(--surface)}
+.m-tabs[hidden]{display:none}
+.m-tabs{display:flex;flex-wrap:wrap;gap:0;margin:24px 0 0;border-bottom:1px solid var(--hair)}
+.m-tabs [role=tab]{font:inherit;font-size:.9rem;padding:10px 14px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:var(--text2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.m-tabs [role=tab]:hover{color:var(--text);background:var(--hover)}
+.m-tabs [role=tab][aria-selected=true]{color:var(--text);border-bottom-color:var(--accent);background:linear-gradient(0deg,var(--soft),transparent)}
+.m-tabs .m-n{font:var(--sl-font-size-caption) var(--mono);font-variant-numeric:tabular-nums;color:var(--muted)}
+.m-tabs [aria-selected=true] .m-n{color:var(--accent-text)}
+.m-tabs .m-none:not([aria-selected=true]){color:var(--muted)}
+.m-status{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.linkish{font:inherit;background:none;border:0;padding:0;color:var(--accent-text);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.m-one-kind .m-kind{display:none}
+@media(max-width:700px){.m-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.m-tabs [role=tab]{flex:none}}
 
 /* ---------- benchmarks ---------- */
 :root{--e-sl:#7C5CFF;--e-sl2:#A996FF;--e-llcuda:#8A91A1;--e-llvk:#B4BAC8;--e-vllm:#1798BD;--e-onnx:#D97706;--e-trt:#6B7385;--e-pt:#DB2777;--e-other:#DB2777}

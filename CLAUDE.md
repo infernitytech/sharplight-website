@@ -42,6 +42,9 @@ Jekyll 4 site, published with GitHub Pages; the repository is public, so only pu
   strip), `.fig` (figure with crop marks), `.cta-band`, `.faq`, `.steps`, `.diagram` (`.dia-wide` desktop SVG, `.dia-tall`
   under 700 px). `prose > h2` are numbered too. Hero art: `_includes/prism.html` (one beam -> one ray per backend; params
   `beam`, `rays="Name|sub,..."`).
+- Models page (`models.md`): `_includes/models-browser.html` renders every catalog entry as a table row at build time;
+  `assets/js/models.js` adds the per-task tabs (one per `_data/kinds.yml` kind with entries; the hidden task `<select>`
+  stays the no-JS fallback and the state), the word-AND search over each row's `data-q`, and keeps `?kind=&q=…` in the URL.
 - Benchmark numbers are never typed into pages. `_includes/benchmark-proof.html` shows the teaser (`benchmark-teaser.html`,
   data synced from the engine repo) and falls back to a sentence without numbers when `_data/bench/llm.json` is missing.
 - Claims: "one of the fastest inference engines we measured", always naming the comparison and linking /benchmarks/;
