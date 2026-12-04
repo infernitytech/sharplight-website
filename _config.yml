@@ -1,6 +1,6 @@
 title: Sharplight
-tagline: Run every AI model on .NET
-description: Sharplight is an open-source .NET inference engine for language, vision, speech and image models, with a desktop app (Sharplight Studio) and an enterprise server.
+tagline: One of the fastest inference engines, native to .NET
+description: Sharplight is an open-source .NET inference engine for language, speech, vision, image and video models on CUDA, Vulkan, Metal and CPU, with a free desktop app (Sharplight Studio) and an enterprise server (Sharplight Server).
 # Temporary project-pages URL. For go-live switch to: url: https://sharplight.dev, baseurl: "" (see README).
 url: https://infernitytech.github.io
 baseurl: /sharplight-website
@@ -15,9 +15,10 @@ kramdown:
   input: GFM
   syntax_highlighter: rouge
   auto_ids: true
+# Social card for every page (jekyll-seo-tag writes og:image / twitter:image and the large-image card from it).
 defaults:
   - scope: { path: "" }
-    values: { layout: page }
+    values: { layout: page, image: /assets/img/social-card.png }
   - scope: { path: "docs" }
     values: { layout: doc }
-exclude: [Gemfile, Gemfile.lock, README.md, scripts, vendor, _strategy]
+exclude: [Gemfile, Gemfile.lock, README.md, CLAUDE.md, scripts, vendor, _strategy, .bundle]

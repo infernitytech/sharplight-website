@@ -47,6 +47,9 @@ Each page keeps its presets, run history and output files.
 The load panel shows how a model will be placed: on one GPU, split over several, or partly on the CPU. Several models
 can be resident at once.
 
+On NVIDIA GPUs Studio can run a model on Vulkan (the default) or CUDA: Settings > Engine > Compute devices has a
+provider per GPU (*Automatic*, *Vulkan*, *CUDA*). See [hardware]({{ '/docs/hardware/' | relative_url }}#choosing-between-cuda-and-vulkan).
+
 **Reduced precision** (off by default) enables faster half-precision paths; the default keeps near-f32 accuracy.
 
 ## Local API server

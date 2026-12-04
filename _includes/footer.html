@@ -1,12 +1,14 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-cols">
-      <div><strong>Products</strong><a href="{{ '/studio/' | relative_url }}">Sharplight Studio</a><a href="{{ '/download/' | relative_url }}">Download</a><a href="{{ '/models/' | relative_url }}">Models</a></div>
-      <div><strong>Developers</strong><a href="{{ '/developers/' | relative_url }}">Quick start</a><a href="{{ '/docs/' | relative_url }}">Documentation</a><a href="{{ '/benchmarks/technical/' | relative_url }}">Benchmarks</a><a href="https://www.nuget.org/packages/Sharplight">NuGet packages</a></div>
+      <div class="foot-brand"><a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/img/icon.png' | relative_url }}" alt="" width="24" height="24" loading="lazy"><span>Sharplight</span></a>
+        <p class="small muted">{{ site.tagline }}. Open source, MIT licensed.</p></div>
+      <div><strong>Products</strong><a href="{{ '/developers/' | relative_url }}">Sharplight engine</a><a href="{{ '/studio/' | relative_url }}">Sharplight Studio</a><a href="{{ '/enterprise/' | relative_url }}">Sharplight Server</a><a href="{{ '/download/' | relative_url }}">Download</a></div>
+      <div><strong>Developers</strong><a href="{{ '/developers/' | relative_url }}">Quick start</a><a href="{{ '/docs/' | relative_url }}">Documentation</a><a href="{{ '/models/' | relative_url }}">Models</a><a href="{{ '/benchmarks/' | relative_url }}">Benchmarks</a><a href="https://www.nuget.org/packages/Sharplight">NuGet packages</a></div>
       <div><strong>Project</strong><a href="{{ '/open-source/' | relative_url }}">Open source and license</a><a href="{{ site.github_repo }}">GitHub</a><a href="{{ site.github_repo }}/issues">Report an issue</a></div>
       <div><strong>Company</strong><a href="{{ '/enterprise/' | relative_url }}">Enterprise</a><a href="mailto:{{ site.contact_email }}?subject=Enterprise">Talk to us</a><a href="{{ '/imprint/' | relative_url }}">Imprint</a><a href="{{ '/privacy/' | relative_url }}">Privacy</a></div>
     </div>
-    <p class="legal">Sharplight and Sharplight Studio are MIT licensed. Sharplight Server is a separate commercial product in development.<br>
+    <p class="legal">Sharplight and Sharplight Studio are MIT licensed. Sharplight Server is a separate commercial product in early access.<br>
       © {{ 'now' | date: '%Y' }} Infernity Technologies GmbH · <a href="{{ '/imprint/' | relative_url }}">Imprint</a> · <a href="{{ '/privacy/' | relative_url }}">Privacy</a></p>
   </div>
 </footer>

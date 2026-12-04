@@ -10,7 +10,8 @@ permalink: /docs/concepts/
 - **Importers** (`Sharplight.Import.*`, one assembly per format) read a model format into one canonical model source.
 - **The core** (`Sharplight.Core`) turns a model source into compute graphs, optimizes them, and provides the task layer
   and the `.slm` package format. It knows no file format.
-- **Execution providers** compile and run the graphs: `Sharplight.Vulkan` for GPUs, `Sharplight.Cpu` for CPUs.
+- **Execution providers** compile and run the graphs: `Sharplight.Vulkan` for GPUs, `Sharplight.Cuda` for NVIDIA
+  GPUs, `Sharplight.Metal` for Apple GPUs (preview), `Sharplight.Cpu` for CPUs.
 
 Every model kind becomes graphs, weights and a description of its components, so all kinds share one load path and one
 optimization pipeline.
