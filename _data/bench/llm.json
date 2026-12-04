@@ -106,7 +106,9 @@
        "scenarios": {
         "fastest": 12,
         "total": 12
-       }
+       },
+       "width": 1036,
+       "height": 612
       },
       {
        "title": "Gemma 4 E4B-it 4-bit: Reading the prompt",
@@ -194,7 +196,9 @@
        "scenarios": {
         "fastest": 12,
         "total": 12
-       }
+       },
+       "width": 1036,
+       "height": 612
       }
      ]
     },
@@ -289,7 +293,9 @@
        "scenarios": {
         "fastest": 12,
         "total": 12
-       }
+       },
+       "width": 1036,
+       "height": 612
       },
       {
        "title": "Gemma 4 E4B-it 8-bit: Reading the prompt",
@@ -377,7 +383,9 @@
        "scenarios": {
         "fastest": 12,
         "total": 12
-       }
+       },
+       "width": 1036,
+       "height": 612
       }
      ]
     },
@@ -472,7 +480,9 @@
        "scenarios": {
         "fastest": 12,
         "total": 12
-       }
+       },
+       "width": 1036,
+       "height": 612
       },
       {
        "title": "Gemma 4 E4B-it NVFP4 (4-bit floating point): Reading the prompt",
@@ -560,7 +570,9 @@
        "scenarios": {
         "fastest": 11,
         "total": 12
-       }
+       },
+       "width": 1036,
+       "height": 612
       }
      ]
     }
@@ -699,7 +711,9 @@
        "scenarios": {
         "fastest": 8,
         "total": 8
-       }
+       },
+       "width": 1036,
+       "height": 612
       },
       {
        "title": "Qwen3.8-27B (dense) 4-bit: Reading the prompt",
@@ -763,7 +777,9 @@
        "scenarios": {
         "fastest": 4,
         "total": 8
-       }
+       },
+       "width": 1036,
+       "height": 612
       }
      ]
     },
@@ -834,7 +850,9 @@
        "scenarios": {
         "fastest": 8,
         "total": 8
-       }
+       },
+       "width": 1036,
+       "height": 612
       },
       {
        "title": "Qwen3.8-27B (dense) 8-bit: Reading the prompt",
@@ -898,7 +916,9 @@
        "scenarios": {
         "fastest": 8,
         "total": 8
-       }
+       },
+       "width": 1036,
+       "height": 612
       }
      ]
     },
@@ -969,7 +989,9 @@
        "scenarios": {
         "fastest": 8,
         "total": 8
-       }
+       },
+       "width": 1036,
+       "height": 612
       },
       {
        "title": "Qwen3.8-27B (dense) NVFP4 (4-bit floating point): Reading the prompt",
@@ -1033,7 +1055,9 @@
        "scenarios": {
         "fastest": 5,
         "total": 8
-       }
+       },
+       "width": 1036,
+       "height": 612
       }
      ]
     }

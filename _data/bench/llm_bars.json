@@ -59,33 +59,13 @@
          "behind_pct": 0
         }
        ],
-       "same_file": [
-        {
-         "sharplight": "",
-         "engine": "llama.cpp",
-         "other": "",
-         "same": true,
-         "backends": [
-          "CUDA (RTX PRO 6000)",
-          "Vulkan (RTX PRO 6000)",
-          "Metal (Apple M6)"
-         ]
-        },
-        {
-         "sharplight": "",
-         "engine": "vLLM",
-         "other": "",
-         "same": true,
-         "backends": [
-          "CUDA (RTX PRO 6000)",
-          "Metal (Apple M6)"
-         ]
-        }
-       ],
+       "same_file": [],
        "scenarios": {
         "fastest": 12,
         "total": 12
-       }
+       },
+       "width": 996,
+       "height": 792
       },
       {
        "title": "Gemma 4 E4B-it 4-bit: Reading the prompt",
@@ -127,33 +107,13 @@
          "behind_pct": 0
         }
        ],
-       "same_file": [
-        {
-         "sharplight": "",
-         "engine": "llama.cpp",
-         "other": "",
-         "same": true,
-         "backends": [
-          "CUDA (RTX PRO 6000)",
-          "Vulkan (RTX PRO 6000)",
-          "Metal (Apple M6)"
-         ]
-        },
-        {
-         "sharplight": "",
-         "engine": "vLLM",
-         "other": "",
-         "same": true,
-         "backends": [
-          "CUDA (RTX PRO 6000)",
-          "Metal (Apple M6)"
-         ]
-        }
-       ],
+       "same_file": [],
        "scenarios": {
         "fastest": 12,
         "total": 12
-       }
+       },
+       "width": 996,
+       "height": 792
       }
      ]
     },
@@ -202,33 +162,13 @@
          "behind_pct": 0
         }
        ],
-       "same_file": [
-        {
-         "sharplight": "",
-         "engine": "llama.cpp",
-         "other": "",
-         "same": true,
-         "backends": [
-          "CUDA (RTX PRO 6000)",
-          "Vulkan (RTX PRO 6000)",
-          "Metal (Apple M6)"
-         ]
-        },
-        {
-         "sharplight": "",
-         "engine": "vLLM",
-         "other": "",
-         "same": true,
-         "backends": [
-          "CUDA (RTX PRO 6000)",
-          "Metal (Apple M6)"
-         ]
-        }
-       ],
+       "same_file": [],
        "scenarios": {
         "fastest": 12,
         "total": 12
-       }
+       },
+       "width": 996,
+       "height": 792
       },
       {
        "title": "Gemma 4 E4B-it 8-bit: Reading the prompt",
@@ -270,33 +210,13 @@
          "behind_pct": 0
         }
        ],
-       "same_file": [
-        {
-         "sharplight": "",
-         "engine": "llama.cpp",
-         "other": "",
-         "same": true,
-         "backends": [
-          "CUDA (RTX PRO 6000)",
-          "Vulkan (RTX PRO 6000)",
-          "Metal (Apple M6)"
-         ]
-        },
-        {
-         "sharplight": "",
-         "engine": "vLLM",
-         "other": "",
-         "same": true,
-         "backends": [
-          "CUDA (RTX PRO 6000)",
-          "Metal (Apple M6)"
-         ]
-        }
-       ],
+       "same_file": [],
        "scenarios": {
         "fastest": 12,
         "total": 12
-       }
+       },
+       "width": 996,
+       "height": 792
       }
      ]
     },
@@ -345,33 +265,13 @@
          "behind_pct": 0
         }
        ],
-       "same_file": [
-        {
-         "sharplight": "",
-         "engine": "llama.cpp",
-         "other": "",
-         "same": true,
-         "backends": [
-          "CUDA (RTX PRO 6000)",
-          "Vulkan (RTX PRO 6000)",
-          "Metal (Apple M6)"
-         ]
-        },
-        {
-         "sharplight": "",
-         "engine": "vLLM",
-         "other": "",
-         "same": true,
-         "backends": [
-          "CUDA (RTX PRO 6000)",
-          "Metal (Apple M6)"
-         ]
-        }
-       ],
+       "same_file": [],
        "scenarios": {
         "fastest": 12,
         "total": 12
-       }
+       },
+       "width": 996,
+       "height": 792
       },
       {
        "title": "Gemma 4 E4B-it NVFP4 (4-bit floating point): Reading the prompt",
@@ -413,33 +313,13 @@
          "behind_pct": 2
         }
        ],
-       "same_file": [
-        {
-         "sharplight": "",
-         "engine": "llama.cpp",
-         "other": "",
-         "same": true,
-         "backends": [
-          "CUDA (RTX PRO 6000)",
-          "Vulkan (RTX PRO 6000)",
-          "Metal (Apple M6)"
-         ]
-        },
-        {
-         "sharplight": "",
-         "engine": "vLLM",
-         "other": "",
-         "same": true,
-         "backends": [
-          "CUDA (RTX PRO 6000)",
-          "Metal (Apple M6)"
-         ]
-        }
-       ],
+       "same_file": [],
        "scenarios": {
         "fastest": 11,
         "total": 12
-       }
+       },
+       "width": 996,
+       "height": 792
       }
      ]
     }
@@ -541,31 +421,13 @@
          "behind_pct": 0
         }
        ],
-       "same_file": [
-        {
-         "sharplight": "",
-         "engine": "llama.cpp",
-         "other": "",
-         "same": true,
-         "backends": [
-          "CUDA (RTX PRO 6000)",
-          "Vulkan (RTX PRO 6000)"
-         ]
-        },
-        {
-         "sharplight": "",
-         "engine": "vLLM",
-         "other": "",
-         "same": true,
-         "backends": [
-          "CUDA (RTX PRO 6000)"
-         ]
-        }
-       ],
+       "same_file": [],
        "scenarios": {
         "fastest": 8,
         "total": 8
-       }
+       },
+       "width": 996,
+       "height": 712
       },
       {
        "title": "Qwen3.8-27B (dense) 4-bit: Reading the prompt",
@@ -605,31 +467,13 @@
          "behind_pct": 4
         }
        ],
-       "same_file": [
-        {
-         "sharplight": "",
-         "engine": "llama.cpp",
-         "other": "",
-         "same": true,
-         "backends": [
-          "CUDA (RTX PRO 6000)",
-          "Vulkan (RTX PRO 6000)"
-         ]
-        },
-        {
-         "sharplight": "",
-         "engine": "vLLM",
-         "other": "",
-         "same": true,
-         "backends": [
-          "CUDA (RTX PRO 6000)"
-         ]
-        }
-       ],
+       "same_file": [],
        "scenarios": {
         "fastest": 4,
         "total": 8
-       }
+       },
+       "width": 996,
+       "height": 712
       }
      ]
     },
@@ -676,31 +520,13 @@
          "behind_pct": 0
         }
        ],
-       "same_file": [
-        {
-         "sharplight": "",
-         "engine": "llama.cpp",
-         "other": "",
-         "same": true,
-         "backends": [
-          "CUDA (RTX PRO 6000)",
-          "Vulkan (RTX PRO 6000)"
-         ]
-        },
-        {
-         "sharplight": "",
-         "engine": "vLLM",
-         "other": "",
-         "same": true,
-         "backends": [
-          "CUDA (RTX PRO 6000)"
-         ]
-        }
-       ],
+       "same_file": [],
        "scenarios": {
         "fastest": 8,
         "total": 8
-       }
+       },
+       "width": 996,
+       "height": 712
       },
       {
        "title": "Qwen3.8-27B (dense) 8-bit: Reading the prompt",
@@ -740,31 +566,13 @@
          "behind_pct": 0
         }
        ],
-       "same_file": [
-        {
-         "sharplight": "",
-         "engine": "llama.cpp",
-         "other": "",
-         "same": true,
-         "backends": [
-          "CUDA (RTX PRO 6000)",
-          "Vulkan (RTX PRO 6000)"
-         ]
-        },
-        {
-         "sharplight": "",
-         "engine": "vLLM",
-         "other": "",
-         "same": true,
-         "backends": [
-          "CUDA (RTX PRO 6000)"
-         ]
-        }
-       ],
+       "same_file": [],
        "scenarios": {
         "fastest": 8,
         "total": 8
-       }
+       },
+       "width": 996,
+       "height": 712
       }
      ]
     },
@@ -811,31 +619,13 @@
          "behind_pct": 0
         }
        ],
-       "same_file": [
-        {
-         "sharplight": "",
-         "engine": "llama.cpp",
-         "other": "",
-         "same": true,
-         "backends": [
-          "CUDA (RTX PRO 6000)",
-          "Vulkan (RTX PRO 6000)"
-         ]
-        },
-        {
-         "sharplight": "",
-         "engine": "vLLM",
-         "other": "",
-         "same": true,
-         "backends": [
-          "CUDA (RTX PRO 6000)"
-         ]
-        }
-       ],
+       "same_file": [],
        "scenarios": {
         "fastest": 8,
         "total": 8
-       }
+       },
+       "width": 996,
+       "height": 712
       },
       {
        "title": "Qwen3.8-27B (dense) NVFP4 (4-bit floating point): Reading the prompt",
@@ -875,31 +665,13 @@
          "behind_pct": 6
         }
        ],
-       "same_file": [
-        {
-         "sharplight": "",
-         "engine": "llama.cpp",
-         "other": "",
-         "same": true,
-         "backends": [
-          "CUDA (RTX PRO 6000)",
-          "Vulkan (RTX PRO 6000)"
-         ]
-        },
-        {
-         "sharplight": "",
-         "engine": "vLLM",
-         "other": "",
-         "same": true,
-         "backends": [
-          "CUDA (RTX PRO 6000)"
-         ]
-        }
-       ],
+       "same_file": [],
        "scenarios": {
         "fastest": 5,
         "total": 8
-       }
+       },
+       "width": 996,
+       "height": 712
       }
      ]
     }

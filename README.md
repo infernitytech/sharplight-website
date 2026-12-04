@@ -28,8 +28,8 @@ changes. Report keys:
 
 | key | engine report | shown |
 |---|---|---|
-| `llm` | #1392 same-file line charts (Gemma 4 E4B, Qwen3.8-27B; CUDA / Vulkan / Metal) | /benchmarks/, /benchmarks/technical/, claim + tiles |
-| `llm_bars` | #1444, the same numbers as bar charts | the teaser chart |
+| `llm` | #1392 same-file report (Gemma 4 E4B, Qwen3.8-27B; CUDA / Vulkan / Metal); its line charts are not shown | claim, tiles, same-file summary and the per-file tables on /benchmarks/technical/ |
+| `llm_bars` | #1444, the same numbers as bar charts | every chart: /benchmarks/, /benchmarks/technical/ (with its numbers tables), the teaser |
 | `serving` | #1452 many requests at once (not published yet) | section "Many requests at once", once the file exists |
 | `vit` | #1491 vision transformers / ONNX (not published yet) | section "Vision models (ONNX)", once the file exists |
 

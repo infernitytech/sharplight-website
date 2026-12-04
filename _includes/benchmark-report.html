@@ -1,6 +1,6 @@
 {%- comment -%}All models and charts of one synced report (_data/bench/<key>.json).
 Parameters: report; table (numbers under each chart); collapse (true: only the first chart group of a model is open,
-the rest sit in a "More charts" fold); h (heading level of the model, default 2); prefix (id prefix).{%- endcomment -%}
+the rest sit in a "More charts" fold); files (per-file report for a second table, see benchmark-figure.html); h (heading level of the model, default 2); prefix (id prefix).{%- endcomment -%}
 {%- assign r = include.report -%}{%- assign h = include.h | default: 2 -%}{%- assign h2 = h | plus: 1 -%}
 {%- for m in r.models %}
 <section class="bench-model" id="{{ include.prefix }}{{ m.id }}">
@@ -17,7 +17,7 @@ the rest sit in a "More charts" fold); h (heading level of the model, default 2)
 <h{{ h2 }} id="{{ include.prefix }}{{ g.id }}">{{ g.name }}</h{{ h2 }}>
 {%- endif %}
 {%- for c in g.charts %}
-{% include benchmark-figure.html chart=c model=m report=r table=include.table prefix=include.prefix %}
+{% include benchmark-figure.html chart=c model=m report=r table=include.table files=include.files prefix=include.prefix %}
 {%- endfor %}
 {%- for n in g.notes %}
 <p class="bench-note">{{ n | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>

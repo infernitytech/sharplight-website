@@ -10,6 +10,7 @@ permalink: /benchmarks/
 ---
 <link rel="stylesheet" href="{{ '/assets/benchmarks/benchmarks.css' | relative_url }}">
 {%- assign r = site.data.bench.llm %}
+{%- assign bars = site.data.bench.llm_bars | default: r %}
 
 {% include benchmark-claim.html link="#charts" %}
 
@@ -30,11 +31,12 @@ permalink: /benchmarks/
 
 <h2 id="charts">Charts</h2>
 
-Each chart shows tokens per second (higher is better) over the size of the context, one panel per backend and file
-format. Lines in the same panel ran the same file on the same GPU, so compare engines within a panel; backends ran on
-different hardware.
+Each chart shows tokens per second (longer bar = faster), one group of bars per context size: Sharplight, llama.cpp and
+vLLM on every backend, each engine at its fastest file of the bit width. Compare engines within one backend; backends
+ran on different hardware. The comparisons on the identical file are on the
+[technical page]({{ '/benchmarks/technical/' | relative_url }}).
 
-{% include benchmark-report.html report=r collapse=true h=3 %}
+{% include benchmark-report.html report=bars collapse=true h=3 %}
 
 {% if site.data.bench.serving %}
 <h2 id="many-requests">Many requests at once</h2>

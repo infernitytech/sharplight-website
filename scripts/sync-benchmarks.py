@@ -20,7 +20,8 @@ import argparse, json, pathlib, re, shutil, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GITHUB = "https://github.com/infernitytech/sharplight"
-# llm: same-file line charts (benchmarks pages); llm_bars: the same numbers as bar charts (home page teaser).
+# llm: same-file line charts (the claim, tiles and same-file tallies + per-file tables);
+# llm_bars: the same numbers as bar charts (every chart on the site: benchmarks pages and the home page teaser).
 DEFAULT_REPORTS = {"llm": "1392", "llm_bars": "1444", "serving": "1452", "vit": "1491"}
 PHASES = {"tg": "decode", "pp": "prefill"}
 
@@ -247,8 +248,9 @@ def parse_report(md_path, report_url, report_dir_url, assets_url):
                 for p in a["pairs"]:
                     k = (p["sharplight_file"], p["engine"], p["other_file"])
                     same.setdefault(k, []).append(p["backend"])
+                # Reports without a file column (the #1444 bars: each engine at its fastest file) have no same-file pairs.
                 c["same_file"] = [{"sharplight": s, "engine": e, "other": o, "same": s == o, "backends": b}
-                                  for (s, e, o), b in same.items()]
+                                  for (s, e, o), b in same.items() if s or o]
                 c["scenarios"] = scenario_tally(a["scenarios"])
         mdl["tally"] = tallies(m_pairs)
         mdl["scenarios"] = scenario_tally(m_scen)
@@ -304,6 +306,10 @@ def sync(engine, key, issue):
         if not src.exists():
             sys.exit(f"{key}: chart {f} is linked from the report but missing in {svg_dir.relative_to(engine)}")
         shutil.copyfile(src, out / f)
+    for c in (c for m in report["models"] for g in m["groups"] for c in g["charts"]):
+        head = (out / c["file"]).read_text(encoding="utf-8", errors="replace")[:2000]
+        wh = re.search(r'<svg\b[^>]*?\bwidth="(\d+)"[^>]*?\bheight="(\d+)"', head)
+        c["width"], c["height"] = (int(wh.group(1)), int(wh.group(2))) if wh else (None, None)
     report["key"] = key
     report["source"] = {"issue": issue, "commit": commit, "short": ref, "committed": committed, "url": report_url,
                         "path": f"docs/benchmarks/{issue}.md"}

@@ -11,6 +11,8 @@ Jekyll 4 site, published with GitHub Pages; the repository is public, so only pu
 - Benchmarks: `python3 scripts/sync-benchmarks.py` (engine checkout at `../sharplight`) copies the engine's benchmark
   reports (charts + numbers + source commit) into `assets/benchmarks/<key>/` and `_data/bench/<key>.json`; the pages
   (`benchmarks*.md`, `_includes/benchmark-*.html`) render only that data. Keys and refresh steps: README.md.
+- Charts are always the engine's bar charts (`llm_bars`, #1444 style), never the #1392 line charts; `llm` supplies only
+  the same-file claim / tiles / summary and the per-file tables (`files=` of `benchmark-report.html`).
 - Data: `scripts/sync-data.py` (catalog, Studio releases), `scripts/sync-icons.py` (icon set from the engine's
   `design/icons.json` into `_data/icons.json`; draw with `{% include icon.html name="bolt" %}`).
 

@@ -10,6 +10,7 @@ permalink: /benchmarks/technical/
 ---
 <link rel="stylesheet" href="{{ '/assets/benchmarks/benchmarks.css' | relative_url }}">
 {%- assign r = site.data.bench.llm %}
+{%- assign bars = site.data.bench.llm_bars | default: r %}
 {%- assign gh = "https://github.com/infernitytech/sharplight/blob/main" %}
 
 [← Overview]({{ '/benchmarks/' | relative_url }})
@@ -33,9 +34,12 @@ permalink: /benchmarks/technical/
   the same bit width.
 - Backends ran on different hardware. Compare engines within one backend, not backends with each other.
 - Every Sharplight row names the engine commit it was measured at. The charts and tables on this site are copied
-  unchanged from the engine report [#{{ r.source.issue }}]({{ r.source.url }}) (commit `{{ r.source.short }}`,
-  {{ r.source.committed }}) by `scripts/sync-benchmarks.py`. Nothing is typed in by hand.
-- The same numbers as bar charts, one per context size: [engine report #1444]({{ gh }}/docs/benchmarks/1444.md).
+  unchanged from the engine reports by `scripts/sync-benchmarks.py`: the bar charts and their numbers from
+  [#{{ bars.source.issue }}]({{ bars.source.url }}) (commit `{{ bars.source.short }}`, {{ bars.source.committed }}), the
+  per-file numbers and the same-file summary from [#{{ r.source.issue }}]({{ r.source.url }}) (commit
+  `{{ r.source.short }}`, {{ r.source.committed }}). Nothing is typed in by hand.
+- Each bar is one engine on one backend at its fastest file of the bit width. Under every chart, a second table lists
+  each file separately, so the same-file comparisons can be read off directly.
 - If a setting is unfair to another engine, [open an issue](https://github.com/infernitytech/sharplight/issues) and we
   re-measure.
 
@@ -57,7 +61,7 @@ the ratio is Sharplight's tokens per second divided by the other engine's on the
 </table>
 </div>
 
-{% include benchmark-report.html report=r table=true %}
+{% include benchmark-report.html report=bars table=true files=r %}
 
 {% if site.data.bench.serving %}
 <h2 id="many-requests">Many requests at once</h2>
