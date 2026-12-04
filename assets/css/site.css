@@ -139,6 +139,7 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;font-weight:600
 .m-search label{font-weight:600}
 .filters .m-search input[type=search]{width:100%;max-width:640px;padding:12px 16px;font-size:1.05rem;border-radius:10px}
 kbd{font-family:var(--mono);font-size:.8em;padding:1px 6px;border:1px solid var(--border);border-bottom-width:2px;border-radius:5px;background:var(--surface)}
+.m-tabs[hidden]{display:none}
 .m-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 0;padding-bottom:12px;border-bottom:1px solid var(--border)}
 .m-tabs [role=tab]{font:inherit;font-size:.9rem;padding:7px 12px;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .m-tabs [role=tab]:hover{border-color:var(--accent)}
