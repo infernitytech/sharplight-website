@@ -1,12 +1,25 @@
 ---
 layout: default
+body_class: enterprise
 ---
+{% assign mail = 'mailto:' | append: site.contact_email | append: '?subject=Sharplight%20Server' %}
 <section class="hero ent-hero"><div class="wrap">
   {% if page.status %}<span class="badge">{{ page.status }}</span>{% endif %}
-  <h1>{{ page.title }}</h1>
+  <h1>{{ page.headline | default: page.title }}</h1>
   <p class="lead">{{ page.lead }}</p>
-  <p><a class="btn btn-big" href="mailto:{{ site.contact_email }}?subject=Enterprise">Talk to us</a></p>
+  <div class="btn-row">
+    <a class="btn btn-big" href="{{ mail }}">Talk to us</a>
+    <a class="btn btn-big btn-ghost" href="#proof">See the benchmarks</a>
+  </div>
+  {% if page.hero_points %}<ul class="hero-points">{% for p in page.hero_points %}<li>{% include icon.html name="check" %}{{ p }}</li>{% endfor %}</ul>{% endif %}
 </div></section>
-<div class="wrap page ent-body">
-  <div class="prose">{{ content }}</div>
-</div>
+{{ content }}
+<section class="cta-band" aria-labelledby="contact"><div class="wrap">
+  <h2 id="contact">{{ page.closing.title }}</h2>
+  <p class="lead">{{ page.closing.text }}</p>
+  <div class="btn-row center-row">
+    <a class="btn btn-big" href="{{ mail }}">Talk to us</a>
+    <a class="btn btn-big btn-ghost" href="{{ '/benchmarks/' | relative_url }}">See the benchmarks</a>
+  </div>
+  <p class="small muted">{{ site.contact_email }} · Infernity Technologies GmbH</p>
+</div></section>
