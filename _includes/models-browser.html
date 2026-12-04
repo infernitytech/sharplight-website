@@ -1,9 +1,18 @@
 {%- assign cat = site.data.verified_models -%}
 {%- assign level_names = "verified:Verified,verified-tiny:Verified (tiny),loads:Loads,partial:Partial" | split: "," -%}
 <div class="models" data-models>
-  <form class="filters" role="search" onsubmit="return false" aria-label="Filter the model list">
-    <div><label class="small" for="m-q">Search</label><br><input id="m-q" type="search" data-f="q" placeholder="Name, family, tag"></div>
-    <div><label class="small" for="m-k">Task</label><br><select id="m-k" data-f="kind"><option value="">All tasks ({{ cat.entries | size }})</option>
+  <div class="m-tabs" role="tablist" aria-label="Task" data-m-tabs hidden>
+    <button type="button" role="tab" id="m-tab-all" data-kind="" aria-controls="m-panel" aria-selected="true">All tasks <span class="m-n" data-m-n>{{ cat.entries | size }}</span></button>
+    {%- for k in site.data.kinds %}{% assign n = cat.entries | where: "kind", k.id | size %}{% if n > 0 %}
+    <button type="button" role="tab" id="m-tab-{{ k.id }}" data-kind="{{ k.id }}" aria-controls="m-panel" aria-selected="false" tabindex="-1">{{ k.label }} <span class="m-n" data-m-n>{{ n }}</span></button>
+    {%- endif %}{% endfor %}
+  </div>
+  <form class="filters" role="search" onsubmit="return false" aria-label="Search and filter the model list">
+    <div class="m-search"><label for="m-q">Search all models</label>
+      <input id="m-q" type="search" data-f="q" placeholder="Name, family, format, repository" autocomplete="off" spellcheck="false" aria-describedby="m-q-hint">
+      <span class="small muted" id="m-q-hint">Every word must match. Press <kbd>/</kbd> to search, <kbd>Esc</kbd> to clear.</span></div>
+    {%- comment -%} Without JavaScript the task select stays the way to filter; models.js hides it and shows the tabs above. {%- endcomment %}
+    <div data-m-kind-select><label class="small" for="m-k">Task</label><br><select id="m-k" data-f="kind"><option value="">All tasks ({{ cat.entries | size }})</option>
       {%- for k in site.data.kinds %}{% assign n = cat.entries | where: "kind", k.id | size %}{% if n > 0 %}<option value="{{ k.id }}">{{ k.label }} ({{ n }})</option>{% endif %}{% endfor -%}</select></div>
     <div><label class="small" for="m-l">Level</label><br><select id="m-l" data-f="level"><option value="">All levels</option>
       {%- for l in level_names %}{% assign p = l | split: ":" %}<option value="{{ p[0] }}">{{ p[1] }}</option>{% endfor -%}</select></div>
@@ -15,19 +24,25 @@
       {%- assign lics = "" | split: "" -%}{%- for e in cat.entries %}{% assign lics = lics | push: e.license %}{% endfor -%}
       {%- for l in lics | uniq | sort %}{% if l %}<option>{{ l }}</option>{% endif %}{% endfor %}<option value="unspecified">unspecified</option></select></div>
   </form>
-  <p class="muted" data-m-count aria-live="polite">{{ cat.entries | size }} models</p>
-  <div class="table-scroll" tabindex="0" role="region" aria-label="Verified models">
+  <div class="m-status"><p class="muted" data-m-count aria-live="polite">{{ cat.entries | size }} models</p>
+    <button type="button" class="linkish" data-m-reset hidden>Clear search and filters</button></div>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Verified models" id="m-panel" data-m-panel>
   <table class="table models-table">
     <caption class="sr">Verified models, catalog of {{ cat.updated }}</caption>
-    <thead><tr><th scope="col">Model</th><th scope="col">Task</th><th scope="col">Variants</th><th scope="col">License</th><th scope="col">Verification</th><th scope="col">Hub</th></tr></thead>
+    <thead><tr><th scope="col">Model</th><th scope="col" class="m-kind">Task</th><th scope="col">Variants</th><th scope="col">License</th><th scope="col">Verification</th><th scope="col">Hub</th></tr></thead>
     <tbody>
     {%- for e in cat.entries %}
       {%- assign fmt_list = e.variants | map: "format" | uniq -%}
       {%- assign lvl = e.level -%}
-      {% assign tag_s = e.tags | join: ' ' %}
-      <tr id="{{ e.id }}" data-kind="{{ e.kind }}" data-level="{{ e.level }}" data-formats="{{ fmt_list | join: ' ' }}" data-license="{{ e.license | default: 'unspecified' }}" data-providers="{{ e.verification.providers | join: ' ' }}" data-q="{{ e.name | append: ' ' | append: e.family | append: ' ' | append: e.id | append: ' ' | append: tag_s | downcase }}">
+      {%- assign fmt_s = fmt_list | join: ' ' -%}
+      {%- assign tag_s = e.tags | join: ' ' -%}
+      {%- assign var_s = e.variants | map: "label" | join: ' ' -%}
+      {%- assign quant_s = e.variants | map: "quantization" | compact | uniq | join: ' ' -%}
+      {%- assign repo_s = e.variants | map: "repository" | uniq | join: ' ' -%}
+      {%- assign kind_s = "" -%}{%- for k in site.data.kinds %}{% if k.id == e.kind %}{% assign kind_s = k.label %}{% endif %}{% endfor -%}
+      <tr id="{{ e.id }}" data-kind="{{ e.kind }}" data-level="{{ e.level }}" data-formats="{{ fmt_s }}" data-license="{{ e.license | default: 'unspecified' }}" data-providers="{{ e.verification.providers | join: ' ' }}" data-q="{{ e.name | append: ' ' | append: e.family | append: ' ' | append: e.id | append: ' ' | append: tag_s | append: ' ' | append: var_s | append: ' ' | append: quant_s | append: ' ' | append: repo_s | append: ' ' | append: fmt_s | append: ' ' | append: kind_s | append: ' ' | append: e.license | downcase | escape }}">
         <th scope="row"><a href="#{{ e.id }}" class="plain">{{ e.name }}</a>{% if e.gated %} <span class="pill">gated</span>{% endif %}<br><span class="muted small">{{ e.family }}</span></th>
-        <td>{% for k in site.data.kinds %}{% if k.id == e.kind %}{{ k.label }}{% endif %}{% endfor %}</td>
+        <td class="m-kind">{{ kind_s }}</td>
         <td>{% for v in e.variants limit: 6 %}<span class="pill">{{ v.label }}</span>{% endfor %}{% if e.variants.size > 6 %}<span class="muted small">+{{ e.variants.size | minus: 6 }} more</span>{% endif %}</td>
         <td>{{ e.license | default: "unspecified" }}</td>
         <td><span class="badge lvl-{{ e.level }}">{% for l in level_names %}{% assign p = l | split: ":" %}{% if p[0] == e.level %}{{ p[1] }}{% endif %}{% endfor %}</span>
@@ -38,5 +53,6 @@
     </tbody>
   </table>
   </div>
-  <p class="notice" data-m-empty hidden>No verified model matches these filters. That does not mean a model will not work: it has not been tried yet.</p>
+  <p class="notice" data-m-empty hidden>No verified model matches these filters. That does not mean a model will not work: it has not been tried yet.
+    <span data-m-elsewhere hidden><br><button type="button" class="linkish" data-m-all></button></span></p>
 </div>
