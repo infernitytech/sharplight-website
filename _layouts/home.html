@@ -3,13 +3,15 @@ layout: default
 body_class: home
 ---
 {% assign h = page.hero %}
-<section class="hero"><div class="wrap hero-grid">
+<section class="hero home-hero"><div class="wrap hero-grid">
   <div>
-    <span class="badge">Open source · MIT</span>
-    <h1>{{ page.title }}</h1>
+    <span class="badge">{{ h.badge }}</span>
+    <h1>{{ h.headline }}</h1>
     <p class="lead">{{ page.lead }}</p>
-    {% include download-compact.html %}
-    <p class="code-line"><a href="{{ h.secondary.url | relative_url }}"><code>{{ h.secondary.label }}</code></a></p>
+    <div class="btn-row hero-ctas">
+      {% include download-compact.html label=h.primary.label %}
+    </div>
+    <p class="code-line"><a href="{{ h.secondary.url | relative_url }}" aria-label="Quick start: {{ h.secondary.label }}"><code>{{ h.secondary.label }}</code></a></p>
     <p class="muted small">{{ h.meta }}</p>
   </div>
   <div class="hero-shot">
@@ -19,13 +21,49 @@ body_class: home
     </picture>
   </div>
 </div></section>
-<section class="section"><div class="wrap">
-  <h2 class="center">Two products, one engine, free and open source</h2>
-  <div class="grid">
-    {% for p in page.products %}<div class="card"><span class="muted small">{{ p.kind }}</span><h3>{{ p.name }}</h3><p>{{ p.text }}</p><p><a href="{{ p.url | relative_url }}">{{ p.link | default: "Learn more" }}</a></p></div>{% endfor %}
-  </div>
-  {% if page.server_note %}<p class="center muted server-note">{{ page.server_note.text }} <a href="{{ page.server_note.url | relative_url }}">{{ page.server_note.link }}</a></p>{% endif %}
+
+<section class="section section-alt" aria-labelledby="speed"><div class="wrap">
+  <p class="eyebrow">Performance</p>
+  <h2 id="speed">{{ page.speed.title }}</h2>
+  <p class="lead">{{ page.speed.text }}</p>
+  {% include benchmark-proof.html %}
 </div></section>
+
+<section class="section" aria-labelledby="why"><div class="wrap">
+  <p class="eyebrow">Why Sharplight</p>
+  <h2 id="why">{{ page.pillars_title }}</h2>
+  <div class="benefits three">
+    {% for b in page.pillars %}<div class="benefit">
+      <span class="ico" aria-hidden="true">{% include icon.html name=b.icon %}</span>
+      <h3>{{ b.title }}</h3>
+      <p>{{ b.text }}</p>
+    </div>{% endfor %}
+  </div>
+</div></section>
+
+<section class="section section-alt" aria-labelledby="products"><div class="wrap">
+  <p class="eyebrow">Products</p>
+  <h2 id="products">One engine, three ways to use it</h2>
+  <div class="grid products">
+    {% for p in page.products %}<div class="card product">
+      <span class="muted small">{{ p.kind }}</span>
+      <h3>{{ p.name }}</h3>
+      <p>{{ p.text }}</p>
+      <p><a class="btn {% if forloop.first %}{% else %}btn-ghost{% endif %}" href="{{ p.url | relative_url }}">{{ p.link }}</a></p>
+    </div>{% endfor %}
+  </div>
+</div></section>
+
 <div class="wrap page home-body">
   <div class="prose">{{ content }}</div>
 </div>
+
+<section class="cta-band" aria-labelledby="cta"><div class="wrap">
+  <h2 id="cta">{{ page.cta_band.title }}</h2>
+  <p class="lead">{{ page.cta_band.text }}</p>
+  <div class="btn-row center-row">
+    <a class="btn btn-big" href="{{ '/download/' | relative_url }}">Download Studio</a>
+    <a class="btn btn-big btn-ghost" href="https://www.nuget.org/packages/Sharplight">NuGet package</a>
+    <a class="btn btn-big btn-ghost" href="{{ '/enterprise/' | relative_url }}">Enterprise: talk to us</a>
+  </div>
+</div></section>

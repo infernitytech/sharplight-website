@@ -1,40 +1,80 @@
 ---
 layout: home
-title: Local AI inference for .NET
+title: Fast AI inference for .NET
 lead: >-
-  An open-source engine that runs language, speech, vision, image and video models on your own GPU or CPU, from C#.
-  NVIDIA, AMD and Intel GPUs through Vulkan, Apple silicon through Metal. Written from scratch in C# with its own
-  optimized hardware backend code: not a wrapper, no code or runtime from other engines. No Python, no CUDA.
+  One open-source engine for language, speech, vision, image and video models, on NVIDIA, AMD, Intel and Apple GPUs
+  (CUDA, Vulkan, Metal) or the CPU. Written from scratch in C# with its own GPU kernels: no Python, not a wrapper around
+  another engine.
 description: >-
-  Sharplight is an open-source .NET inference engine for language, speech, vision, image and video models, with a free
-  desktop app, Sharplight Studio.
+  Sharplight is an open-source .NET inference engine for language, speech, vision, image and video models on CUDA,
+  Vulkan, Metal and CPU, and one of the fastest inference engines we measured. Free desktop app: Sharplight Studio.
 permalink: /
 hero:
+  badge: Open source · MIT
+  headline: Fast AI inference, native to .NET
   primary: { label: Download Studio, url: /download/ }
-  secondary: { label: "dotnet add package Sharplight", url: /developers/, style: code }
-  meta: "MIT licensed · Windows, Linux and macOS · Source on GitHub"
+  secondary: { label: "dotnet add package Sharplight", url: /developers/ }
+  meta: "Windows, Linux and macOS · CUDA, Vulkan, Metal, CPU · Source on GitHub"
   image: studio-chat
-  image_alt: Sharplight Studio's chat page with a conversation streaming from a local model
+  image_alt: Sharplight Studio's chat page with an answer streaming from a local model
+speed:
+  title: One of the fastest inference engines we measured
+  text: >-
+    Same GPU, same model files and the same procedure for every engine. We measure against llama.cpp and vLLM, the
+    engines most teams run today, and publish every number.
+pillars_title: Why Sharplight
+pillars:
+  - icon: bolt
+    title: Fast on the GPU you have
+    text: >-
+      Our own kernels for CUDA, Vulkan and Metal, and vectorized CPU code. Faster per GPU means fewer GPUs for the same
+      work.
+  - icon: layers
+    title: Every kind of model
+    text: >-
+      Chat and text, embeddings, speech to text, text to speech, vision, image and video generation: one load path, one
+      client pattern.
+  - icon: chip
+    title: Any GPU vendor
+    text: >-
+      NVIDIA through CUDA or Vulkan, AMD and Intel through Vulkan, Apple silicon through Metal. Choose hardware by price,
+      not by lock-in.
+  - icon: code
+    title: Native to .NET
+    text: >-
+      One NuGet package, services.AddSharplight(), Microsoft.Extensions.AI adapters, and OpenAI- and Anthropic-compatible
+      endpoints for ASP.NET Core.
+  - icon: check
+    title: Checked models
+    text: >-
+      A catalog of open models that states how each one was checked against its reference implementation.
+  - icon: heart
+    title: Open source
+    text: >-
+      MIT licensed and developed in the open on GitHub. Free for commercial use, no account needed.
 products:
   - name: Sharplight
     kind: The engine, as NuGet packages
-    text: >-
-      One package, services.AddSharplight(), one client per kind of model.
+    text: Run models inside your .NET application, or serve them over OpenAI-compatible HTTP endpoints.
     url: /developers/
     link: Quick start
   - name: Sharplight Studio
-    kind: The desktop app
-    text: >-
-      Verified models in one click. Chat, images, video, speech, vision, and an OpenAI-compatible API.
+    kind: The free desktop app
+    text: Models in one click. Chat, images, video, speech and vision, and a local OpenAI-compatible server.
     url: /studio/
     link: See Studio
-server_note:
-  text: >-
-    For organizations: on-premise AI on your own servers.
-  url: /enterprise/
-  link: Enterprise
+  - name: Sharplight Server
+    kind: For organizations
+    text: AI for your whole organization on your own servers, from one machine to a cluster. In early access.
+    url: /enterprise/
+    link: Enterprise
+cta_band:
+  title: Run your first model in minutes
+  text: Download Studio for a desktop app, add the NuGet package to your code, or talk to us about your organization.
 ---
 {% include catalog-stats.html %}
+
+## A few lines of C#
 
 ```csharp
 var services = new ServiceCollection()
@@ -50,7 +90,7 @@ var completion = await generator.GenerateAsync("The capital of France is", new G
 
 ## What it runs
 
-| Task | Examples | Verified models |
+| Task | Examples | Checked models |
 |---|---|---:|
 | Text generation and chat | Qwen, Llama, Gemma, Mistral, Phi, gpt-oss, vision-language models | {{ n_text }} |
 | Embeddings and reranking | bge, e5, MiniLM, nomic, EmbeddingGemma | {{ n_emb }} |
@@ -61,31 +101,15 @@ var completion = await generator.GenerateAsync("The capital of France is", new G
 | Vision | Classification, detection, segmentation, depth, OCR, upscaling | {{ n_vision }} |
 | Audio | Codecs, voice activity detection | {{ n_audio }} |
 
-
-## Performance
-
-One NVIDIA RTX PRO 4500, November 2026, our own measurements with the same model files, procedure and statistic for
-every engine:
-
-- vLLM: serving throughput at parity (0.99-1.03x), first token in about half the time at 16 streams.
-- llama.cpp, same GGUF files: batched generation 1.6-3.2x on Vulkan and 1.1-2.0x on CUDA at 16-64 sequences.
-- MoE models larger than the GPU: generation at 1.2-1.5x of llama.cpp on Vulkan with experts in system memory (level on CUDA); a 405 GB model read from disk on one 32 GB GPU (DeepSeek-V3.1 at 1.56x of llama.cpp, GLM-5.2 at 0.75x).
-- ONNX on CUDA: faster than onnxruntime's CUDA provider on every measured model at the same precision setting.
-- SeedVR2 video restoration: 0.70x of the official PyTorch inference's time at 720p output; 960p output where it runs out of memory.
-
-{% include benchmark-chart.html id="ttft-vllm" %}
-
-[Performance overview]({{ '/benchmarks/' | relative_url }}) · [Technical benchmarks, method and caveats]({{ '/benchmarks/technical/' | relative_url }})
+[All models]({{ '/models/' | relative_url }})
 
 ## Platforms
 
 | | Windows | Linux | macOS (Apple silicon) |
 |---|---|---|---|
-| GPU | NVIDIA, AMD, Intel via Vulkan (x64, ARM64) | NVIDIA, AMD, Intel via Vulkan (x64, ARM64) | Metal (new), or Vulkan via MoltenVK |
-| CPU | yes | yes | yes |
+| NVIDIA GPUs | CUDA or Vulkan | CUDA or Vulkan | |
+| AMD and Intel GPUs | Vulkan | Vulkan | |
+| Apple GPUs | | | Metal, or Vulkan via MoltenVK |
+| CPU | x64, ARM64 | x64, ARM64 | ARM64 |
 
 [Hardware and providers]({{ '/docs/hardware/' | relative_url }})
-
-## For organizations
-
-On-premise AI on your own servers: software, hardware and consulting. [Enterprise]({{ '/enterprise/' | relative_url }})

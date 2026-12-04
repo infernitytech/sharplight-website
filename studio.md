@@ -5,16 +5,13 @@ lead: >-
   Free and open source.
 description: Sharplight Studio is a free, open-source desktop app for local AI models on Windows, Linux and macOS.
 permalink: /studio/
-cta:
-  primary: { label: Download Studio, url: /download/ }
-  secondary: { label: Studio guide, url: /docs/studio/ }
 ---
 
 {% include download-compact.html %}
 
 ![Sharplight Studio's chat page with a conversation streaming from a local model]({{ '/assets/img/studio/studio-chat.png' | relative_url }})
 
-Windows and Linux (x64, ARM64), macOS on Apple silicon. Self-contained.
+Windows and Linux (x64, ARM64), macOS on Apple silicon. Self-contained. [Studio guide]({{ '/docs/studio/' | relative_url }})
 
 ## Verified models
 

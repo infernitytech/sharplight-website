@@ -27,7 +27,9 @@ Empty state: "No verified model matches these filters. That does not mean a mode
 {{ cat_total }} models across {{ cat_kinds }} kinds of task, each pinned to the Hugging Face revision and files that were
 checked (updated {{ cat_updated }}). Studio's Discover page uses the same catalog.
 
+{::nomarkdown}
 {% include models-browser.html %}
+{:/nomarkdown}
 
 ## Levels
 
