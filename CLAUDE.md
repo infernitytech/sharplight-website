@@ -33,6 +33,12 @@ Jekyll 4 site, published with GitHub Pages; the repository is public, so only pu
   text is the token colour mixed towards `--text` (`--accent-text`, `--ok`, `--warn`), so one rule works in both themes.
   Literals allowed only for the fixed benchmark engine colours (`--e-*`) and the display heading sizes. Weights: the token
   weights (max 600).
+- Font (#1557): Inter is self-hosted (`assets/fonts/inter-latin-wght.woff2`, Inter 4.1 variable, wght 400-600 + opsz,
+  Latin subset, SIL OFL 1.1 in `assets/fonts/Inter-LICENSE.txt`); `@font-face` in `site.css` (family `Inter`, so the
+  token stack `--sl-font-sans` picks it up), preloaded in `head.html`. Regenerate from the release's `InterVariable.ttf`
+  with fonttools: `fonttools varLib.instancer InterVariable.ttf wght=400:600 -o lim.ttf`, then `pyftsubset lim.ttf
+  --unicodes=<the unicode-range in site.css> --layout-features='*' --flavor=woff2` (needs `brotli`). Characters outside
+  the range fall back to system fonts; widen both together if copy needs more. The mono stack stays system fonts.
 - Themes and accents: dark is the default (tokens), `data-theme` / `data-accent` on `<html>` (saved in localStorage
   `sl-theme` / `sl-accent`, applied in `head.html` before paint). The header's swatches offer Studio's five palettes
   (`_data/accents.yml`); everything accent-coloured must use `--accent*` / `--sl-color-accent*` so it follows the choice.

@@ -3,6 +3,12 @@
    design/tokens.json, synced by scripts/sync-tokens.py). This file only maps the --sl-* properties to short aliases and
    combines them; it never repeats a token value. The only literals are the fixed benchmark engine colours (--e-*) and
    the display type scale (marketing headings are larger than Studio's app scale). No third-party resources. */
+/* Inter, self-hosted (#1557) so the token family (--sl-font-sans: Inter, ...) renders for every visitor, not only those
+   with Inter installed. Inter 4.1 variable, wght 400-600 (the token weights) + opsz, Latin subset; SIL OFL 1.1, see
+   assets/fonts/Inter-LICENSE.txt. Preloaded in _includes/head.html. */
+@font-face{font-family:Inter;font-style:normal;font-weight:400 600;font-display:swap;
+  src:url("../fonts/inter-latin-wght.woff2") format("woff2-variations"),url("../fonts/inter-latin-wght.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2190-2199,U+2212,U+2215,U+2248,U+2260,U+2264-2265,U+FEFF,U+FFFD}
 :root{
   --bg:var(--sl-color-app-background);--side:var(--sl-color-sidebar);--surface:var(--sl-color-surface);
   --surface-alt:var(--sl-color-surface-alt);--hover:var(--sl-color-surface-hover);--border:var(--sl-color-border-subtle);
@@ -269,7 +275,7 @@ blockquote{margin:1.4em 0;padding:.4em 1.1em;border-left:2px solid var(--accent)
 .foot-cols strong{display:block;margin-bottom:10px;text-transform:uppercase;color:var(--muted);font-weight:var(--sl-font-weight-medium)}
 .foot-brand p{max-width:22rem}
 .legal{margin:40px 0 0;color:var(--text2);line-height:1.8}.legal a{color:var(--text2)}
-.wordmark{margin-top:28px;line-height:.78;font-size:clamp(3rem,15vw,15rem);font-weight:var(--sl-font-weight-semibold);letter-spacing:-.06em;text-align:center;white-space:nowrap;user-select:none;
+.wordmark{margin-top:28px;line-height:.78;font-size:clamp(3rem,19vw,16.5rem);font-weight:var(--sl-font-weight-semibold);letter-spacing:-.06em;text-align:center;white-space:nowrap;user-select:none;
   color:transparent;-webkit-text-stroke:1px var(--hair);background:linear-gradient(180deg,transparent 30%,var(--soft));-webkit-background-clip:text;background-clip:text;margin-bottom:-.12em}
 @media(max-width:900px){.foot-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand{grid-column:1 / -1}}
 
