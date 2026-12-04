@@ -1,0 +1,33 @@
+{%- comment -%}Stat tiles computed by scripts/sync-benchmarks.py from the report's tables. Parameters: report, limit (default 4),
+link (base URL of the charts, default /benchmarks/). Tiles: per model "fastest engine at N of M points"; every reference
+engine Sharplight beats at 90 % or more of the same-file points; per model every reference engine it beats at half or
+fewer of the points (the honest "level, not ahead" tile).{%- endcomment -%}
+{%- assign r = include.report -%}{%- assign limit = include.limit | default: 4 -%}
+{%- assign link = include.link | default: "/benchmarks/" | relative_url -%}
+{%- assign shown = 0 -%}
+<div class="stat-grid">
+{%- for m in r.models %}{% if m.scenarios and shown < limit %}{% assign shown = shown | plus: 1 %}
+<div class="stat">
+<div class="big">{{ m.scenarios.fastest }} of {{ m.scenarios.total }}</div>
+<div class="what">{{ m.name }}: tests where Sharplight was the fastest engine</div>
+<p class="ctx">Against {{ m.engines | join: " and " }} on {{ m.backends | join: ", " }}: every bit width, reading the prompt and writing the answer, short to long contexts.</p>
+<div class="src"><a href="{{ link }}#{{ m.id }}">Charts</a> · report {{ r.date }}</div>
+</div>
+{%- endif %}{% endfor %}
+{%- for t in r.tally %}{% assign strong = t.total | times: 9 %}{% assign wins10 = t.wins | times: 10 %}{% if wins10 >= strong and shown < limit %}{% assign shown = shown | plus: 1 %}
+<div class="stat">
+<div class="big">{{ t.wins }} of {{ t.total }}</div>
+<div class="what">same-file measurements faster than {{ t.against }}</div>
+<p class="ctx">The same model files on both engines ({{ t.backends | join: ", " }}), {{ r.models | map: "name" | join: " and " }}: up to {{ t.max_x }} {{ t.against }}'s speed.</p>
+<div class="src"><a href="{{ link }}#charts">Charts</a> · report {{ r.date }}</div>
+</div>
+{%- endif %}{% endfor %}
+{%- for m in r.models %}{% for t in m.tally %}{% assign wins2 = t.wins | times: 2 %}{% if wins2 <= t.total and shown < limit %}{% assign shown = shown | plus: 1 %}
+<div class="stat">
+<div class="big">Level</div>
+<div class="what">with {{ t.against }} on {{ m.name }} ({{ t.backends | join: ", " }})</div>
+<p class="ctx">Faster in {{ t.wins }} of {{ t.total }} same-file measurements, slower in the rest, by at most {{ t.behind_pct }} % ({{ t.range }} its speed). Level, not ahead.</p>
+<div class="src"><a href="{{ link }}#{{ m.id }}">Charts</a> · report {{ r.date }}</div>
+</div>
+{%- endif %}{% endfor %}{% endfor %}
+</div>

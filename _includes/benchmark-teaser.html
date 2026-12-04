@@ -1,0 +1,21 @@
+{%- comment -%}Benchmark block for the home and enterprise pages (#1509 / #1510): claim sentence, three tiles, one bar chart
+(Gemma 4 E4B 4-bit, writing the answer, from the engine's #1444 report) and a plain link. No heading: the page renders the
+section title. Parameter: chart=false leaves the chart out. Renders nothing before scripts/sync-benchmarks.py has run.{%- endcomment -%}
+{%- assign r = site.data.bench.llm -%}
+{%- if r -%}
+<div class="benchmark-teaser">
+{% include benchmark-claim.html %}
+{% include benchmark-tiles.html report=r limit=3 %}
+{%- assign b = site.data.bench.llm_bars -%}
+{%- if include.chart != false and b -%}
+{%- assign bm = b.models | first -%}{%- assign bg = bm.groups | first -%}{%- assign bc = bg.charts | where: "phase", "decode" | first -%}
+{%- if bc %}
+<figure class="benchmark-teaser-chart">
+<img src="{{ bc.src | relative_url }}" alt="{{ bc.title }}: tokens per second per engine and backend at four context sizes. The numbers are on the benchmarks page." loading="lazy" width="996" style="max-width:100%;height:auto">
+<figcaption>{{ bc.title }}: tokens per second, one request at a time, each engine with its fastest file of the bit width. {{ bm.hardware }} {{ b.date }}.</figcaption>
+</figure>
+{%- endif %}
+{%- endif %}
+<a class="benchmark-teaser-link" href="{{ '/benchmarks/' | relative_url }}">All benchmarks: every model, bit width and backend</a>
+</div>
+{%- endif -%}

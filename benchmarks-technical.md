@@ -1,247 +1,121 @@
 ---
 title: Technical benchmarks
-lead: Sharplight next to vLLM, llama.cpp, onnxruntime, TensorRT and reference implementations on the same weights, with hardware, procedure, statistic and the rows where the other engine is ahead.
-description: Reproducible Sharplight benchmarks against vLLM, llama.cpp, onnxruntime, TensorRT and the official SeedVR2 implementation, with method, hardware, versions and caveats.
+lead: >-
+  Sharplight next to llama.cpp and vLLM on the same model files: every number, the hardware, the protocol and the quality
+  gate, copied from the engine repository's benchmark reports.
+description: >-
+  Reproducible Sharplight benchmarks against llama.cpp and vLLM (Gemma 4 E4B, Qwen3.8-27B; CUDA, Vulkan, Metal), with
+  full numbers, method, hardware, versions and the engine commit of every row.
 permalink: /benchmarks/technical/
-charts: [serving-vllm, ttft-vllm, serving-vllm-256, nvfp4-vllm, prefill-vllm, batched-decode-cuda, batched-decode-vulkan, moe-offload-latest, moe-offload, disk-moe, decode-llamacpp, serving-throughput, serving-throughput-moe, prefill-llamacpp, onnx-strict, onnx-fast, seedvr2-pytorch]
 ---
+<link rel="stylesheet" href="{{ '/assets/benchmarks/benchmarks.css' | relative_url }}">
+{%- assign r = site.data.bench.llm %}
+{%- assign gh = "https://github.com/infernitytech/sharplight/blob/main" %}
 
-[← Overview for decision makers]({{ '/benchmarks/' | relative_url }})
+[← Overview]({{ '/benchmarks/' | relative_url }})
 
 <ul class="toc-inline" aria-label="Sections">
   <li><a href="#read-this-first">Read this first</a></li>
   <li><a href="#summary">Summary</a></li>
-  <li><a href="#against-vllm">vLLM</a></li>
-  <li><a href="#against-llamacpp">llama.cpp</a></li>
-  <li><a href="#against-onnxruntime-and-tensorrt">onnxruntime and TensorRT</a></li>
-  <li><a href="#video-image-and-audio-against-reference-implementations">Video, image, audio</a></li>
-  <li><a href="#where-sharplight-is-behind">Where Sharplight is behind</a></li>
-  <li><a href="#not-measured-here">Not measured</a></li>
+  {%- for m in r.models %}<li><a href="#{{ m.id }}">{{ m.name }}</a></li>{% endfor %}
+  {%- if site.data.bench.serving %}<li><a href="#many-requests">Many requests at once</a></li>{% endif %}
+  {%- if site.data.bench.vit %}<li><a href="#vision-models">Vision models</a></li>{% endif %}
+  <li><a href="#method">Method</a></li>
+  <li><a href="#earlier-measurements">Earlier measurements</a></li>
   <li><a href="#reproduce">Reproduce</a></li>
 </ul>
 
 ## Read this first
 
-- Our own measurements on one GPU model. Every comparison uses the same model files, the same precision class, the same
-  procedure and the same statistic for every engine. Re-run the scripts on your hardware.
-- Every chart names hardware, engine versions, Sharplight provider (CUDA or Vulkan), date and method, and links to its
-  section of the engine's benchmark log. Raw results: `bench/results/`.
-- Axes start at zero. Differences under about 5 % are noise.
-- Other engines run official builds with their recommended fast settings. If a setting is unfair,
-  [open an issue](https://github.com/infernitytech/sharplight/issues) and we re-measure.
-- Principles, hardware and versions in one place: [benchmark methodology]({{ '/docs/benchmark-methodology/' | relative_url }}).
+- These are our own measurements. Each comparison runs the engines one at a time on the same GPU, with **the same model
+  file**: Sharplight's GGUF numbers against llama.cpp on the identical GGUF, Sharplight's safetensors numbers against vLLM
+  on the identical checkpoint. On Metal, vLLM (the vllm-metal plugin) runs MLX files only, so it runs its own MLX file of
+  the same bit width.
+- Backends ran on different hardware. Compare engines within one backend, not backends with each other.
+- Every Sharplight row names the engine commit it was measured at. The charts and tables on this site are copied
+  unchanged from the engine report [#{{ r.source.issue }}]({{ r.source.url }}) (commit `{{ r.source.short }}`,
+  {{ r.source.committed }}) by `scripts/sync-benchmarks.py`. Nothing is typed in by hand.
+- The same numbers as bar charts, one per context size: [engine report #1444]({{ gh }}/docs/benchmarks/1444.md).
+- If a setting is unfair to another engine, [open an issue](https://github.com/infernitytech/sharplight/issues) and we
+  re-measure.
 
 ## Summary
 
-One NVIDIA RTX PRO 4500 Blackwell (32 GB), November 2026. Ratios are Sharplight's speed relative to the other engine
-(above 1 = Sharplight faster) unless the row says "of its time".
+Report of {{ r.date }}. A point is one backend, context size and phase (reading the prompt or writing the answer);
+the ratio is Sharplight's tokens per second divided by the other engine's on the same file (above 1 = Sharplight faster).
 
-| Comparison | Sharplight relative to it | Log section |
-|---|---|---|
-| vLLM, serving throughput, 16 and 64 streams (identical weights) | 0.99-1.03x: parity | 104 |
-| vLLM, time to first token at 16 / 64 streams | 0.44-0.55x / 0.64-0.70x of vLLM's time | 104 |
-| vLLM, serving throughput at 64-256 streams, mixed request lengths, same KV-cache size | 0.92-1.13x at 64-128 streams, 1.04-1.22x at 256 (one round) | 105 |
-| vLLM, NVFP4 (4-bit) checkpoints at 1 / 16 / 64 streams | 1.07-1.58x / 0.97-1.01x / 0.82-0.85x | 106 |
-| llama.cpp Vulkan, batched generation, 16-64 sequences (same GGUF files, mean step time) | 1.63-3.19x | 107 |
-| llama.cpp CUDA, batched generation, 16-64 sequences (same GGUF files, mean step time) | 1.09-1.96x | 107 |
-| llama.cpp, MoE models with experts in system memory (mean of 5 runs) | Vulkan: generation 1.19-1.49x, prompts 0.81-1.60x; CUDA: generation 0.99-1.06x, prompts 0.85-1.60x | 107, 111 |
-| llama.cpp, MoE models larger than memory, experts read from disk (same GGUF files) | 0.75-1.56x | 85, 87 |
-| onnxruntime CUDA provider, ONNX models at the same precision setting | 0.06-0.88x of its latency (f32), 0.37-0.87x (TF32 class); TensorRT is ahead on six of 19 rows | 99 |
-| Official SeedVR2 inference (PyTorch), 3B, 33 frames, end to end | 0.88x of its time at 480p output, 0.70x at 720p; 960p output runs only on Sharplight | 108, 110 |
-| llama.cpp, single-stream generation (earlier build) | 0.88-0.99x of CUDA, 0.99-1.09x of Vulkan | 34 |
+<div class="table-scroll" tabindex="0" role="region" aria-label="Summary">
+<table class="table bench-summary">
+<thead><tr><th scope="col">Model</th><th scope="col">Against</th><th scope="col">Backends</th><th scope="col">Sharplight faster</th><th scope="col">Ratio range</th></tr></thead>
+<tbody>
+{%- for m in r.models %}{% for t in m.tally %}
+<tr><th scope="row">{{ m.name }}</th><td>{{ t.against }} (same file)</td><td>{{ t.backends | join: ", " }}</td><td class="num">{{ t.wins }} of {{ t.total }}</td><td class="num">{{ t.range }}</td></tr>
+{%- endfor %}
+<tr><th scope="row">{{ m.name }}</th><td>fastest of all engines (each engine's fastest file)</td><td>{{ m.backends | join: ", " }}</td><td class="num">{{ m.scenarios.fastest }} of {{ m.scenarios.total }}</td><td></td></tr>
+{%- endfor %}
+</tbody>
+</table>
+</div>
 
-## Against vLLM
+{% include benchmark-report.html report=r table=true %}
 
-<dl class="setup">
-  <dt>Hardware</dt><dd>One NVIDIA RTX PRO 4500 Blackwell (32 GB, 200 W power limit), CUDA 13.2.</dd>
-  <dt>Model files</dt><dd>The same Hugging Face checkpoints on both engines: Qwen/Qwen3-8B-FP8 (block-scaled FP8), openai/gpt-oss-20b (MXFP4 experts, bf16 rest), meta-llama/Llama-3.1-8B-Instruct (bf16); for 4-bit, RedHatAI/Qwen3-8B-NVFP4 and RedHatAI/Qwen3-30B-A3B-NVFP4.</dd>
-  <dt>Engines</dt><dd>Sharplight CUDA provider; vLLM 0.33.0, prefix caching off.</dd>
-  <dt>Procedure</dt><dd>One server per engine and model; the same load generator (<code>bench/loadgen.py</code>) sends the same requests to both, closed loop, temperature 0; a batched text check after every run.</dd>
-  <dt>Statistic</dt><dd>Output tokens per second over the run (or over the steady window at 64-256 streams) and the median time to first token, the same on both engines.</dd>
-  <dt>Log</dt><dd><a href="https://github.com/infernitytech/sharplight/blob/main/docs/benchmarks.md#1043-serving-develop-against-r44-against-vllm-with-the-text-check">104.3</a>, <a href="https://github.com/infernitytech/sharplight/blob/main/docs/benchmarks.md#1052-saturation-closed-loop-fixed-and-mixed-lengths">105.2</a>, <a href="https://github.com/infernitytech/sharplight/blob/main/docs/benchmarks.md#1066-serving-against-vllm-033">106.6</a>, <a href="https://github.com/infernitytech/sharplight/blob/main/docs/benchmarks.md#409-prefill-with-an-identical-procedure-sharplight-vllm-llamacpp">40.9</a></dd>
-</dl>
+{% if site.data.bench.serving %}
+<h2 id="many-requests">Many requests at once</h2>
+{% include benchmark-report.html report=site.data.bench.serving table=true h=3 prefix="serving-" %}
+{% endif %}
+{% if site.data.bench.vit %}
+<h2 id="vision-models">Vision models (ONNX)</h2>
+{% include benchmark-report.html report=site.data.bench.vit table=true h=3 prefix="vit-" %}
+{% endif %}
 
-### 16 and 64 streams
+## Method
 
-{% include benchmark-chart.html id="serving-vllm" %}
-
-{% include benchmark-chart.html id="ttft-vllm" %}
-
-### Up to 256 streams
-
-{% include benchmark-chart.html id="serving-vllm-256" %}
-
-### 4-bit NVFP4 checkpoints
-
-{% include benchmark-chart.html id="nvfp4-vllm" %}
-
-### Prompt processing (earlier build)
-
-Measured with the Vulkan provider on 2026-11-17 (log section 40) and not yet repeated with the current build.
-
-{% include benchmark-chart.html id="prefill-vllm" %}
-
-## Against llama.cpp
+The protocol of the engine's [`bench/s1292`]({{ gh }}/bench/s1292/README.md) benchmark matrix:
 
 <dl class="setup">
-  <dt>Hardware</dt><dd>One NVIDIA RTX PRO 4500 Blackwell (32 GB, 200 W power limit); for the models larger than the GPU an AMD EPYC 7443 with 10 threads and 62 GB of memory, and an NVMe SSD reading 7.4 GB/s for experts on disk.</dd>
-  <dt>Model files</dt><dd>The same GGUF files on both engines (Q4_K_M, Q8_0, MXFP4, UD-IQ2_XXS and the other types named per chart).</dd>
-  <dt>Engines</dt><dd>Each Sharplight provider against llama.cpp's backend for the same API: CUDA against llama.cpp's CUDA 13 build, Vulkan against its Vulkan build; llama.cpp b11177, <code>-ngl 99 -fa 1</code>.</dd>
-  <dt>Procedure</dt><dd>Batched generation: llama-batched-bench's procedure on both (256-token prompts, 64 decode steps, logits of every sequence copied to the host). Models larger than the GPU: llama-bench's procedure on both (one warm-up, 5 runs of pp512 and of tg64 at depth 512), llama.cpp at its fastest <code>-ncmoe</code>.</dd>
-  <dt>Statistic</dt><dd>Mean step time (batched) and mean of the per-run tokens per second (llama-bench), on both engines; two rounds with alternating order where stated.</dd>
-  <dt>Log</dt><dd><a href="https://github.com/infernitytech/sharplight/blob/main/docs/benchmarks.md#ss1-batched-decode-dense-gguf-q4_k_m-all-layers-on-the-gpu">107 SS.1</a>, <a href="https://github.com/infernitytech/sharplight/blob/main/docs/benchmarks.md#ss2-moe-with-cpu-expert-offload">107 SS.2</a>, <a href="https://github.com/infernitytech/sharplight/blob/main/docs/benchmarks.md#off3-results-against-llamacpp-toks-mean--sd-of-5-runs-rounds-a--b">111 OFF.3</a>, <a href="https://github.com/infernitytech/sharplight/blob/main/docs/benchmarks.md#854-against-llamacpp-under-the-same-limits">85.4</a>, <a href="https://github.com/infernitytech/sharplight/blob/main/docs/benchmarks.md#342-single-stream">34</a></dd>
+  <dt>Models</dt><dd>Gemma 4 E4B-it and Qwen3.8-27B (dense), each at three bit widths: 4-bit (GGUF Q4_K_M; safetensors W4A16), 8-bit (GGUF Q8_0; safetensors FP8, since llama.cpp has no FP8 type) and NVFP4 (GGUF and safetensors). The checkpoints are listed in <a href="{{ gh }}/bench/s1292/README.md#checkpoints-searched-on-huggingfaceco-2026-12-03">bench/s1292/README.md</a>.</dd>
+  <dt>Reading the prompt</dt><dd>Prefill of N random tokens from an empty cache, 2,048 rows per pass, N = 512, 4K, 16K and 32K.</dd>
+  <dt>Writing the answer</dt><dd>64 decode steps with N tokens already in the context.</dd>
+  <dt>Settings</dt><dd>The same for every engine: all layers on the GPU, flash attention, f16 KV cache for GGUFs, one sequence, no speculative decoding, no prefix cache.</dd>
+  <dt>Engines</dt><dd>llama.cpp official release builds (b12948 for CUDA and Vulkan, b12774 on Metal); vLLM 0.33.0 with its default kernels on CUDA; the vllm-metal plugin on the Mac. vLLM has no Vulkan backend.</dd>
+  <dt>Passes</dt><dd>Every Sharplight row is measured in at least two passes; <code>bench/s1292/best_pass.py</code> keeps the faster pass per row, so a pass on a hot or busy card doesn't count against it. Rows re-measured after a targeted change keep the earlier files next to the new ones.</dd>
+  <dt>Quality gate</dt><dd><code>bench/s1292/quality.sh</code>: perplexity on wikitext-2 against llama-perplexity on the same GGUF, and a greedy chat answer for every Sharplight row. A speed number without a passing quality check is not a comparison.</dd>
+  <dt>Statistic</dt><dd>Tokens per second from repeated runs on every engine: Sharplight 5 prefills and 3 decode runs per context size, llama-bench <code>-r 3</code>, vLLM the median of 3. The engine reports state the statistic per run.</dd>
 </dl>
 
-### Batched generation
+{% for n in r.footer %}<p class="bench-note">{{ n }}</p>{% endfor %}
 
-{% include benchmark-chart.html id="batched-decode-cuda" %}
+Principles, hardware and versions in one place: [benchmark methodology]({{ '/docs/benchmark-methodology/' | relative_url }}).
+Before / after numbers, profiles and open gaps behind each row are in the engine's reports: the matrix runs
+([#1293 / §392]({{ gh }}/docs/benchmarks.md), [#1451]({{ gh }}/docs/benchmarks/1451.md) for the latest Qwen3.8-27B rows)
+and the [benchmark log]({{ gh }}/docs/benchmarks.md).
 
-{% include benchmark-chart.html id="batched-decode-vulkan" %}
+## Earlier measurements
 
-### Models larger than the GPU
-
-Mixture-of-experts models whose experts do not fit in 32 GB of VRAM: experts in system memory, or read from disk when the
-model is larger than memory and VRAM together.
-
-{% include benchmark-chart.html id="moe-offload-latest" %}
-
-{% include benchmark-chart.html id="moe-offload" %}
-
-{% include benchmark-chart.html id="disk-moe" %}
-
-### Single stream, serving and prompts (earlier build)
-
-Measured with the Vulkan provider on 2026-11-15 to 2026-11-17 (log sections 34-40) and not yet repeated with the current
-build.
-
-{% include benchmark-chart.html id="decode-llamacpp" %}
-
-{% include benchmark-chart.html id="serving-throughput" %}
-
-{% include benchmark-chart.html id="serving-throughput-moe" %}
-
-{% include benchmark-chart.html id="prefill-llamacpp" %}
-
-## Against onnxruntime and TensorRT
-
-<dl class="setup">
-  <dt>Hardware</dt><dd>One NVIDIA RTX PRO 4500 Blackwell (32 GB, 200 W power limit), CUDA 13.2.</dd>
-  <dt>Model files</dt><dd>The same ONNX files on every engine (17 models, 23 model and batch combinations).</dd>
-  <dt>Engines</dt><dd>Sharplight CUDA provider; onnxruntime-gpu 1.32.0 with the CUDA execution provider (cuDNN 9.28) and the TensorRT 10.16 execution provider (engine build time excluded).</dd>
-  <dt>Precision</dt><dd>Compared within one precision class: Sharplight "strict" (its default) against onnxruntime with TF32 off; Sharplight "fast" against onnxruntime's default TF32 and TensorRT with TF32 tactics.</dd>
-  <dt>Procedure</dt><dd><code>bench/onnx/parity_bench.py</code>: every measurement in its own process, engines of one model back to back, two interleaved rounds, outputs checked against onnxruntime's.</dd>
-  <dt>Statistic</dt><dd>Minimum wall-clock latency of one run including the read-back of every output, minimum over the rounds, on every engine.</dd>
-  <dt>Log</dt><dd><a href="https://github.com/infernitytech/sharplight/blob/main/docs/benchmarks.md#995-onnx-on-cuda-against-onnxruntime-and-tensorrt">99.5</a> (TensorRT: 98.3)</dd>
-</dl>
-
-{% include benchmark-chart.html id="onnx-strict" %}
-
-{% include benchmark-chart.html id="onnx-fast" %}
-
-## Video, image and audio against reference implementations
-
-<dl class="setup">
-  <dt>Hardware</dt><dd>One NVIDIA RTX PRO 4500 Blackwell (32 GB, 200 W power limit), driver 595.112, CUDA 13.2.</dd>
-  <dt>Model files</dt><dd>The official SeedVR2 checkpoints (<code>seedvr2_ema_3b.pth</code>, <code>ema_vae.pth</code>; for the 7B the official <code>seedvr2_ema_7b.pth</code> and <code>seedvr2_ema_7b_sharp.pth</code>), loaded unchanged by both.</dd>
-  <dt>Engines</dt><dd>Sharplight CUDA and Vulkan providers, reduced precision (f16 products); the official ByteDance-Seed/SeedVR inference code on PyTorch 2.14 with bf16 autocast and flash attention, in its fastest setting that fits in 32 GB.</dd>
-  <dt>Procedure</dt><dd>The same 30 fps clip, 33 frames in one batch (65 and 17 in the extra rows), 2x upscaling with the wavelet colour fix, seed 42; end to end from reading the input video to writing the output video.</dd>
-  <dt>Statistic</dt><dd>Median of 5 runs after one warm-up, on both; peak GPU memory sampled every 100 ms.</dd>
-  <dt>Log</dt><dd><a href="https://github.com/infernitytech/sharplight/blob/main/docs/benchmarks.md#1104-end-to-end">110.4</a>, <a href="https://github.com/infernitytech/sharplight/blob/main/docs/benchmarks.md#1081-results">108.1</a></dd>
-</dl>
-
-{% include benchmark-chart.html id="seedvr2-pytorch" %}
-
-### Further SeedVR2 cases (earlier build)
-
-Measured with the build of log section 108, before the convolution change of section 110 that took the 480p case from
-15.7 s to 8.9 s; not yet repeated. End to end, median of 5 runs, Sharplight on CUDA.
-
-| Case | Sharplight | Official PyTorch | Peak memory (Sharplight / PyTorch) |
-|---|---:|---:|---|
-| 3B, 65 frames, 416 x 240 → 832 x 480 | 30.80 s | 19.35 s | 26.1 / 30.7 GiB |
-| 3B, 33 frames, 832 x 480 → 1664 x 960 | 72.20 s (Vulkan 73.44 s) | out of memory in all three settings | 30.8 GiB / - |
-| 3B, 33 frames, 960 x 544 → 1920 x 1088 | out of memory | out of memory | - |
-
-Output against PyTorch's frames (same input frames and noise): worst frame 48.9 dB (3B, section 110.5); 44.2 dB (7B) and 42.7 dB (7B sharp) on the official checkpoints, CUDA and Vulkan
-(section 108.5).
-
-### Image generation and audio
-
-Correctness of image, speech and audio models is checked against their reference implementations
-([Models]({{ '/models/' | relative_url }})). Like-for-like speed comparisons against those implementations are not
-published yet.
-
-## Where Sharplight is behind
-
-- **Inter-token latency tail against vLLM at 16 streams**: closed for Llama-3.1-8B bf16 (p99 35 ms against vLLM's 33.5, at 1.01x its throughput and 100 ms against 326 ms time to first token; section 114). Still behind on Qwen3-8B-FP8 (p99 24 against 16 ms; section 113) and gpt-oss-20b (p99 47 against 13 ms, where the long prompt steps set the tail). On Llama the p95 is 33 against 21 ms: arriving prompts ride decode steps, which keeps our time to first token lower.
-- **NVFP4 checkpoints against vLLM at 64 streams**: 0.85x (Qwen3-8B) and 0.82x (Qwen3-30B-A3B MoE) of vLLM's throughput, and
-  0.97x for Qwen3-8B at 16 streams; vLLM ran its CUTLASS FP4 kernels (section 106).
-- **Llama-3.1-8B (bf16) against vLLM at 64-128 streams with mixed request lengths**: 0.99x and 0.92x; at 256 streams, where
-  the KV cache is full on both engines, Sharplight queues instead of preempting and its median time to first token is 4.0 s
-  against 2.1 s (section 105).
-- **Prompt processing against vLLM** (Vulkan provider, section 40): 0.70-0.90x on Qwen3-8B (bf16 and FP8) at 512-8192
-  tokens, 0.74-0.88x on every model at 8192 tokens.
-- **Gemma 4 31B on CUDA against llama.cpp**: 512-token prompts 0.89x, single-stream generation 0.96x, generation after a
-  128K-token prompt 0.80x (section 79).
-- **Qwen3-Coder-Next with experts in system memory, CUDA**: generation 0.99x of llama.cpp by the mean of 5 runs; the
-  first run after a load is slower (about 80 against 96 tokens/s), the later ones about 5 % ahead (section 111).
-- **gpt-oss-120b MXFP4 with experts in system memory, CUDA**: 512-token prompts 0.85x of llama.cpp (544 against 640
-  tokens/s; 0.96x when all experts are page-locked, as llama.cpp's `-lm none` keeps them in memory), generation 1.06x
-  ahead (llama-bench's mean of 5 runs on both sides, section 111). On Vulkan, prompts 0.81x and generation 1.19x.
-- **Gemma 4 31B, one sequence, CUDA**: 0.98x of llama.cpp in the batched-generation test (section 107).
-- **GLM-5.2 from disk**: 0.75x of llama.cpp in a first run with an empty expert cache; the first prompt of DeepSeek-V4-Flash
-  takes 6.0 s against llama.cpp's 2.0 s (section 87).
-- **TensorRT**: ahead on convnext-tiny, mobilesam, yolov10n, ssd-10, segformer-b0 (batch 1) and resnet50 (batch 8) by
-  1.08-1.23x (section 99).
-- **SeedVR2 65-frame clips** (earlier build, section 108): 1.59x of the official PyTorch inference's time, not yet repeated
-  with the faster convolutions of section 110. The 7B's speed against the official code has not been measured like for like on
-  the official checkpoints yet. 1920 x 1088 output does not fit in 32 GB (nor for PyTorch).
-- **Single-stream generation against llama.cpp CUDA** (Vulkan provider, section 34): 1 to 12 % behind, most on the smallest
-  models.
-
-## Not measured here
-
-- **Other GPUs.** Tests pass on an AMD integrated GPU and a software Vulkan driver; no published benchmarks for AMD or
-  Intel yet.
-- **Apple silicon.** The Metal provider has only been measured on a virtualized CI machine (log section 41), which is
-  indicative only and not charted.
-- **CPU.** Comparisons from an earlier machine are in the log; they will be added when re-measured.
-- **Image generation and audio speed** against their reference implementations (see above).
-- **Quality.** Correctness is covered by reference comparisons: [Models]({{ '/models/' | relative_url }}).
+Results for other workloads were measured in November 2026 on a different GPU (NVIDIA RTX PRO 4500 Blackwell, 32 GB)
+with earlier builds, before the matrix above. They are not repeated here. Read them in the engine's
+[benchmark log]({{ gh }}/docs/benchmarks.md), with the build each one was measured at:
+serving against vLLM (sections 104-106 and 113-114), batched generation and models larger than the GPU against
+llama.cpp (sections 107 and 111), experts read from disk (sections 85 and 87), ONNX models against onnxruntime and
+TensorRT (section 99) and SeedVR2 video restoration against the official implementation (sections 108 and 110).
+Serving and ONNX are being re-measured; the results will appear on this page.
 
 ## Reproduce
 
-Scripts are in `bench/`; model paths are placeholders.
+Scripts are in the engine repository under [`bench/s1292/`]({{ gh }}/bench/s1292/README.md), raw results in
+`bench/results/s1292/`.
 
 ```bash
-# Serving against vLLM (section 104): one server per engine, then the load generator and the batched text check
-FIRST=1 CONCS="16 64" ROUNDS=1 bench/s16_serve.sh sharplight qwen <Qwen3-8B-FP8> "16 64" --provider cuda
-FIRST=1 CONCS="16 64" ROUNDS=1 bench/s16_serve.sh vllm qwen <Qwen3-8B-FP8> "16 64" --gpu-memory-utilization 0.6
-
-# 64-256 streams with mixed lengths (section 105); vLLM: --gpu-memory-utilization 0.9 --max-num-batched-tokens 2048
-SLOTS=256 CTX_PER_SLOT=2560 PER_OVERRIDE=8 LOADGEN_ARGS="--gauges --length-mix" \
-  bench/s16_serve.sh sharplight qwen <Qwen3-8B-FP8> "64 128 256" --provider cuda --max-queue 4096 --kv-tokens 127632
-
-# NVFP4 against vLLM (section 106)
-QUIET_GPU=1 bench/s16_serve.sh sharplight q8 <Qwen3-8B-NVFP4.slm> "1 16 64" --provider cuda
-QUIET_GPU=1 VLLM_VENV=<venv> bench/s16_serve.sh vllm q8 <Qwen3-8B-NVFP4> "1 16 64" --gpu-memory-utilization 0.6 --linear-backend cutlass
-
-# Batched generation and experts in system memory against llama.cpp (sections 107 and 111), both engines per run
-bench/same_stat_batched.sh out qwen3-8b <Qwen3-8B-Q4_K_M.gguf> cuda 1,16,32,48,64 A sl-first
-bench/same_stat_offload.sh out coder-next <Qwen3-Coder-Next-Q4_K_M.gguf> vulkan 16 B llama-first
-bench/offload_selected_experts.sh out A sl-first oss cn q122
-
-# Experts on disk (sections 85 and 87)
-sharplight <model.gguf> --provider cuda --cpu-offload --experts-on-disk --expert-cache 24G --ctx 4096 -p "The capital of France is" -n 24
-
-# ONNX (section 99)
-python3 bench/onnx/parity_bench.py run gpu.jsonl --rounds 2 --engines sl-cuda,sl-cuda-fast,ort-cuda,ort-cuda-strict
-
-# SeedVR2 against the official inference (sections 108 and 110): both engines, then Sharplight with the current build
-MODEL=<SeedVR2-3B> INPUTS=<clips> OUT=out CASES="fox-240p-33:416:240:832:480 fox-360p-33:640:360:1280:720" bench/results/seedvr2/run-bench.sh
-VideoEnhancementBench --model <SeedVR2-3B> --provider cuda --input fox-240p-33.mp4 --width 832 --height 480 --runs 5 --warmup 1 --reduced-precision
+dotnet build samples/Sharplight.Cli -c Release
+# CUDA + Vulkan host: llama.cpp release builds in LLAMA_DIR, vLLM in a venv
+SHARPLIGHT_VK_DEVICES=<gpu> LLAMA_DIR=<dir> LLAMA_BUILD=<build> VLLM_VENV=<venv> bench/s1292/run.sh cuda vulkan
+# Apple silicon (Gemma 4 E4B only): llama.cpp Metal build, vllm-metal venv
+MODELS=e4b LLAMA_DIR=<llama.cpp>/build/bin VLLM_METAL_VENV=<venv> bench/s1292/run.sh metal
+# quality gate, tables and the charts on this page
+LLAMA_DIR=<dir> bench/s1292/quality.sh cuda vulkan
+python3 bench/s1292/table.py bench/results/s1292 --summary --md matrix.md
+python3 bench/s1292/simple_report.py --model e4b,qwen27b --md docs/benchmarks/<issue>.md --svg-dir docs/benchmarks/<issue>
 ```
 
-Full log, including dropped experiments and open gaps:
-[docs/benchmarks.md](https://github.com/infernitytech/sharplight/blob/main/docs/benchmarks.md).
-[Method]({{ '/docs/benchmark-methodology/' | relative_url }})
+If your results differ, or a setting is unfair to another engine, please
+[open an issue](https://github.com/infernitytech/sharplight/issues); the site will be corrected.
