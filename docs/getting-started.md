@@ -9,7 +9,8 @@ permalink: /docs/getting-started/
 
 - .NET 11 SDK
 - Windows or Linux (x64, ARM64), or macOS on Apple silicon
-- For GPU use: your GPU vendor's Vulkan driver. Without one, models run on the CPU.
+- For GPU use: your GPU vendor's Vulkan driver; on NVIDIA GPUs, alternatively the NVIDIA driver alone (R580 or later)
+  for the CUDA provider. Without a GPU driver, models run on the CPU. See [hardware]({{ '/docs/hardware/' | relative_url }}).
 - A model: a GGUF file, a Hugging Face checkpoint folder, an ONNX model or a `.slm` package
   ([verified models]({{ '/models/' | relative_url }}))
 
@@ -63,6 +64,7 @@ var services = new ServiceCollection()
 | `Sharplight.Core` | `AddSharplightTasks()`, `AddBuiltinArchitectures()`, `AddPackageImporter()` | task clients, model architectures, `.slm` packages |
 | `Sharplight.Import.Gguf` / `.HuggingFace` / `.Onnx` | `AddGgufImporter()`, `AddHuggingFaceImporter()`, `AddOnnxImporter()` | one source format each |
 | `Sharplight.Cpu`, `Sharplight.Vulkan` | `AddCpuProvider()`, `AddVulkanProvider()` | execution providers (register GPUs first) |
+| `Sharplight.Cuda` (not in `Sharplight`) | `AddCudaProvider()` | the CUDA provider for NVIDIA GPUs (preview) |
 | `Sharplight.AspNetCore` | `AddSharplightServer(...)` | HTTP endpoints |
 | `Sharplight.Extensions.AI` | `AddSharplightChatClient(...)` and others | `Microsoft.Extensions.AI` adapters |
 

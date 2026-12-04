@@ -12,7 +12,7 @@ been tried yet; that does not mean it fails.
 ## Levels
 
 A listed model **imports** (format read, architecture recognized, tokenizer and chat template or feature extractor
-included) and **runs** on the CPU provider, the Vulkan provider, or both.
+included) and **runs** on the CPU provider, a GPU provider (Vulkan, CUDA), or both.
 
 | Level | Meaning |
 |---|---|

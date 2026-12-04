@@ -7,8 +7,8 @@ permalink: /docs/model-formats/
 
 ## What Sharplight reads
 
-Pass the path as `ModelPath`; the importer is chosen from the file. All formats run on both the CPU and the Vulkan
-provider.
+Pass the path as `ModelPath`; the importer is chosen from the file. All formats run on the CPU, Vulkan and CUDA
+providers.
 
 - GGUF
 - Hugging Face checkpoints (safetensors)
