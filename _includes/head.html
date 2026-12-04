@@ -1,10 +1,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F5F6FA" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0E1015" media="(prefers-color-scheme: dark)">
-<script>(function(){try{var t=localStorage.getItem('sl-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+<meta name="theme-color" content="#F5F6FA" media="(prefers-color-scheme: light)">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem('sl-theme'),a=localStorage.getItem('sl-accent');if(t){d.setAttribute('data-theme',t);}if(a){d.setAttribute('data-accent',a);}}catch(e){}})();</script>
 {% seo %}
 <link rel="icon" type="image/png" href="{{ '/assets/img/icon.png' | relative_url }}">
 <link rel="apple-touch-icon" href="{{ '/assets/img/icon.png' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/tokens.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">

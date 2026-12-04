@@ -5,6 +5,16 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   // theme toggle (default follows prefers-color-scheme)
+  // <picture> light/dark sources follow a theme chosen with the toggle, not only the system setting
+  var syncPictures = function () {
+    var t = document.documentElement.getAttribute('data-theme');
+    $$('picture source[media*="prefers-color-scheme"], picture source[data-media]').forEach(function (s) {
+      if (!s.hasAttribute('data-media')) s.setAttribute('data-media', s.getAttribute('media'));
+      var m = s.getAttribute('data-media'), light = /light/.test(m);
+      s.setAttribute('media', !t ? m : ((t === 'light') === light ? 'all' : 'not all'));
+    });
+  };
+  syncPictures();
   var tt = $('.theme-toggle');
   if (tt) tt.addEventListener('click', function () {
     var cur = document.documentElement.getAttribute('data-theme') ||
@@ -12,7 +22,24 @@
     var next = cur === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
     try { localStorage.setItem('sl-theme', next); } catch (e) {}
+    syncPictures();
   });
+
+  // accent palette (Studio's palettes from the design tokens; tokens.css [data-accent=...])
+  var accents = $$('[data-set-accent]');
+  var markAccent = function () {
+    var cur = document.documentElement.getAttribute('data-accent') || 'violet';
+    accents.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-set-accent') === cur ? 'true' : 'false'); });
+  };
+  accents.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var a = b.getAttribute('data-set-accent');
+      document.documentElement.setAttribute('data-accent', a);
+      try { localStorage.setItem('sl-accent', a); } catch (e) {}
+      markAccent();
+    });
+  });
+  markAccent();
 
   // mobile nav
   var nt = $('.nav-toggle'), nav = $('#nav');

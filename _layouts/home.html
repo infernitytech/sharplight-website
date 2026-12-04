@@ -2,27 +2,41 @@
 layout: default
 body_class: home
 ---
-{% assign h = page.hero %}
+{% assign h = page.hero %}{% include catalog-stats.html %}
+{% assign hl = h.headline | split: ", " %}
 <section class="hero home-hero"><div class="wrap hero-grid">
-  <div>
-    <span class="badge">{{ h.badge }}</span>
-    <h1>{{ h.headline }}</h1>
+  <div class="hero-copy">
+    <p class="hero-tag"><span class="badge">{{ h.badge }}</span></p>
+    <h1>{{ hl[0] }}{% if hl[1] %},<span class="h1-second">{{ hl[1] }}</span>{% endif %}</h1>
     <p class="lead">{{ page.lead }}</p>
     <div class="btn-row hero-ctas">
       {% include download-compact.html label=h.primary.label %}
     </div>
-    <p class="code-line"><a href="{{ h.secondary.url | relative_url }}" aria-label="Quick start: {{ h.secondary.label }}"><code>{{ h.secondary.label }}</code></a></p>
-    <p class="muted small">{{ h.meta }}</p>
+    <p class="code-line"><a href="{{ h.secondary.url | relative_url }}" aria-label="Quick start: {{ h.secondary.label }}"><code><span class="prompt" aria-hidden="true">$</span> {{ h.secondary.label }}</code></a></p>
   </div>
-  <div class="hero-shot">
+  <div class="hero-art">{% include prism.html %}</div>
+</div>
+<div class="wrap">
+  <dl class="spec">
+    <div><dt>License</dt><dd>MIT · free</dd></div>
+    <div><dt>Runtime</dt><dd>.NET · pure C#</dd></div>
+    <div><dt>Backends</dt><dd>CUDA · Vulkan · Metal · CPU</dd></div>
+    <div><dt>Systems</dt><dd>Windows · Linux · macOS</dd></div>
+    {%- if cat_total > 0 %}<div><dt>Checked models</dt><dd><a class="plain" href="{{ '/models/' | relative_url }}">{{ cat_total }}</a></dd></div>{% endif %}
+  </dl>
+</div></section>
+
+<div class="wrap fig-wrap">
+  <figure class="fig">
     <picture>
       <source media="(prefers-color-scheme: light)" srcset="{{ '/assets/img/studio/' | append: h.image | append: '-light.png' | relative_url }}">
       <img src="{{ '/assets/img/studio/' | append: h.image | append: '.png' | relative_url }}" alt="{{ h.image_alt }}" width="1440" height="900" fetchpriority="high">
     </picture>
-  </div>
-</div></section>
+    <figcaption><span class="fig-no">Fig. 01</span> {{ h.image_alt }} · {{ h.meta }}</figcaption>
+  </figure>
+</div>
 
-<section class="section section-alt" aria-labelledby="speed"><div class="wrap">
+<section class="section" aria-labelledby="speed"><div class="wrap">
   <p class="eyebrow">Performance</p>
   <h2 id="speed">{{ page.speed.title }}</h2>
   <p class="lead">{{ page.speed.text }}</p>
@@ -41,27 +55,30 @@ body_class: home
   </div>
 </div></section>
 
-<section class="section section-alt" aria-labelledby="products"><div class="wrap">
+<section class="section" aria-labelledby="products"><div class="wrap">
   <p class="eyebrow">Products</p>
   <h2 id="products">One engine, three ways to use it</h2>
-  <div class="grid products">
-    {% for p in page.products %}<div class="card product">
-      <span class="muted small">{{ p.kind }}</span>
-      <h3>{{ p.name }}</h3>
-      <p>{{ p.text }}</p>
-      <p><a class="btn {% if forloop.first %}{% else %}btn-ghost{% endif %}" href="{{ p.url | relative_url }}">{{ p.link }}</a></p>
-    </div>{% endfor %}
-  </div>
+  <ul class="product-rows">
+    {% for p in page.products %}<li>
+      <a class="product-row" href="{{ p.url | relative_url }}">
+        <span class="pr-kind">{{ p.kind }}</span>
+        <span class="pr-title">{{ p.name }}</span>
+        <span class="pr-text">{{ p.text }}</span>
+        <span class="pr-go">{{ p.link }}</span>
+      </a>
+    </li>{% endfor %}
+  </ul>
 </div></section>
 
-<div class="wrap page home-body">
-  <div class="prose">{{ content }}</div>
-</div>
+<section class="section" aria-label="In practice"><div class="wrap">
+  <p class="eyebrow">In practice</p>
+  <div class="prose home-body">{{ content }}</div>
+</div></section>
 
 <section class="cta-band" aria-labelledby="cta"><div class="wrap">
   <h2 id="cta">{{ page.cta_band.title }}</h2>
   <p class="lead">{{ page.cta_band.text }}</p>
-  <div class="btn-row center-row">
+  <div class="btn-row">
     <a class="btn btn-big" href="{{ '/download/' | relative_url }}">Download Studio</a>
     <a class="btn btn-big btn-ghost" href="https://www.nuget.org/packages/Sharplight">NuGet package</a>
     <a class="btn btn-big btn-ghost" href="{{ '/enterprise/' | relative_url }}">Enterprise: talk to us</a>

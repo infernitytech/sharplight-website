@@ -1,8 +1,9 @@
 ---
 layout: default
 ---
-<article class="wrap page">
-  <header class="page-head">
+<article class="page-shell">
+  <header class="page-head"><div class="wrap">
+    <p class="crumbs"><a href="{{ '/' | relative_url }}">sharplight</a>{% assign parts = page.url | split: '/' %}{% assign trail = '' %}{% for s in parts %}{% if s != '' %}{% assign trail = trail | append: '/' | append: s %}<span aria-hidden="true">/</span>{% if forloop.last %}<span>{{ s }}</span>{% else %}<a href="{{ trail | append: '/' | relative_url }}">{{ s }}</a>{% endif %}{% endif %}{% endfor %}</p>
     {% if page.status %}<span class="badge">{{ page.status }}</span>{% endif %}
     <h1>{{ page.title }}</h1>
     {% if page.lead %}<p class="lead">{{ page.lead }}</p>{% endif %}
@@ -10,6 +11,6 @@ layout: default
       {% if page.cta.primary %}<a class="btn" href="{{ page.cta.primary.url | relative_url }}">{{ page.cta.primary.label }}</a>{% endif %}
       {% if page.cta.secondary %}<a class="btn btn-ghost" href="{{ page.cta.secondary.url | relative_url }}">{{ page.cta.secondary.label }}</a>{% endif %}
     </div>{% endif %}
-  </header>
-  <div class="prose">{{ content }}</div>
+  </div></header>
+  <div class="wrap page"><div class="prose">{{ content }}</div></div>
 </article>

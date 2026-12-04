@@ -15,16 +15,33 @@ Jekyll 4 site, published with GitHub Pages; the repository is public, so only pu
   the same-file claim / tiles / summary and the per-file tables (`files=` of `benchmark-report.html`).
 - Data: `scripts/sync-data.py` (catalog, Studio releases), `scripts/sync-icons.py` (icon set from the engine's
   `design/icons.json` into `_data/icons.json`; draw with `{% include icon.html name="bolt" %}`).
+- Design tokens: `scripts/sync-tokens.py` copies the engine's generated `src/Sharplight.DesignTokens/wwwroot/sharplight-tokens.css`
+  to `assets/css/tokens.css` (never edit it by hand; change `design/tokens.json` in the engine and re-sync).
+- No Ruby/podman on a machine: `micromamba create -p <dir> -c conda-forge ruby=3.3 compilers make` works without root.
 
 ## Layout and components
 
-- Navigation: `_data/nav.yml` (Product / Studio / Enterprise / Benchmarks / Docs). The Download button and the theme
-  toggle are in `_includes/header.html`.
+- Navigation: `_data/nav.yml` (Product / Studio / Enterprise / Benchmarks / Docs; numbered by CSS). The Download button,
+  accent swatches and theme toggle are in `_includes/header.html`.
 - Layouts: `home` (index.md: hero, proof, pillars, products, prose, CTA band, all driven by front matter), `enterprise`
   (enterprise.md: hero with `headline`, `hero_points`, `closing`; the body is HTML sections), `page`, `doc`.
-- Section components in `assets/css/site.css`: `.section` / `.section-alt`, `.eyebrow`, `.benefits` + `.benefit`
-  (`.benefits.three` for 3 columns), `.cta-band`, `.faq`, `.steps`, `.diagram` (`.dia-wide` desktop SVG, `.dia-tall`
-  under 700 px). Colors come only from the CSS custom properties (Studio's design tokens, `sharplight/design/tokens.json`).
+- Look (#1544): an "instrument / datasheet" design, not a SaaS template. Hairline rules instead of floating cards,
+  mono labels (`--mono`, token caption size) for indices / keys / captions, a measuring grid behind hero, page heads and
+  CTA, an accent beam under the header. Keep new components in that language.
+- Colours, fonts, radii, spacing and shadows come only from `assets/css/tokens.css` (`--sl-*`); `site.css` maps them to
+  short aliases (`--bg`, `--text`, `--accent`, `--hair`, ...) and never repeats a token value. Readable accent / semantic
+  text is the token colour mixed towards `--text` (`--accent-text`, `--ok`, `--warn`), so one rule works in both themes.
+  Literals allowed only for the fixed benchmark engine colours (`--e-*`) and the display heading sizes. Weights: the token
+  weights (max 600).
+- Themes and accents: dark is the default (tokens), `data-theme` / `data-accent` on `<html>` (saved in localStorage
+  `sl-theme` / `sl-accent`, applied in `head.html` before paint). The header's swatches offer Studio's five palettes
+  (`_data/accents.yml`); everything accent-coloured must use `--accent*` / `--sl-color-accent*` so it follows the choice.
+- Section components in `assets/css/site.css`: `.section` (its `.wrap` is a two-column grid: the `.eyebrow` sits in the
+  left rail, auto-numbered "§ 01..." per page by a CSS counter, with the beam node; everything else goes right), `.benefits`
+  + `.benefit` (ruled cells, auto-numbered; `.benefits.three`), `.grid` + `.card`, `.product-rows`, `.spec` (key/value
+  strip), `.fig` (figure with crop marks), `.cta-band`, `.faq`, `.steps`, `.diagram` (`.dia-wide` desktop SVG, `.dia-tall`
+  under 700 px). `prose > h2` are numbered too. Hero art: `_includes/prism.html` (one beam -> one ray per backend; params
+  `beam`, `rays="Name|sub,..."`).
 - Benchmark numbers are never typed into pages. `_includes/benchmark-proof.html` shows the teaser (`benchmark-teaser.html`,
   data synced from the engine repo) and falls back to a sentence without numbers when `_data/bench/llm.json` is missing.
 - Claims: "one of the fastest inference engines we measured", always naming the comparison and linking /benchmarks/;

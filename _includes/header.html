@@ -1,12 +1,21 @@
 <header class="site-header">
   <a class="skip" href="#main">Skip to content</a>
   <div class="wrap bar">
-    <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/img/icon.png' | relative_url }}" alt="" width="28" height="28"><span>Sharplight</span></a>
+    <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/img/icon.png' | relative_url }}" alt="" width="26" height="26"><span>Sharplight</span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span></button>
     <nav id="nav" class="nav" aria-label="Main">
-      {% for n in site.data.nav %}{% if page.url == n.url or page.url contains n.url %}{% assign cur = true %}{% else %}{% assign cur = false %}{% endif %}<a href="{{ n.url | relative_url }}"{% if cur %} aria-current="page"{% endif %}>{{ n.title }}</a>{% endfor %}
-      <a class="btn btn-small" href="{{ '/download/' | relative_url }}"{% if page.url == '/download/' %} aria-current="page"{% endif %}>Download</a>
-      <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Toggle theme"><span aria-hidden="true">◐</span></button>
+      <ol class="nav-links">
+      {%- for n in site.data.nav %}{% if page.url == n.url or page.url contains n.url %}{% assign cur = true %}{% else %}{% assign cur = false %}{% endif %}
+        <li><a href="{{ n.url | relative_url }}"{% if cur %} aria-current="page"{% endif %}>{{ n.title }}</a></li>
+      {%- endfor %}
+      </ol>
+      <div class="nav-tools">
+        <div class="accents" role="group" aria-label="Accent colour (Studio's palettes)">
+          {%- for a in site.data.accents %}<button type="button" class="swatch" data-accent="{{ a.id }}" data-set-accent="{{ a.id }}" aria-pressed="false" aria-label="{{ a.name }}" title="{{ a.name }}"></button>{% endfor -%}
+        </div>
+        <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Toggle theme"><span class="tt-dark">Dark</span><span class="tt-light">Light</span></button>
+        <a class="btn btn-small" href="{{ '/download/' | relative_url }}"{% if page.url == '/download/' %} aria-current="page"{% endif %}>Download</a>
+      </div>
     </nav>
   </div>
 </header>
