@@ -25,6 +25,9 @@ Jekyll 4 site, published with GitHub Pages; the repository is public, so only pu
 - Section components in `assets/css/site.css`: `.section` / `.section-alt`, `.eyebrow`, `.benefits` + `.benefit`
   (`.benefits.three` for 3 columns), `.cta-band`, `.faq`, `.steps`, `.diagram` (`.dia-wide` desktop SVG, `.dia-tall`
   under 700 px). Colors come only from the CSS custom properties (Studio's design tokens, `sharplight/design/tokens.json`).
+- Models page (`models.md`): `_includes/models-browser.html` renders every catalog entry as a table row at build time;
+  `assets/js/models.js` adds the per-task tabs (one per `_data/kinds.yml` kind with entries; the hidden task `<select>`
+  stays the no-JS fallback and the state), the word-AND search over each row's `data-q`, and keeps `?kind=&q=…` in the URL.
 - Benchmark numbers are never typed into pages. `_includes/benchmark-proof.html` shows the teaser (`benchmark-teaser.html`,
   data synced from the engine repo) and falls back to a sentence without numbers when `_data/bench/llm.json` is missing.
 - Claims: "one of the fastest inference engines we measured", always naming the comparison and linking /benchmarks/;

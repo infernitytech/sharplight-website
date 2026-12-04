@@ -9,7 +9,7 @@ scripts: [models.js]
 {% include catalog-stats.html %}
 
 {% comment %}
-The catalog browser is rendered here from verified-models.json (schema: docs/verified-catalog.md in the engine repository).
+The catalog browser (task tabs + search, _includes/models-browser.html + assets/js/models.js) is rendered here from verified-models.json (schema: docs/verified-catalog.md in the engine repository).
 Counts in this copy are as of the catalog dated 2026-11-16; render them from the JSON ("updated" and the entries) instead
 of hard-coding. Per entry show: name, family, kind, level badge, variants (label, format, quantization, size from files,
 memoryBytes as "needs about"), license, gated badge, verification.reference / .summary / .providers / .date, companions,

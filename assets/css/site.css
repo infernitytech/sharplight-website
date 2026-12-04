@@ -135,6 +135,22 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;font-weight:600
 /* models */
 .filters{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0;align-items:end}
 .filters input[type=search]{padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;min-width:220px}
+.m-search{flex:1 1 100%;display:flex;flex-direction:column;gap:6px}
+.m-search label{font-weight:600}
+.filters .m-search input[type=search]{width:100%;max-width:640px;padding:12px 16px;font-size:1.05rem;border-radius:10px}
+kbd{font-family:var(--mono);font-size:.8em;padding:1px 6px;border:1px solid var(--border);border-bottom-width:2px;border-radius:5px;background:var(--surface)}
+.m-tabs[hidden]{display:none}
+.m-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 0;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.m-tabs [role=tab]{font:inherit;font-size:.9rem;padding:7px 12px;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.m-tabs [role=tab]:hover{border-color:var(--accent)}
+.m-tabs [role=tab][aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.m-tabs .m-n{font-size:.75rem;font-variant-numeric:tabular-nums;padding:0 7px;border-radius:99px;background:var(--inline);color:var(--text2)}
+.m-tabs [aria-selected=true] .m-n{background:color-mix(in srgb,var(--on-accent) 25%,transparent);color:var(--on-accent)}
+.m-tabs .m-none:not([aria-selected=true]){color:var(--muted)}
+.m-status{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.linkish{font:inherit;background:none;border:0;padding:0;color:var(--accent-text);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.m-one-kind .m-kind{display:none}
+@media(max-width:700px){.m-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.m-tabs [role=tab]{flex:none}}
 .pill{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:99px;background:var(--inline);color:var(--text2);margin:0 4px 4px 0}
 /* server */
 .cluster-svg{width:100%;height:auto;max-width:720px}
