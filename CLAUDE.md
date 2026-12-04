@@ -8,6 +8,9 @@ Jekyll 4 site, published with GitHub Pages; the repository is public, so only pu
   `podman run --rm -v "$PWD":/site:Z -w /site docker.io/library/ruby:3.3 bash -c 'bundle config set --local path /site/.vendor-podman && bundle install && bundle exec jekyll build'`
   (`.vendor-podman/` is git-ignored).
 - Internal links: `python3 scripts/check-links.py _site /sharplight-website`.
+- Benchmarks: `python3 scripts/sync-benchmarks.py` (engine checkout at `../sharplight`) copies the engine's benchmark
+  reports (charts + numbers + source commit) into `assets/benchmarks/<key>/` and `_data/bench/<key>.json`; the pages
+  (`benchmarks*.md`, `_includes/benchmark-*.html`) render only that data. Keys and refresh steps: README.md.
 - Data: `scripts/sync-data.py` (catalog, Studio releases), `scripts/sync-icons.py` (icon set from the engine's
   `design/icons.json` into `_data/icons.json`; draw with `{% include icon.html name="bolt" %}`).
 
