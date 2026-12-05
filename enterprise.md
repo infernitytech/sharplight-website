@@ -34,7 +34,7 @@ closing:
     <div class="benefit">
       <span class="ico" aria-hidden="true">{% include icon.html name="lock" %}</span>
       <h3>Your data stays with you</h3>
-      <p>Prompts, documents and answers are processed on your servers. No external AI provider, no transfer to a third country. Designed for GDPR compliance.</p>
+      <p>Prompts, documents and answers are processed on your servers. No external AI provider, no transfer to a third country. Designed for GDPR compliance: <a href="{{ '/enterprise/gdpr/' | relative_url }}">data protection with Sharplight Server</a>.</p>
     </div>
     <div class="benefit">
       <span class="ico" aria-hidden="true">{% include icon.html name="chip" %}</span>
@@ -188,6 +188,8 @@ closing:
       <p>Your administrators see a warning in the console and the audit log. Nothing stops: models keep answering. At renewal we settle the difference using the counts your console shows. Nothing is reported to us automatically.</p></details>
     <details><summary>Does any of our data leave our network?</summary>
       <p>No. Models run on your servers and no external AI provider is involved. The license is a signed file that is checked locally, with no call home.</p></details>
+    <details><summary>How does Sharplight Server help us with the GDPR?</summary>
+      <p>You stay the controller and nothing is sent to us, so we are not a processor unless you give us access for support. In the product, administrators erase users, users export their conversations, and you set the retention of chats and the audit log. <a href="{{ '/enterprise/gdpr/' | relative_url }}">Data protection with Sharplight Server</a> lists what is stored, the security measures and what you do as the operator; a data processing agreement and a TOM annex are available on request.</p></details>
     <details><summary>Do we need NVIDIA GPUs?</summary>
       <p>No. Sharplight runs on NVIDIA, AMD and Intel GPUs, so you can buy by price and availability or use what you already have.</p></details>
     <details><summary>Will our existing applications work with it?</summary>

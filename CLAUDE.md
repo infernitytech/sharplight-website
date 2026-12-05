@@ -63,3 +63,7 @@ Jekyll 4 site, published with GitHub Pages; the repository is public, so only pu
   2026-12-05): no amounts, discounts or price factors on the site or in this repository, even in data files or comments.
   The model (16 GB capacity units, cap 8, unified memory half, CPU worker 1; named users; editions) comes from
   sharplight-server `docs/marketing/pricing-licensing-2026-12.md`; change both together.
+- GDPR page (#1733): `enterprise-gdpr.md` (`/enterprise/gdpr/`, layout `page`), linked from enterprise.md's "Your data
+  stays with you" benefit and the FAQ. Its only source is sharplight-server `docs/gdpr.md`; it lists only what that doc
+  says is built (not the gaps of its §9). When a gap closes there (per-user export, MFA requirement, cluster chat
+  retention, API key purge, TLS minimum), add it here too.
