@@ -476,3 +476,26 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;font-weight:var
   .accents{order:2}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* ---------- Server licensing (#1727): edition table, unit table, sizing helper ---------- */
+.table.editions{display:table;min-width:760px}
+.table.editions td[colspan]{color:var(--text2)}
+.table.editions .badge{margin-left:6px;vertical-align:middle}
+.table.lic-units{display:table;max-width:40rem}
+.table.lic-units caption{caption-side:bottom;text-align:left;padding-top:10px}
+.table.lic-units .num{text-align:right}
+.lic-calc{margin-top:32px;border-top:1px solid var(--hair);padding-top:24px}
+.lic-calc fieldset{border:0;padding:0;margin:0}
+.lic-calc legend,.lic-users label{display:block;font:var(--sl-font-size-caption) var(--mono);color:var(--text2);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em}
+.lic-rows ol{list-style:none;margin:0 0 12px;padding:0}
+.lic-rows li{display:grid;grid-template-columns:minmax(0,1fr) 6rem 2.6rem;gap:10px;margin-bottom:10px}
+.lic-calc input[type=number]{padding:9px 12px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-variant-numeric:tabular-nums;width:100%}
+.lic-calc input[type=number]:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px var(--soft)}
+.lic-calc select{width:100%;min-width:0}
+.lic-del{border:1px solid var(--border);border-radius:var(--r-md);background:transparent;color:var(--text2);font:inherit;font-size:1.2rem;cursor:pointer}
+.lic-del:hover{background:var(--hover);color:var(--text)}
+.lic-users{margin-top:24px;max-width:14rem}
+.lic-out{margin-top:32px}
+.lic-out dd{font-size:1.05rem;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.lic-rows li{grid-template-columns:minmax(0,1fr) 4.5rem 2.6rem}}
+#lic-add::after{content:"+"}

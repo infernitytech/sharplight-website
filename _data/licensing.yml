@@ -1,0 +1,32 @@
+# Sharplight Server license model (issue #1727): editions, the two meters and the license types, rendered by
+# _includes/licensing.html on the Enterprise page and used by the sizing helper (assets/js/licensing.js, fed via jsonify).
+# Source: sharplight-server docs/marketing/pricing-licensing-2026-12.md (#1698) and docs/licensing.md.
+# The product owner decided (#1727, Q75) that prices are on request: no amounts, discounts or price factors in this
+# public repository.
+
+# Capacity unit rule (the GPU-memory meter).
+cu:
+  gb: 16              # 1 capacity unit = 16 GB of accelerator memory, rounded up per device
+  cap: 8              # at most 8 units per device
+  unified_share: 0.5  # unified-memory devices count half their memory
+  cpu_worker: 1       # a worker node without an accelerator counts 1 unit
+
+community: { nodes: 1, gpus: 2, users: 10 }
+evaluation: { days: 60, nodes: 2, gpus: 8, users: 25 }
+standard: { nodes: 4, cu: 64, users: 1000 }
+
+# Device choices of the sizing helper and the example table. mem = GB of accelerator memory; unified = shared system
+# memory (counts half); cpu = worker node without an accelerator.
+devices:
+  - { id: g16, name: "RTX 4060 Ti 16 GB / RTX 2000 Ada / RTX A4000", mem: 16 }
+  - { id: rtx4090, name: "RTX 4090", mem: 24 }
+  - { id: rtx5090, name: "RTX 5090 / RTX 5000 Ada", mem: 32 }
+  - { id: l40s, name: "L40S / RTX 6000 Ada / Radeon PRO W7900", mem: 48 }
+  - { id: h100, name: "H100 / A100 80 GB", mem: 80 }
+  - { id: rtxpro6000, name: "RTX PRO 6000 Blackwell", mem: 96 }
+  - { id: h200, name: "H200", mem: 141 }
+  - { id: b200, name: "B200 / B300, Instinct MI300X / MI325X / MI355X", mem: 192 }
+  - { id: macmini64, name: "Mac mini 64 GB", mem: 64, unified: true }
+  - { id: spark, name: "DGX Spark / GB10, Ryzen AI Max 128 GB", mem: 128, unified: true }
+  - { id: macstudio, name: "Mac Studio Ultra 256-512 GB", mem: 256, unified: true }
+  - { id: cpu, name: "Worker node without GPU (CPU inference)", cpu: true }

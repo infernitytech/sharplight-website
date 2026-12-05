@@ -56,3 +56,10 @@ Jekyll 4 site, published with GitHub Pages; the repository is public, so only pu
 - Claims: "one of the fastest inference engines we measured", always naming the comparison and linking /benchmarks/;
   never "the fastest". Enterprise copy only promises what sharplight-server's README and docs/ describe; no customer
   names, prices, internal hostnames or dates.
+- Server licensing (#1727): `_includes/licensing.html` (four sections on enterprise.md: meters + unit table, editions,
+  license types, sizing helper) renders from `_data/licensing.yml`; `assets/js/licensing.js` turns hardware rows + users
+  into capacity units, the fitting edition and a prefilled quote mail (no-JS: the form stays hidden, a `<noscript>` line
+  explains the rule). `/pricing/` redirects to `/enterprise/#licensing`. **Prices are on request** (owner decision Q75,
+  2026-12-05): no amounts, discounts or price factors on the site or in this repository, even in data files or comments.
+  The model (16 GB capacity units, cap 8, unified memory half, CPU worker 1; named users; editions) comes from
+  sharplight-server `docs/marketing/pricing-licensing-2026-12.md`; change both together.

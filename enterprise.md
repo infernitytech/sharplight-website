@@ -10,15 +10,17 @@ description: >-
   Data stays in your network. OpenAI-compatible APIs, clustering, sign-in and tenancy, plus hardware and consulting.
 permalink: /enterprise/
 status: Early access
+scripts: [licensing.js]
 hero_points:
   - Your data stays in your network
   - OpenAI- and Anthropic-compatible APIs
   - NVIDIA, AMD and Intel GPUs
+  - Licensed per GPU memory and user, no token fees
 closing:
   title: Let's talk about your AI on your hardware
   text: >-
     Tell us which models you have in mind, how many people will use them, and what hardware you have or plan. We
-    answer with a concrete proposal: software, hardware, or both.
+    answer with a concrete proposal and a written quote: software, hardware, or both.
 ---
 <section class="section" aria-labelledby="benefits"><div class="wrap">
   <p class="eyebrow">Why Sharplight Server</p>
@@ -144,11 +146,13 @@ closing:
       <tr><th scope="row">Separation</th><td>None</td><td>Isolated spaces with their own models, keys, quotas and data</td></tr>
       <tr><th scope="row">Chat for staff</th><td>Studio on each desktop</td><td>In the browser, with tools and attachments</td></tr>
       <tr><th scope="row">Operations</th><td>None</td><td>Metrics, traces, audit log, rolling upgrades</td></tr>
-      <tr><th scope="row">License</th><td>MIT, free</td><td>Commercial</td></tr>
+      <tr><th scope="row">License</th><td>MIT, free</td><td>Commercial, with a free Community edition (<a href="#licensing">licensing</a>)</td></tr>
     </tbody>
   </table></div>
   <p class="small muted">Nothing in the open-source products requires a contract. Server is built on the same engine.</p>
 </div></section>
+
+{% include licensing.html %}
 
 <section class="section" aria-labelledby="offer"><div class="wrap">
   <p class="eyebrow">What you get</p>
@@ -178,6 +182,10 @@ closing:
   <div class="faq">
     <details><summary>Can we use Sharplight Server today?</summary>
       <p>Sharplight Server is in early access with a small number of organizations. Write to us and we will tell you what fits your case. We do not announce dates we cannot keep.</p></details>
+    <details><summary>What does Sharplight Server cost?</summary>
+      <p>Prices are on request while Server is in early access. A license counts GPU memory in capacity units of 16 GB and the people who sign in; there are no fees per token or request. The Community edition is free for one node with two GPUs and ten users, also in production. <a href="#sizing">Count your hardware and ask for a quote</a>.</p></details>
+    <details><summary>What happens if we use more than we licensed?</summary>
+      <p>Your administrators see a warning in the console and the audit log. Nothing stops: models keep answering. At renewal we settle the difference using the counts your console shows. Nothing is reported to us automatically.</p></details>
     <details><summary>Does any of our data leave our network?</summary>
       <p>No. Models run on your servers and no external AI provider is involved. The license is a signed file that is checked locally, with no call home.</p></details>
     <details><summary>Do we need NVIDIA GPUs?</summary>

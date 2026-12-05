@@ -12,7 +12,7 @@ permalink: /open-source/
 | Sharplight (engine, NuGet packages, command-line tools) | [MIT](https://github.com/infernitytech/sharplight/blob/main/LICENSE) | [public](https://github.com/infernitytech/sharplight) |
 | Sharplight Studio | MIT | public |
 | Verified-model catalog | MIT | public |
-| Sharplight Server (in development) | commercial | closed |
+| Sharplight Server (in development) | commercial ([editions and licensing]({{ '/enterprise/#licensing' | relative_url }})) | closed |
 
 Models have their own licenses; the [model list]({{ '/models/' | relative_url }}) shows each one.
 

@@ -1,0 +1,126 @@
+{%- comment -%}Sharplight Server license model (#1727): meters, editions, license types and the sizing helper. Data:
+_data/licensing.yml; behaviour: assets/js/licensing.js (enterprise.md lists it in `scripts`). Prices are on request
+(owner decision), so nothing here shows an amount.{%- endcomment -%}
+{%- assign L = site.data.licensing -%}
+{%- assign mail = 'mailto:' | append: site.contact_email | append: '?subject=Sharplight%20Server%20quote' -%}
+<section class="section" id="licensing" aria-labelledby="licensing-title"><div class="wrap">
+  <p class="eyebrow">Licensing</p>
+  <h2 id="licensing-title">Licensed by GPU memory and by people, never by token</h2>
+  <p class="lead">A Sharplight Server license counts two things you already know: how much GPU memory runs models, and how many people sign in. What runs on that hardware is yours to use as much as you like.</p>
+  <div class="benefits three">
+    <div class="benefit">
+      <span class="ico" aria-hidden="true">{% include icon.html name="memory" %}</span>
+      <h3>GPU memory, in capacity units</h3>
+      <p>One capacity unit is {{ L.cu.gb }} GB of GPU memory, rounded up per GPU and capped at {{ L.cu.cap }} units per GPU. Memory decides which models fit, so a workstation card counts less than a data-centre GPU. Unified memory (Apple silicon, DGX Spark, Ryzen AI Max) counts half; a worker node without a GPU counts {{ L.cu.cpu_worker }}.</p>
+    </div>
+    <div class="benefit">
+      <span class="ico" aria-hidden="true">{% include icon.html name="key" %}</span>
+      <h3>People who sign in</h3>
+      <p>A user is a person who can sign in to the console or the chat. API keys, service accounts and applications calling the endpoints do not count and are not limited by the license.</p>
+    </div>
+    <div class="benefit">
+      <span class="ico" aria-hidden="true">{% include icon.html name="bolt" %}</span>
+      <h3>No token meter</h3>
+      <p>No fees per token or request and no rate limits from us: your GPUs produce as much as they can. A faster engine release makes your hardware worth more, not your bill higher.</p>
+    </div>
+  </div>
+  <div class="table-scroll"><table class="table lic-units">
+    <caption class="small muted">How common hardware counts</caption>
+    <thead><tr><th scope="col">Device</th><th scope="col">Memory</th><th scope="col" class="num">Capacity units</th></tr></thead>
+    <tbody>
+    {%- for d in L.devices %}
+      {%- if d.cpu -%}{%- assign units = L.cu.cpu_worker -%}{%- assign memtext = 'no GPU' -%}
+      {%- else -%}
+        {%- assign m = d.mem -%}{%- assign memtext = d.mem | append: ' GB' -%}
+        {%- if d.unified -%}{%- assign m = d.mem | times: L.cu.unified_share -%}{%- assign memtext = memtext | append: ' unified, counts ' | append: m | append: ' GB' -%}{%- endif -%}
+        {%- assign units = m | times: 1.0 | divided_by: L.cu.gb | ceil -%}{%- if units > L.cu.cap -%}{%- assign units = L.cu.cap -%}{%- endif -%}
+      {%- endif %}
+      <tr><td>{{ d.name }}</td><td>{{ memtext | replace: '.0 GB', ' GB' }}</td><td class="num">{{ units }}</td></tr>
+    {%- endfor %}
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="section section-alt" id="editions" aria-labelledby="editions-title"><div class="wrap">
+  <p class="eyebrow">Editions</p>
+  <h2 id="editions-title">Start free, grow into Standard or Enterprise</h2>
+  <p class="lead">Every edition runs the same software. Paid editions differ in size, scale-out and support, not in sign-in: Active Directory, Kerberos and SAML come with every paid edition at no extra charge.</p>
+  <div class="table-scroll"><table class="table compare editions">
+    <thead><tr><th scope="col"></th><th scope="col">Community</th><th scope="col">Standard</th><th scope="col">Enterprise</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Price</th><td>Free, also in production</td><td>Yearly subscription, on request</td><td>Yearly subscription or perpetual, on request</td></tr>
+      <tr><th scope="row">Size</th><td>{{ L.community.nodes }} node, {{ L.community.gpus }} GPUs, {{ L.community.users }} users</td><td>Up to {{ L.standard.nodes }} nodes, {{ L.standard.cu }} capacity units, {{ L.standard.users | divided_by: 1000 }},{{ L.standard.users | modulo: 1000 | prepend: '00' | slice: -3, 3 }} users</td><td>Unlimited</td></tr>
+      <tr><th scope="row">Models and APIs</th><td colspan="3">All model kinds, OpenAI- and Anthropic-compatible endpoints, chat in the browser, tools and MCP with approval, the signed model feed, quotas, usage records, metrics and the audit log, in every edition</td></tr>
+      <tr><th scope="row">Sign-in</th><td>Passwords, OpenID Connect</td><td>Also AD / LDAP, Kerberos, SAML, MFA</td><td>Also AD / LDAP, Kerberos, SAML, MFA</td></tr>
+      <tr><th scope="row">Organization</th><td>One account</td><td>One account, unlimited spaces</td><td>Unlimited accounts, for groups and service providers</td></tr>
+      <tr><th scope="row">Cluster</th><td>Single node</td><td>Placement, replicas, failover, rolling upgrades at one site</td><td>Also several sites and a redundant control plane</td></tr>
+      <tr><th scope="row">Planned modules</th><td>No</td><td>Retrieval as an add-on <span class="badge">planned</span></td><td>Retrieval, agents and models split across nodes included <span class="badge">planned</span></td></tr>
+      <tr><th scope="row">After expiry</th><td>Never expires</td><td>30 days grace, then read-only administration; inference never stops</td><td>60 days grace, then read-only administration; inference never stops</td></tr>
+      <tr><th scope="row">Support</th><td>GitHub and community</td><td>Business hours (Mon–Fri, 8–18 CET), portal and email</td><td>24/7 for critical incidents, phone, a named contact</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">Trying it out: a free {{ L.evaluation.days }}-day evaluation license unlocks every feature on up to {{ L.evaluation.nodes }} nodes, {{ L.evaluation.gpus }} GPUs and {{ L.evaluation.users }} users.</p>
+</div></section>
+
+<section class="section" id="license-types" aria-labelledby="types-title"><div class="wrap">
+  <p class="eyebrow">License types</p>
+  <h2 id="types-title">Buy it the way your organization buys software</h2>
+  <div class="benefits">
+    <div class="benefit">
+      <span class="ico" aria-hidden="true">{% include icon.html name="refresh" %}</span>
+      <h3>Annual subscription</h3>
+      <p>The default for Standard and Enterprise: updates and support included, invoiced yearly in advance. Multi-year terms with a fixed price are available.</p>
+    </div>
+    <div class="benefit">
+      <span class="ico" aria-hidden="true">{% include icon.html name="lock" %}</span>
+      <h3>Perpetual license</h3>
+      <p>For Enterprise and the public sector, when the purchase must come from a capital budget. Optional yearly maintenance keeps updates and support; without it you keep the last release you received.</p>
+    </div>
+    <div class="benefit">
+      <span class="ico" aria-hidden="true">{% include icon.html name="globe" %}</span>
+      <h3>Service providers</h3>
+      <p>Hosting companies and IT service providers who run private AI for their clients pay monthly, after the fact, by capacity and by monthly active users, with one account per client.</p>
+    </div>
+    <div class="benefit">
+      <span class="ico" aria-hidden="true">{% include icon.html name="heart" %}</span>
+      <h3>Education, research and non-profits</h3>
+      <p>Universities, research institutes and non-profit organizations get special terms. Young companies can start on Standard at a reduced first-year rate.</p>
+    </div>
+    <div class="benefit">
+      <span class="ico" aria-hidden="true">{% include icon.html name="chip" %}</span>
+      <h3>With our hardware</h3>
+      <p>Inference servers from us come with a multi-year Standard license installed and tested, so hardware, license and installation are one order.</p>
+    </div>
+    <div class="benefit">
+      <span class="ico" aria-hidden="true">{% include icon.html name="document" %}</span>
+      <h3>Partners and OEM</h3>
+      <p>System houses resell Sharplight Server at the same terms. Software vendors who ship it inside their product get an OEM agreement.</p>
+    </div>
+  </div>
+  <p class="small muted">The license is a signed file checked on your servers; nothing is reported to us. Going over a licensed amount shows a warning to your administrators and never stops anything. At renewal we settle any difference with the counts your console shows.</p>
+</div></section>
+
+<section class="section section-alt" id="sizing" aria-labelledby="sizing-title"><div class="wrap">
+  <p class="eyebrow">Your quote</p>
+  <h2 id="sizing-title">Count your hardware and people, then ask for a quote</h2>
+  <p class="lead">Prices are on request while Sharplight Server is in early access. Tell us what you run and we answer with a written quote for Standard and Enterprise.</p>
+  <script type="application/json" id="lic-data">{{ L | jsonify }}</script>
+  <form class="lic-calc" id="lic-calc" data-mail="{{ site.contact_email }}" hidden>
+    <fieldset class="lic-rows"><legend>Hardware running models</legend>
+      <ol id="lic-rows"></ol>
+      <button type="button" class="btn btn-small btn-ghost" id="lic-add">Add hardware</button>
+    </fieldset>
+    <div class="lic-users">
+      <label for="lic-users-n">People who sign in</label>
+      <input type="number" id="lic-users-n" min="0" step="1" value="50" inputmode="numeric">
+    </div>
+    <dl class="spec lic-out" aria-live="polite">
+      <div><dt>Capacity units</dt><dd id="lic-cu">0</dd></div>
+      <div><dt>Users</dt><dd id="lic-u">0</dd></div>
+      <div><dt>Edition</dt><dd id="lic-ed">Community</dd></div>
+    </dl>
+    <p class="small muted" id="lic-note"></p>
+    <div class="btn-row"><a class="btn btn-big" id="lic-quote" href="{{ mail }}">Request a quote</a></div>
+  </form>
+  <noscript><p>Count each GPU's memory in units of {{ L.cu.gb }} GB (rounded up, at most {{ L.cu.cap }} per GPU) and the people who will sign in, and <a href="{{ mail }}">send us the numbers</a>.</p></noscript>
+</div></section>
