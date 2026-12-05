@@ -67,3 +67,9 @@ Jekyll 4 site, published with GitHub Pages; the repository is public, so only pu
   stays with you" benefit and the FAQ. Its only source is sharplight-server `docs/gdpr.md`; it lists only what that doc
   says is built (not the gaps of its §9). When a gap closes there (per-user export, MFA requirement, cluster chat
   retention, API key purge, TLS minimum), add it here too.
+- Privacy (#1736): `privacy.md` (`/privacy/`, German then English, both kept in step) states every data flow of the site
+  and of Studio's network use. The site sets no cookies and makes no third-party requests (no analytics, pixels, social
+  plugins, embeds, CDN fonts, forms posting elsewhere); preferences live only in localStorage. Anything that adds a data
+  flow (a form, a script or embed from another host, analytics, a new download host, a newsletter) needs the owner's OK
+  and updates `privacy.md` in both languages in the same change. Rules for marketing (email, leads, events, references,
+  social media) and the processing record: sharplight-server `docs/marketing/gdpr-marketing.md`.
