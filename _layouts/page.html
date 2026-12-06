@@ -3,7 +3,7 @@ layout: default
 ---
 <article class="page-shell">
   <header class="page-head"><div class="wrap">
-    <p class="crumbs"><a href="{{ '/' | relative_url }}">sharplight</a>{% assign parts = page.url | split: '/' %}{% assign trail = '' %}{% for s in parts %}{% if s != '' %}{% assign trail = trail | append: '/' | append: s %}<span aria-hidden="true">/</span>{% if forloop.last %}<span>{{ s }}</span>{% else %}<a href="{{ trail | append: '/' | relative_url }}">{{ s }}</a>{% endif %}{% endif %}{% endfor %}</p>
+    <p class="crumbs"><a href="{{ '/' | relative_url }}">Home</a>{% assign parts = page.url | split: '/' %}{% assign trail = '' %}{% for s in parts %}{% if s != '' %}{% assign trail = trail | append: '/' | append: s %}<span aria-hidden="true">/</span>{% if forloop.last %}<span>{{ s }}</span>{% else %}<a href="{{ trail | append: '/' | relative_url }}">{{ s }}</a>{% endif %}{% endif %}{% endfor %}</p>
     {% if page.status %}<span class="badge">{{ page.status }}</span>{% endif %}
     <h1>{{ page.title }}</h1>
     {% if page.lead %}<p class="lead">{{ page.lead }}</p>{% endif %}

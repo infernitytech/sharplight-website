@@ -1,7 +1,7 @@
 ---
 layout: enterprise
 title: "Sharplight Server: AI on your own hardware"
-headline: Own your AI. On your hardware. At top speed.
+headline: Run AI for your whole organization on servers you control
 lead: >-
   Sharplight Server runs language, speech and vision models for your whole organization on servers you control. It is
   built on one of the fastest inference engines we measured and works with GPUs from any vendor.
@@ -23,46 +23,37 @@ closing:
     answer with a concrete proposal and a written quote: software, hardware, or both.
 ---
 <section class="section" aria-labelledby="benefits"><div class="wrap">
-  <p class="eyebrow">Why Sharplight Server</p>
   <h2 id="benefits">Everything your organization needs to run AI in-house</h2>
   <div class="benefits">
     <div class="benefit">
-      <span class="ico" aria-hidden="true">{% include icon.html name="bolt" %}</span>
       <h3>More from every GPU</h3>
       <p>One of the fastest inference engines we measured, with continuous batching: many requests share every step on the GPU, and a shared prefix cache skips the parts of prompts it has already read. Fewer GPUs for the same load, and no per-token fees.</p>
     </div>
     <div class="benefit">
-      <span class="ico" aria-hidden="true">{% include icon.html name="lock" %}</span>
       <h3>Your data stays with you</h3>
       <p>Prompts, documents and answers are processed on your servers. No external AI provider, no transfer to a third country. Designed for GDPR compliance: <a href="{{ '/enterprise/gdpr/' | relative_url }}">data protection with Sharplight Server</a>.</p>
     </div>
     <div class="benefit">
-      <span class="ico" aria-hidden="true">{% include icon.html name="chip" %}</span>
       <h3>No GPU vendor lock-in</h3>
       <p>Runs on NVIDIA, AMD and Intel GPUs. Choose hardware by price and availability, and keep the servers you already have.</p>
     </div>
     <div class="benefit">
-      <span class="ico" aria-hidden="true">{% include icon.html name="layers" %}</span>
       <h3>One platform for text, speech and vision</h3>
       <p>Chat, embeddings and reranking, speech to text, text to speech, live spoken conversations, image understanding and classification, all on the same servers.</p>
     </div>
     <div class="benefit">
-      <span class="ico" aria-hidden="true">{% include icon.html name="server" %}</span>
       <h3>From one server to a cluster</h3>
       <p>Start with one machine. Add more and they join as equals. Models are placed by GPU memory, copied from node to node and fail over to other nodes. Upgrades roll through machine by machine.</p>
     </div>
     <div class="benefit">
-      <span class="ico" aria-hidden="true">{% include icon.html name="code" %}</span>
       <h3>Works with the apps you have</h3>
       <p>OpenAI- and Anthropic-compatible endpoints: existing clients change the base URL and the key. Tools and MCP servers run with approval and an egress policy.</p>
     </div>
     <div class="benefit">
-      <span class="ico" aria-hidden="true">{% include icon.html name="key" %}</span>
       <h3>Built for organizations</h3>
       <p>Isolated spaces per department or client. Sign-in through Active Directory / LDAP, Kerberos, OpenID Connect or SAML with multi-factor authentication. Roles, API keys, quotas, usage records and an audit log.</p>
     </div>
     <div class="benefit">
-      <span class="ico" aria-hidden="true">{% include icon.html name="chat" %}</span>
       <h3>Help from the people who build it</h3>
       <p>We size your hardware, plan the rollout and connect Sharplight to your systems. You talk to the engineers who write the engine.</p>
     </div>
@@ -70,14 +61,12 @@ closing:
 </div></section>
 
 <section class="section section-alt" id="proof" aria-labelledby="proof-title"><div class="wrap">
-  <p class="eyebrow">Performance</p>
   <h2 id="proof-title">Measured in the open</h2>
   <p class="lead">Every engine runs the same model files on the same GPU with the same procedure, and every number is published with its method.</p>
   {% include benchmark-proof.html chart=false %}
 </div></section>
 
 <section class="section" aria-labelledby="how"><div class="wrap">
-  <p class="eyebrow">How it works</p>
   <h2 id="how">Equal nodes, one model store, standard endpoints</h2>
   <div class="diagram">
   <svg class="cluster-svg dia-wide" viewBox="0 0 880 340" role="img" aria-labelledby="dia-t dia-d">
@@ -135,7 +124,6 @@ closing:
 </div></section>
 
 <section class="section section-alt" aria-labelledby="compare"><div class="wrap">
-  <p class="eyebrow">Open source and Server</p>
   <h2 id="compare">When the free engine is enough, and when you want Server</h2>
   <p class="lead">The open-source engine runs every model on every backend, for one application or one desktop. Sharplight Server serves many people at once: continuous batching, a shared prefix cache, clusters and models across nodes.</p>
   {% include editions-compare.html licensing_url="#licensing" %}
@@ -144,21 +132,17 @@ closing:
 {% include licensing.html %}
 
 <section class="section" aria-labelledby="offer"><div class="wrap">
-  <p class="eyebrow">What you get</p>
   <h2 id="offer">Software, hardware and consulting, each on its own or together</h2>
   <div class="grid">
     <div class="card">
-      <span class="ico" aria-hidden="true">{% include icon.html name="server" %}</span>
       <h3>Software</h3>
       <p><strong>Sharplight Server</strong> for Linux and Windows Server: cluster, spaces, sign-in, model management, chat and APIs.</p>
     </div>
     <div class="card">
-      <span class="ico" aria-hidden="true">{% include icon.html name="chip" %}</span>
       <h3>Hardware</h3>
       <p>Inference servers sized for your models and users, delivered with Sharplight installed and tested. Optional: Server runs on your own machines.</p>
     </div>
     <div class="card">
-      <span class="ico" aria-hidden="true">{% include icon.html name="sparkle" %}</span>
       <h3>Consulting</h3>
       <p>Use cases, model choice, capacity planning, rollout and integration into your systems, so you buy what you need.</p>
     </div>
@@ -166,7 +150,6 @@ closing:
 </div></section>
 
 <section class="section section-alt" aria-labelledby="faq"><div class="wrap faq-wrap">
-  <p class="eyebrow">FAQ</p>
   <h2 id="faq">Questions decision makers ask</h2>
   <div class="faq">
     <details><summary>Can we use Sharplight Server today?</summary>

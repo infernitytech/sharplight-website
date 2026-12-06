@@ -4,9 +4,9 @@ body_class: home
 ---
 {% assign h = page.hero %}{% include catalog-stats.html %}
 {% assign hl = h.headline | split: ", " %}
-<section class="hero home-hero"><div class="wrap hero-grid">
+<section class="hero home-hero"><div class="wrap">
+  <div class="hero-grid">
   <div class="hero-copy">
-    <p class="hero-tag"><span class="badge">{{ h.badge }}</span></p>
     <h1>{{ hl[0] }}{% if hl[1] %},<span class="h1-second">{{ hl[1] }}</span>{% endif %}</h1>
     <p class="lead">{{ page.lead }}</p>
     <div class="btn-row hero-ctas">
@@ -14,7 +14,7 @@ body_class: home
     </div>
     <p class="code-line"><a href="{{ h.secondary.url | relative_url }}" aria-label="Quick start: {{ h.secondary.label }}"><code><span class="prompt" aria-hidden="true">$</span> {{ h.secondary.label }}</code></a></p>
   </div>
-  <div class="hero-art">{% include prism.html %}</div>
+  </div>
 </div>
 <div class="wrap">
   <dl class="spec">
@@ -32,23 +32,20 @@ body_class: home
       <source media="(prefers-color-scheme: light)" srcset="{{ '/assets/img/studio/' | append: h.image | append: '-light.png' | relative_url }}">
       <img src="{{ '/assets/img/studio/' | append: h.image | append: '.png' | relative_url }}" alt="{{ h.image_alt }}" width="1440" height="900" fetchpriority="high">
     </picture>
-    <figcaption><span class="fig-no">Fig. 01</span> {{ h.image_alt }} · {{ h.meta }}</figcaption>
+    <figcaption>{{ h.image_alt }} · {{ h.meta }}</figcaption>
   </figure>
 </div>
 
 <section class="section" aria-labelledby="speed"><div class="wrap">
-  <p class="eyebrow">Performance</p>
   <h2 id="speed">{{ page.speed.title }}</h2>
   <p class="lead">{{ page.speed.text }}</p>
   {% include benchmark-proof.html %}
 </div></section>
 
 <section class="section" aria-labelledby="why"><div class="wrap">
-  <p class="eyebrow">Why Sharplight</p>
   <h2 id="why">{{ page.pillars_title }}</h2>
   <div class="benefits three">
     {% for b in page.pillars %}<div class="benefit">
-      <span class="ico" aria-hidden="true">{% include icon.html name=b.icon %}</span>
       <h3>{{ b.title }}</h3>
       <p>{{ b.text }}</p>
     </div>{% endfor %}
@@ -56,7 +53,6 @@ body_class: home
 </div></section>
 
 <section class="section" aria-labelledby="products"><div class="wrap">
-  <p class="eyebrow">Products</p>
   <h2 id="products">One engine, three ways to use it</h2>
   <ul class="product-rows">
     {% for p in page.products %}<li>
@@ -71,7 +67,6 @@ body_class: home
 </div></section>
 
 <section class="section" aria-label="In practice"><div class="wrap">
-  <p class="eyebrow">In practice</p>
   <div class="prose home-body">{{ content }}</div>
 </div></section>
 

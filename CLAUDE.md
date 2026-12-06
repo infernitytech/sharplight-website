@@ -25,9 +25,13 @@ Jekyll 4 site, published with GitHub Pages; the repository is public, so only pu
   and theme toggle are in `_includes/header.html`.
 - Layouts: `home` (index.md: hero, proof, pillars, products, prose, CTA band, all driven by front matter), `enterprise`
   (enterprise.md: hero with `headline`, `hero_points`, `closing`; the body is HTML sections), `page`, `doc`.
-- Look (#1544): an "instrument / datasheet" design, not a SaaS template. Hairline rules instead of floating cards,
-  mono labels (`--mono`, token caption size) for indices / keys / captions, a measuring grid behind hero, page heads and
-  CTA, an accent beam under the header. Keep new components in that language.
+- Look (#1967 design audit, replaces #1544's "instrument" look): whitespace and type contrast structure the pages.
+  Borders, colour and motion only where they show state or hierarchy (focus, hover, selected tab, warnings, table rows);
+  no measuring grids, glows, gradient beams, crop marks or decorative animation. No eyebrow labels above headings and no
+  auto-numbered sections / cells / nav items; mono type only for code, commands, identifiers and numbers in tables.
+  Badges only for non-default states (Early access, planned, gated, a weaker catalog level, the detected download).
+  No decorative icons on headings or benefit items; no card grids (benefits are a plain text grid). Copy: plain nouns
+  and verbs about the reader's task; no slogans, buzzwords or emoji.
 - Colours, fonts, radii, spacing and shadows come only from `assets/css/tokens.css` (`--sl-*`); `site.css` maps them to
   short aliases (`--bg`, `--text`, `--accent`, `--hair`, ...) and never repeats a token value. Readable accent / semantic
   text is the token colour mixed towards `--text` (`--accent-text`, `--ok`, `--warn`), so one rule works in both themes.
@@ -43,12 +47,9 @@ Jekyll 4 site, published with GitHub Pages; the repository is public, so only pu
   in `head.html` before paint). The accent is fixed to orange, Studio's Amber palette: `data-accent="amber"` on `<html>`
   in `_layouts/default.html` (#1925; no accent selector, `head.html` deletes the old `sl-accent` key). Everything
   accent-coloured must use `--accent*` / `--sl-color-accent*`, never the hex values.
-- Section components in `assets/css/site.css`: `.section` (its `.wrap` is a two-column grid: the `.eyebrow` sits in the
-  left rail, auto-numbered "§ 01..." per page by a CSS counter, with the beam node; everything else goes right), `.benefits`
-  + `.benefit` (ruled cells, auto-numbered; `.benefits.three`), `.grid` + `.card`, `.product-rows`, `.spec` (key/value
-  strip), `.fig` (figure with crop marks), `.cta-band`, `.faq`, `.steps`, `.diagram` (`.dia-wide` desktop SVG, `.dia-tall`
-  under 700 px). `prose > h2` are numbered too. Hero art: `_includes/prism.html` (one beam -> one ray per backend; params
-  `beam`, `rays="Name|sub,..."`).
+- Section components in `assets/css/site.css`: `.section` (one column: h2, lead, content), `.benefits` + `.benefit`
+  (plain text grid; `.benefits.three`), `.grid` + `.card`, `.product-rows`, `.spec` (key/value strip), `.hero-points`,
+  `.fig` (screenshot figure), `.cta-band`, `.faq`, `.steps`, `.diagram` (`.dia-wide` desktop SVG, `.dia-tall` under 700 px).
 - Models page (`models.md`): `_includes/models-browser.html` renders every catalog entry as a table row at build time;
   `assets/js/models.js` adds the per-task tabs (one per `_data/kinds.yml` kind with entries; the hidden task `<select>`
   stays the no-JS fallback and the state), the word-AND search over each row's `data-q`, and keeps `?kind=&q=…` in the URL.

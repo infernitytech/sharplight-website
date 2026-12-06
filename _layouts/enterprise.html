@@ -3,9 +3,9 @@ layout: default
 body_class: enterprise
 ---
 {% assign mail = 'mailto:' | append: site.contact_email | append: '?subject=Sharplight%20Server' %}
-<section class="hero ent-hero"><div class="wrap hero-grid">
-  <div class="hero-copy">
-    {% if page.status %}<p class="hero-tag"><span class="badge">{{ page.status }}</span></p>{% endif %}
+<section class="hero ent-hero"><div class="wrap">
+  <div class="hero-grid">
+    {% if page.status %}<p><span class="badge">{{ page.status }}</span></p>{% endif %}
     <h1>{{ page.headline | default: page.title }}</h1>
     <p class="lead">{{ page.lead }}</p>
     <div class="btn-row">
@@ -13,9 +13,8 @@ body_class: enterprise
       <a class="btn btn-big btn-ghost" href="#proof">See the benchmarks</a>
     </div>
   </div>
-  <div class="hero-art">{% include prism.html beam="YOUR NETWORK · YOUR DATA" rays="NVIDIA|CUDA · Vulkan,AMD|Vulkan,Intel|Vulkan" %}</div>
 </div>
-{% if page.hero_points %}<div class="wrap"><dl class="spec spec-points">{% for p in page.hero_points %}<div><dt>{{ forloop.index | prepend: '0' }}</dt><dd>{{ p }}</dd></div>{% endfor %}</dl></div>{% endif %}
+{% if page.hero_points %}<div class="wrap"><ul class="hero-points">{% for p in page.hero_points %}<li>{{ p }}</li>{% endfor %}</ul></div>{% endif %}
 </section>
 {{ content }}
 <section class="cta-band" aria-labelledby="contact"><div class="wrap">

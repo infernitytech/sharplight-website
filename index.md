@@ -10,7 +10,6 @@ description: >-
   Vulkan, Metal and CPU, and one of the fastest inference engines we measured. Free desktop app: Sharplight Studio.
 permalink: /
 hero:
-  badge: Open source · MIT
   headline: Fast AI inference, native to .NET
   primary: { label: Download Studio, url: /download/ }
   secondary: { label: "dotnet add package Sharplight", url: /developers/ }
@@ -24,32 +23,26 @@ speed:
     engines most teams run today, and publish every number.
 pillars_title: Why Sharplight
 pillars:
-  - icon: bolt
-    title: Fast on the GPU you have
+  - title: Fast on the GPU you have
     text: >-
       Our own kernels for CUDA, Vulkan and Metal, and vectorized CPU code. Faster per GPU means fewer GPUs for the same
       work.
-  - icon: layers
-    title: Every kind of model
+  - title: Every kind of model
     text: >-
       Chat and text, embeddings, speech to text, text to speech, vision, image and video generation: one load path, one
       client pattern.
-  - icon: chip
-    title: Any GPU vendor
+  - title: Any GPU vendor
     text: >-
       NVIDIA through CUDA or Vulkan, AMD and Intel through Vulkan, Apple silicon through Metal. Choose hardware by price,
       not by lock-in.
-  - icon: code
-    title: Native to .NET
+  - title: Native to .NET
     text: >-
       One NuGet package, services.AddSharplight(), Microsoft.Extensions.AI adapters, and OpenAI- and Anthropic-compatible
       endpoints for ASP.NET Core.
-  - icon: check
-    title: Checked models
+  - title: Checked models
     text: >-
       A catalog of open models that states how each one was checked against its reference implementation.
-  - icon: heart
-    title: Open source
+  - title: Open source
     text: >-
       MIT licensed and developed in the open on GitHub. Free for commercial use, no account needed.
 products:
