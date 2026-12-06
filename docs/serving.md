@@ -58,12 +58,12 @@ using var host = new ModelHost(new ModelHostOptions { ReserveBytes = 2L << 30, I
 host.Register(new ModelRegistration
 {
     Name = "qwen3-4b",
-    Loader = new LlmChatModelLoader(loader, "qwen3-4b", "qwen3-4b-q4_k_m.gguf", load, new ChatModelOptions { Slots = 4 }),
+    Loader = new LlmChatModelLoader(loader, "qwen3-4b", "qwen3-4b-q4_k_m.gguf", load, new ChatModelOptions { MaxConcurrentRequests = 1 }),
 });
 ```
 
-`loader` is the container's `ModelLoader`, `load` an `LlmLoadOptions` with the devices, `Slots` the number of sequences
-advanced together.
+`loader` is the container's `ModelLoader`, `load` an `LlmLoadOptions` with the devices, `MaxConcurrentRequests` the
+number of requests that run at the same time (default 1; each extra one is a separate session with its own KV cache).
 
 ## Endpoints
 
@@ -76,28 +76,35 @@ advanced together.
 | Images, for registered generators | `/v1/images/generations` |
 | Operations | `/health`, `/health/live`, `/health/ready`, `/metrics` (Prometheus), `/admin/models` |
 
-Additional request fields: `priority`, `min_tokens`, `ignore_eos`, `user` (the fair-share tenant; else the API key),
+Additional request fields: `min_tokens`, `ignore_eos`, `user`,
 `response_format` (`json_object`, `json_schema`), strict tools, and the vLLM guided-decoding fields (`guided_json`,
 `guided_regex`, `guided_grammar`, `guided_choice`).
 
 ## Scheduling
 
-Chat requests run on a continuous-batching engine
-([measurements]({{ '/benchmarks/technical/#earlier-measurements' | relative_url }})):
+Each chat model serves one request at a time:
 
-- Several sequences advance in one forward pass.
-- Requests with the same prompt prefix share its cached state.
-- Running streams get their step first; new prompts fill the rest of each step's budget.
-- Queued requests are admitted by priority, then by fair share between tenants.
+- A request runs alone on a session of the model, with its own sampling. Further requests wait in a first-in, first-out
+  queue (`maxQueue`).
+- `slots` (`--slots`, `MaxConcurrentRequests`) above 1 runs that many independent sessions side by side, each with its
+  own KV cache; they are not merged into one forward pass.
+- A session keeps its context, so the next turn of a conversation reads only the new part of the prompt.
+- Speculative decoding (draft heads, n-gram drafts) and structured output work per request.
 - A full queue answers 429 with `Retry-After`. `/health/ready` answers 503 while a model loads or the server drains.
 
-`/metrics` exposes queue depth, batch size, step time, time-to-first-token and inter-token histograms, KV-cache use and
-speculation acceptance.
+`/metrics` exposes queue depth, running requests, time-to-first-token and inter-token histograms and speculation
+acceptance.
+
+Continuous batching (many requests in every forward pass), a prefix cache shared across requests, priorities and fair
+sharing between tenants are [Sharplight Server]({{ '/enterprise/' | relative_url }}) features; the many-requests
+[benchmarks]({{ '/benchmarks/' | relative_url }}) are measured with it.
 
 ## Limits
 
-One process on one machine, with API keys. Several machines, separate tenants and directory sign-in are the scope of
-Sharplight Server (in development): see [Enterprise]({{ '/enterprise/' | relative_url }}).
+One process on one machine, with API keys, one request at a time per model. Continuous batching, several machines,
+models split across nodes, separate tenants and directory sign-in are the scope of Sharplight Server (in development):
+see [Open source and Server]({{ '/open-source/#open-source-and-sharplight-server' | relative_url }}) and
+[Enterprise]({{ '/enterprise/' | relative_url }}).
 
 Source: [api-overview.md, sections 3 and 4](https://github.com/infernitytech/sharplight/blob/main/docs/api-overview.md),
 [model-hub.md](https://github.com/infernitytech/sharplight/blob/main/docs/model-hub.md).

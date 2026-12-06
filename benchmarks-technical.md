@@ -32,6 +32,8 @@ permalink: /benchmarks/technical/
   file**: Sharplight's GGUF numbers against llama.cpp on the identical GGUF, Sharplight's safetensors numbers against vLLM
   on the identical checkpoint. On Metal, vLLM (the vllm-metal plugin) runs MLX files only, so it runs its own MLX file of
   the same bit width.
+- Charts of many requests at once are labelled Sharplight Server: they use its continuous batching. Every other
+  chart is the open-source engine, one request at a time.
 - Backends ran on different hardware. Compare engines within one backend, not backends with each other.
 - Every Sharplight row names the engine commit it was measured at. The charts and tables on this site are copied
   unchanged from the engine reports by `scripts/sync-benchmarks.py`: the bar charts and their numbers from
@@ -64,8 +66,11 @@ the ratio is Sharplight's tokens per second divided by the other engine's on the
 {% include benchmark-report.html report=bars table=true files=r %}
 
 {% if site.data.bench.serving %}
-<h2 id="many-requests">Many requests at once</h2>
-{% include benchmark-report.html report=site.data.bench.serving table=true h=3 prefix="serving-" %}
+<h2 id="many-requests">Many requests at once: Sharplight Server</h2>
+<p class="bench-note">These charts are measured with <a href="{{ '/enterprise/' | relative_url }}">Sharplight Server</a>,
+whose continuous batching runs many requests in every step on the GPU. The open-source engine serves one request at a
+time per model; the charts above are its numbers. <a href="{{ '/open-source/#open-source-and-sharplight-server' | relative_url }}">Open source and Server</a></p>
+{% include benchmark-report.html report=site.data.bench.serving table=true h=3 prefix="serving-" server=true %}
 {% endif %}
 {% if site.data.bench.vit %}
 <h2 id="vision-models">Vision models (ONNX)</h2>
@@ -99,7 +104,8 @@ and the [benchmark log]({{ gh }}/docs/benchmarks.md).
 Results for other workloads were measured in November 2026 on a different GPU (NVIDIA RTX PRO 4500 Blackwell, 32 GB)
 with earlier builds, before the matrix above. They are not repeated here. Read them in the engine's
 [benchmark log]({{ gh }}/docs/benchmarks.md), with the build each one was measured at:
-serving against vLLM (sections 104-106 and 113-114), batched generation and models larger than the GPU against
+serving against vLLM (sections 104-106 and 113-114, with the continuous-batching engine that is now part of Sharplight
+Server), batched generation and models larger than the GPU against
 llama.cpp (sections 107 and 111), experts read from disk (sections 85 and 87), ONNX models against onnxruntime and
 TensorRT (section 99) and SeedVR2 video restoration against the official implementation (sections 108 and 110).
 Serving and ONNX are being re-measured; the results will appear on this page.

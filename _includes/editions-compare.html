@@ -1,0 +1,23 @@
+{%- comment -%}Open source vs Sharplight Server (#1949, open-core split #1946-#1948), shared by enterprise.md and
+open-source.md. Only what the engine's docs (hosting.md, api-overview.md section 3, kv-cache.md) and sharplight-server's
+README / docs describe. Parameter: licensing_url (where the editions and licenses are; default the enterprise page's #licensing).{%- endcomment -%}
+{%- if include.licensing_url -%}{%- assign lic = include.licensing_url -%}{%- else -%}{%- assign lic = '/enterprise/#licensing' | relative_url -%}{%- endif -%}
+<div class="table-scroll"><table class="table compare">
+  <thead><tr><th scope="col"></th><th scope="col">Open source: engine, Studio, CLI</th><th scope="col">Sharplight Server</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">For</th><td>Your application, your desktop, an endpoint for a team</td><td>Your whole organization, many people at once</td></tr>
+    <tr><th scope="row">Engine</th><td>The full engine: CUDA, Vulkan, Metal and CPU; text, speech, vision, image and video models; .NET packages, Studio, the <code>sharplight</code> command and the C API</td><td>The same engine</td></tr>
+    <tr><th scope="row">Serving</th><td>OpenAI- and Anthropic-compatible endpoints in ASP.NET Core, Studio or <code>sharplight serve</code>. One request at a time per model; further requests wait in a queue (or run as separate sessions side by side)</td><td>Continuous batching: many requests share every step on the GPU, the throughput of our <a href="{{ '/benchmarks/' | relative_url }}">many-requests benchmarks</a>. Priorities and fair sharing between groups</td></tr>
+    <tr><th scope="row">Prompt reuse</th><td>A conversation reuses its own context for the next turn</td><td>A prefix cache shared across requests and users, kept apart per space, and requests routed to the node that holds their prefix</td></tr>
+    <tr><th scope="row">Speculative decoding</th><td>Yes, per request</td><td>Yes</td></tr>
+    <tr><th scope="row">Machines</th><td>One</td><td>One to many, as a cluster: models placed by GPU memory, copied from node to node, failover</td></tr>
+    <tr><th scope="row">Models larger than a machine</th><td>CPU offload and experts read from disk</td><td>The same, plus one model across several nodes (preview)</td></tr>
+    <tr><th scope="row">Sign-in</th><td>API keys</td><td>AD / LDAP, Kerberos, OIDC, SAML, MFA, roles</td></tr>
+    <tr><th scope="row">Separation</th><td>None</td><td>Isolated spaces with their own models, keys, quotas and data</td></tr>
+    <tr><th scope="row">Chat for staff</th><td>Studio on each desktop</td><td>In the browser, with tools and attachments</td></tr>
+    <tr><th scope="row">Operations</th><td>Health probes and Prometheus metrics</td><td>Metrics, traces, audit log, rolling upgrades</td></tr>
+    <tr><th scope="row">Support</th><td>GitHub issues</td><td>From the engineers who build the engine</td></tr>
+    <tr><th scope="row">License</th><td>MIT, free</td><td>Commercial, with a free Community edition (<a href="{{ lic }}">licensing</a>)</td></tr>
+  </tbody>
+</table></div>
+<p class="small muted">Nothing in the open-source products requires a contract, and every model type and backend is in them. Server adds what serving many people across machines takes.</p>

@@ -65,15 +65,16 @@ Each kind has a whole-result method, a streaming method where it makes sense, an
 - Streams are produced by a background loop that never waits for the consumer.
 - Cancellation is observed between steps: a token, a denoising step, an audio window.
 - No synchronization context is captured. Results arrive on background threads; marshal UI updates yourself.
-- One request at a time per client; later requests wait. For concurrent text requests on one model, use the
-  [serving engine]({{ '/docs/serving/' | relative_url }}).
+- One request at a time per client; later requests wait. For text requests from several threads on one model, use an
+  engine (`IGenerationEngine`, [chat]({{ '/docs/chat/#with-the-engine-and-modelservice' | relative_url }})): it queues them.
+  Continuous batching of many requests is part of [Sharplight Server]({{ '/enterprise/' | relative_url }}).
 - `TaskModel.Load` and `LlmModel.Load` block; call them on a worker thread or use `TaskModel.LoadAsync`.
 
 ## Conventions
 
 - Types that own device memory or threads (models, task clients, sessions, engines) are `IDisposable`. Dispose in
   reverse order of creation; the container does this for what it created.
-- Thread-safe: `InferenceEngine`, `ModelHost`, `ModelService`, `EmbeddingModel`, `Reranker`. One thread at a time:
+- Thread-safe: engines (`IGenerationEngine`), `ModelHost`, `ModelService`, `EmbeddingModel`, `Reranker`. One thread at a time:
   sessions, generators, samplers.
 - Request options are immutable records with working defaults. Load and host options are classes with settable
   properties.

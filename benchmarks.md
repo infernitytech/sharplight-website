@@ -39,8 +39,11 @@ ran on different hardware. The comparisons on the identical file are on the
 {% include benchmark-report.html report=bars collapse=true h=3 %}
 
 {% if site.data.bench.serving %}
-<h2 id="many-requests">Many requests at once</h2>
-{% include benchmark-report.html report=site.data.bench.serving collapse=true h=3 prefix="serving-" %}
+<h2 id="many-requests">Many requests at once: Sharplight Server</h2>
+<p class="bench-note">These charts are measured with <a href="{{ '/enterprise/' | relative_url }}">Sharplight Server</a>,
+whose continuous batching runs many requests in every step on the GPU. The open-source engine serves one request at a
+time per model; the charts above are its numbers. <a href="{{ '/open-source/#open-source-and-sharplight-server' | relative_url }}">Open source and Server</a></p>
+{% include benchmark-report.html report=site.data.bench.serving collapse=true h=3 prefix="serving-" server=true %}
 {% endif %}
 {% if site.data.bench.vit %}
 <h2 id="vision-models">Vision models (ONNX)</h2>
@@ -48,7 +51,7 @@ ran on different hardware. The comparisons on the identical file are on the
 {% endif %}
 {% unless site.data.bench.serving and site.data.bench.vit %}
 <p class="bench-next"><strong>Coming next:</strong>
-{%- unless site.data.bench.serving %} many requests at once (1 to 64 people sharing one GPU) against vLLM and llama-server{% endunless %}
+{%- unless site.data.bench.serving %} many requests at once (1 to 64 people sharing one GPU, measured with Sharplight Server) against vLLM and llama-server{% endunless %}
 {%- unless site.data.bench.serving or site.data.bench.vit %};{% endunless %}
 {%- unless site.data.bench.vit %} vision transformers (ONNX) against ONNX Runtime and TensorRT{% endunless %}.
 They appear here as soon as the measurements are published.</p>
@@ -57,7 +60,7 @@ They appear here as soon as the measurements are published.</p>
 ## How we measure
 
 Every comparison runs the engines one at a time on the same GPU, with the same model file, all layers on the GPU,
-flash attention, one request at a time, no speculative decoding and no prompt cache. Other engines run their official
+flash attention, one request at a time (the many-requests charts excepted), no speculative decoding and no prompt cache. Other engines run their official
 builds. Each Sharplight number names the engine commit it was measured at, and a quality check (perplexity and a greedy
 answer) has to pass before a number counts. These are our own measurements; the scripts to re-run them on your hardware
 are in the engine repository.

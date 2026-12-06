@@ -68,6 +68,12 @@ Jekyll 4 site, published with GitHub Pages; the repository is public, so only pu
   (#1725), valid from general availability. Discounts, partner margins, perpetual factors, service-provider and add-on
   prices stay off the site. The model (16 GB capacity units, cap 8, unified memory half, CPU worker 1; named users;
   editions; user bands) comes from sharplight-server `docs/marketing/pricing-licensing-2026-12.md`; change both together.
+- Open core (#1949, engine #1946-#1948): the open engine serves one request at a time per model (FIFO queue, optional
+  side-by-side sessions, per-request speculation, multi-turn context reuse); continuous batching, the cross-request
+  prefix cache, priorities / tenant fair share and multi-node (distributed) inference are Sharplight Server features.
+  Never claim them for the open packages. The comparison table is `_includes/editions-compare.html` (enterprise.md
+  `#compare`, open-source.md); serving benchmark charts are labelled Sharplight Server (`server=true` of
+  `benchmark-report.html`), single-stream charts are the open engine's. Keep in step with the engine README / docs.
 - GDPR page (#1733): `enterprise-gdpr.md` (`/enterprise/gdpr/`, layout `page`), linked from enterprise.md's "Your data
   stays with you" benefit and the FAQ. Its only source is sharplight-server `docs/gdpr.md`; it lists only what that doc
   says is built (not the gaps of its §9). When a gap closes there (per-user export, MFA requirement, cluster chat

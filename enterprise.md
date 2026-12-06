@@ -29,7 +29,7 @@ closing:
     <div class="benefit">
       <span class="ico" aria-hidden="true">{% include icon.html name="bolt" %}</span>
       <h3>More from every GPU</h3>
-      <p>One of the fastest inference engines we measured, so each GPU serves more people. Fewer GPUs for the same load, and no per-token fees.</p>
+      <p>One of the fastest inference engines we measured, with continuous batching: many requests share every step on the GPU, and a shared prefix cache skips the parts of prompts it has already read. Fewer GPUs for the same load, and no per-token fees.</p>
     </div>
     <div class="benefit">
       <span class="ico" aria-hidden="true">{% include icon.html name="lock" %}</span>
@@ -137,19 +137,8 @@ closing:
 <section class="section section-alt" aria-labelledby="compare"><div class="wrap">
   <p class="eyebrow">Open source and Server</p>
   <h2 id="compare">When the free engine is enough, and when you want Server</h2>
-  <div class="table-scroll"><table class="table compare">
-    <thead><tr><th scope="col"></th><th scope="col">Sharplight engine and Studio</th><th scope="col">Sharplight Server</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">For</th><td>One application or one desktop</td><td>Your whole organization</td></tr>
-      <tr><th scope="row">Machines</th><td>One</td><td>One to many, as a cluster</td></tr>
-      <tr><th scope="row">Sign-in</th><td>API keys</td><td>AD / LDAP, Kerberos, OIDC, SAML, MFA, roles</td></tr>
-      <tr><th scope="row">Separation</th><td>None</td><td>Isolated spaces with their own models, keys, quotas and data</td></tr>
-      <tr><th scope="row">Chat for staff</th><td>Studio on each desktop</td><td>In the browser, with tools and attachments</td></tr>
-      <tr><th scope="row">Operations</th><td>None</td><td>Metrics, traces, audit log, rolling upgrades</td></tr>
-      <tr><th scope="row">License</th><td>MIT, free</td><td>Commercial, with a free Community edition (<a href="#licensing">licensing</a>)</td></tr>
-    </tbody>
-  </table></div>
-  <p class="small muted">Nothing in the open-source products requires a contract. Server is built on the same engine.</p>
+  <p class="lead">The open-source engine runs every model on every backend, for one application or one desktop. Sharplight Server serves many people at once: continuous batching, a shared prefix cache, clusters and models across nodes.</p>
+  {% include editions-compare.html licensing_url="#licensing" %}
 </div></section>
 
 {% include licensing.html %}

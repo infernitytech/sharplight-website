@@ -20,7 +20,7 @@ Types and members can still be renamed or moved between versions; the README's P
 | Loading | `Sharplight.Core` | `ModelLoader`, `TaskModel`, `TaskLoadOptions`, `LlmModel`, `LlmLoadOptions` |
 | Devices | `Sharplight.Core`, `.Cpu`, `.Vulkan`, `.Cuda` | `ExecutionProviderCatalog`, `DeviceSlot`, `CpuExecutionProvider`, `VulkanProvider`, `CudaProvider` |
 | Text generation | `Sharplight.Core` | `ITextGenerator`, `GenerationOptions`, `SamplingOptions`, `InferenceSession`, `Generator` |
-| Serving | `Sharplight.Core` | `InferenceEngine`, `GenerationRequest`, `ModelService`, `ChatRequest`, `ModelHost`, `OutputFormat`, `GrammarConstraint` |
+| Serving | `Sharplight.Core` | `IGenerationEngine`, `GenerationRequest`, `ModelService`, `ChatRequest`, `ModelHost`, `OutputFormat`, `GrammarConstraint` |
 | Retrieval | `Sharplight.Core` | `EmbeddingModel`, `Reranker`, `ITextEmbedder`, `ITextReranker` |
 | Speech | `Sharplight.Core` | `ISpeechRecognizer`, `SpeechRecognitionOptions`, `ISpeechSynthesizer`, `SpeechSynthesisOptions`, `VoiceProfile`, `AudioBuffer`, `WavFile` |
 | Images and video | `Sharplight.Core`, `Sharplight.Video` | `IImageGenerator`, `ImageGenerationRequest`, `ImageGenerationOptions`, `IVideoGenerator`, `VideoEncoderCatalog`, `PngCodec` |

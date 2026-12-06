@@ -74,7 +74,7 @@ Transcription text = await recognizer.TranscribeAsync(WavFile.Read("talk.wav"));
 
 `Sharplight.AspNetCore`: OpenAI-compatible (`/v1/chat/completions`, `/v1/completions`, `/v1/models`, `/v1/embeddings`,
 `/v1/audio/transcriptions`, `/v1/images/generations`) and Anthropic-compatible (`/v1/messages`) endpoints, health probes,
-Prometheus metrics, continuous batching.
+Prometheus metrics. Each model serves one request at a time; further requests wait in a bounded queue.
 
 ```csharp
 var builder = WebApplication.CreateBuilder(args);
@@ -90,7 +90,8 @@ app.MapSharplightServer();      // everything the options enable
 app.Run();
 ```
 
-Also: structured output (JSON schema, regex, grammars), tool calls, priorities, per-tenant fair sharing.
+Also: structured output (JSON schema, regex, grammars), tool calls, several models per process.
+Continuous batching for many users at once is part of [Sharplight Server]({{ '/enterprise/' | relative_url }}).
 [Serving guide]({{ '/docs/serving/' | relative_url }})
 
 ## Microsoft.Extensions.AI
@@ -115,8 +116,10 @@ var answer = await chat.GetResponseAsync("Why is the sky blue?");
 - **Providers**: Vulkan GPU and CPU, with fallback kernels for features a device lacks.
   [Hardware]({{ '/docs/hardware/' | relative_url }})
 - **`.slm` packages**: one file with optimized graphs, weights and optional precompiled GPU code.
-- **Serving**: continuous batching, shared prompt-prefix cache, speculative decoding, several models per process with
-  load on demand and eviction.
+- **Serving**: one request at a time per model with a bounded queue, multi-turn context reuse, speculative decoding,
+  several models per process with load on demand and eviction. Continuous batching, a prefix cache shared across
+  requests and multi-node inference are [Sharplight Server]({{ '/enterprise/' | relative_url }}) features.
+  [Open source and Server]({{ '/open-source/#open-source-and-sharplight-server' | relative_url }})
 - **Hub client**: search, download, verify and convert Hugging Face models from code or the command line.
 
 ## Packages

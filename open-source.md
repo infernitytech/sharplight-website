@@ -1,7 +1,7 @@
 ---
 title: Open source
 lead: Sharplight and Sharplight Studio are MIT licensed and developed in the open.
-description: License, contributing and governance of Sharplight, and how the open-source products relate to the commercial Sharplight Server.
+description: License, contributing and governance of Sharplight, and what the open-source products and the commercial Sharplight Server each include.
 permalink: /open-source/
 ---
 
@@ -16,11 +16,16 @@ permalink: /open-source/
 
 Models have their own licenses; the [model list]({{ '/models/' | relative_url }}) shows each one.
 
-## The commercial product
+## Open source and Sharplight Server
 
 Sharplight is developed by Infernity Technologies GmbH. Sharplight Server, hardware and consulting pay for that work.
-The server is built on the engine's public NuGet packages; engine work it needs that is useful to others goes into the
-open-source repository. [Enterprise]({{ '/enterprise/' | relative_url }})
+The open-source engine is complete for running models: every backend, every model type, the .NET packages, Studio, the
+command line and the C API, and OpenAI-compatible endpoints that serve one request at a time per model. Serving many
+people at once is Sharplight Server's job: continuous batching, a prefix cache shared across requests, clusters and
+models spread over several machines. Server is built on the engine's public packages; engine fixes and speed-ups go
+into the open-source repository. [Enterprise]({{ '/enterprise/' | relative_url }})
+
+{% include editions-compare.html %}
 
 ## Credits
 

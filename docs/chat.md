@@ -21,30 +21,30 @@ var answer = await chat.GetResponseAsync("Why is the sky blue?");
 Console.WriteLine(answer.Text);
 ```
 
-The default backend runs one generation at a time. For many callers on one model, back the client with an
-`InferenceEngine` (implement `ITextGenerationBackend`).
+The default backend runs one generation at a time. For callers on several threads, use an engine (below): it queues
+their requests.
 
 ## With the engine and ModelService
 
-`InferenceEngine` is the continuous-batching scheduler the HTTP endpoints use: several sequences per forward pass,
-requests from any thread, shared prompt-prefix cache. `ModelService` adds the chat template and parses reasoning and
-tool calls.
+An engine (`IGenerationEngine`, from `model.CreateEngine`) is what the HTTP endpoints use: it takes requests from any
+thread, runs one at a time on a session of the model and queues the rest. `ModelService` adds the chat template and
+parses reasoning and tool calls.
 
 ```csharp
 var loader = provider.GetRequiredService<ModelLoader>();
 using var model = LlmModel.Load(loader, "qwen3-4b-q4_k_m.gguf", new LlmLoadOptions { Devices = [slot], ContextLength = 8192 });
-using var engine = new InferenceEngine(model.CreateBatchDecoder(slots: 4), model.Tokenizer);
+using var engine = model.CreateEngine(new ChatModelOptions { MaxConcurrentRequests = 1 });
 
-var service = new ModelService(engine, model.ChatTemplate, new ModelServiceOptions { ModelName = "qwen3" });
-var result = await service.StartChat(new ChatRequest
+var service = new ModelService(engine, new ModelServiceOptions { ModelName = "qwen3" });   // the chat template comes with the engine
+var result = await service.Submit(new ChatRequest
 {
     Messages = [new ChatTurn("system", "Answer briefly."), new ChatTurn("user", "Name three primary colours.")],
     MaxTokens = 128,
 }).CompleteAsync();
-Console.WriteLine(result.Choices[0].Content);          // also .Reasoning, .ToolCalls, .Usage
+Console.WriteLine(result.Choices[0].Text);             // also .Reasoning, .ToolCalls, .Usage
 ```
 
-`StartChat` builds and tokenizes the prompt synchronously; call it from a worker thread.
+`Submit` builds and tokenizes the prompt synchronously; call it from a worker thread.
 
 ## Structured output
 
@@ -85,14 +85,15 @@ parameter schema.
 
 ## Scheduling
 
-- Running sequences step first; new prompts fill the rest of each step's token budget, so a long prompt does not stall
-  running streams.
-- Queued requests are admitted by `Priority`, then by fair share between tenants (`Tenant`), favoring whoever used
-  least recently.
-- A cancelled request frees its slot at the next step.
-- A full queue raises `QueueFullException`; over HTTP, status 429 with `Retry-After`.
-- `engine.GetMetrics()` returns queue depth, slot use, time-to-first-token and inter-token histograms and prefix-cache
-  hits.
+- Queued requests run in arrival order, one at a time per session. `MaxConcurrentRequests` above 1 runs that many
+  independent sessions side by side, each with its own KV cache.
+- A session keeps its context: when the next prompt continues the conversation, only the new part is read.
+- A cancelled request frees its session at the next step; a queued one leaves the queue.
+- A full queue (`MaxQueue`) raises `QueueFullException`; over HTTP, status 429 with `Retry-After`.
+- `engine.GetMetrics()` returns queue depth, running requests and time-to-first-token and inter-token histograms.
+
+Continuous batching (many sequences in one forward pass), a prefix cache shared across requests, `Priority` and fair
+share between tenants are features of [Sharplight Server]({{ '/enterprise/' | relative_url }}).
 
 ## Speculative decoding
 

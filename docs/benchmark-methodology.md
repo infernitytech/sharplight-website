@@ -41,8 +41,9 @@ repository by a script. Before / after numbers, profiles, dropped experiments an
 
 ## What the numbers do not show
 
-- **Many requests at once.** These charts are one request at a time. Serving many people on one GPU is a separate
-  benchmark, in progress; it will be added to the benchmark pages.
+- **Many requests at once.** These charts are one request at a time, the open-source engine's mode. Serving many
+  people on one GPU uses Sharplight Server's continuous batching and is a separate benchmark, labelled Sharplight
+  Server on the benchmark pages.
 - **Other hardware.** One NVIDIA GPU and one Apple Mac. AMD and Intel GPUs pass our tests through Vulkan but are not
   benchmarked yet.
 - **Variance.** Differences under about 3-5 % are within normal run-to-run variation; read them as a tie.
