@@ -1,7 +1,0 @@
-# The accent palettes of Studio's settings (design/tokens.json "accent-palette"; the colours come from assets/css/tokens.css
-# [data-accent=...]). The header's swatches set data-accent on <html>; site.js remembers the choice (localStorage sl-accent).
-- { id: violet, name: Violet }
-- { id: ocean, name: Ocean }
-- { id: emerald, name: Emerald }
-- { id: amber, name: Amber }
-- { id: rose, name: Rose }

@@ -20,7 +20,7 @@ Diese Website ist eine statische Website und wird über GitHub Pages bereitgeste
 
 Wir setzen keine Cookies, keine Analyse-, Werbe- oder Tracking-Dienste, keine Social-Media-Plugins und keine eingebetteten Inhalte Dritter (Videos, Karten, Beiträge) ein. Schriften, Skripte und der Suchindex der Dokumentation werden von dieser Website selbst ausgeliefert; es werden keine Drittanbieter-CDNs oder -Schriften geladen.
 
-Ihre Wahl des hellen oder dunklen Designs und der Akzentfarbe wird nur lokal in Ihrem Browser gespeichert (localStorage, Schlüssel `sl-theme` und `sl-accent`) und nie übertragen. Sie können diese Einträge jederzeit über die Browsereinstellungen löschen.
+Ihre Wahl des hellen oder dunklen Designs wird nur lokal in Ihrem Browser gespeichert (localStorage, Schlüssel `sl-theme`) und nie übertragen. Sie können diesen Eintrag jederzeit über die Browsereinstellungen löschen.
 
 ### Funktionen, die nur in Ihrem Browser laufen
 
@@ -68,7 +68,7 @@ This is a static website hosted on GitHub Pages (GitHub, Inc., USA). When you vi
 
 We use no cookies, no analytics, advertising or tracking services, no social media plugins and no embedded third-party content (videos, maps, posts). Fonts, scripts and the documentation's search index are served from this site; no third-party CDNs or fonts are loaded.
 
-Your light or dark theme and accent colour are stored only in your browser (localStorage, keys `sl-theme` and `sl-accent`) and never transmitted. You can delete them at any time in your browser settings.
+Your light or dark theme is stored only in your browser (localStorage, key `sl-theme`) and never transmitted. You can delete it at any time in your browser settings.
 
 ### Features that run only in your browser
 

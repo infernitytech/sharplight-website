@@ -10,9 +10,6 @@
       {%- endfor %}
       </ol>
       <div class="nav-tools">
-        <div class="accents" role="group" aria-label="Accent colour (Studio's palettes)">
-          {%- for a in site.data.accents %}<button type="button" class="swatch" data-accent="{{ a.id }}" data-set-accent="{{ a.id }}" aria-pressed="false" aria-label="{{ a.name }}" title="{{ a.name }}"></button>{% endfor -%}
-        </div>
         <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Toggle theme"><span class="tt-dark">Dark</span><span class="tt-light">Light</span></button>
         <a class="btn btn-small" href="{{ '/download/' | relative_url }}"{% if page.url == '/download/' %} aria-current="page"{% endif %}>Download</a>
       </div>

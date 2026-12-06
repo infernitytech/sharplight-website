@@ -25,22 +25,6 @@
     syncPictures();
   });
 
-  // accent palette (Studio's palettes from the design tokens; tokens.css [data-accent=...])
-  var accents = $$('[data-set-accent]');
-  var markAccent = function () {
-    var cur = document.documentElement.getAttribute('data-accent') || 'violet';
-    accents.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-set-accent') === cur ? 'true' : 'false'); });
-  };
-  accents.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var a = b.getAttribute('data-set-accent');
-      document.documentElement.setAttribute('data-accent', a);
-      try { localStorage.setItem('sl-accent', a); } catch (e) {}
-      markAccent();
-    });
-  });
-  markAccent();
-
   // mobile nav
   var nt = $('.nav-toggle'), nav = $('#nav');
   if (nt) nt.addEventListener('click', function () {

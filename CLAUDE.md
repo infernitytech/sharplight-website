@@ -22,7 +22,7 @@ Jekyll 4 site, published with GitHub Pages; the repository is public, so only pu
 ## Layout and components
 
 - Navigation: `_data/nav.yml` (Product / Studio / Enterprise / Benchmarks / Docs; numbered by CSS). The Download button,
-  accent swatches and theme toggle are in `_includes/header.html`.
+  theme toggle are in `_includes/header.html`.
 - Layouts: `home` (index.md: hero, proof, pillars, products, prose, CTA band, all driven by front matter), `enterprise`
   (enterprise.md: hero with `headline`, `hero_points`, `closing`; the body is HTML sections), `page`, `doc`.
 - Look (#1544): an "instrument / datasheet" design, not a SaaS template. Hairline rules instead of floating cards,
@@ -39,9 +39,10 @@ Jekyll 4 site, published with GitHub Pages; the repository is public, so only pu
   with fonttools: `fonttools varLib.instancer InterVariable.ttf wght=400:600 -o lim.ttf`, then `pyftsubset lim.ttf
   --unicodes=<the unicode-range in site.css> --layout-features='*' --flavor=woff2` (needs `brotli`). Characters outside
   the range fall back to system fonts; widen both together if copy needs more. The mono stack stays system fonts.
-- Themes and accents: dark is the default (tokens), `data-theme` / `data-accent` on `<html>` (saved in localStorage
-  `sl-theme` / `sl-accent`, applied in `head.html` before paint). The header's swatches offer Studio's five palettes
-  (`_data/accents.yml`); everything accent-coloured must use `--accent*` / `--sl-color-accent*` so it follows the choice.
+- Themes and accent: dark is the default (tokens), `data-theme` on `<html>` (saved in localStorage `sl-theme`, applied
+  in `head.html` before paint). The accent is fixed to orange, Studio's Amber palette: `data-accent="amber"` on `<html>`
+  in `_layouts/default.html` (#1925; no accent selector, `head.html` deletes the old `sl-accent` key). Everything
+  accent-coloured must use `--accent*` / `--sl-color-accent*`, never the hex values.
 - Section components in `assets/css/site.css`: `.section` (its `.wrap` is a two-column grid: the `.eyebrow` sits in the
   left rail, auto-numbered "§ 01..." per page by a CSS counter, with the beam node; everything else goes right), `.benefits`
   + `.benefit` (ruled cells, auto-numbered; `.benefits.three`), `.grid` + `.card`, `.product-rows`, `.spec` (key/value
