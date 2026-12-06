@@ -1,8 +1,9 @@
 # Sharplight Server license model (issue #1727): editions, the two meters and the license types, rendered by
 # _includes/licensing.html on the Enterprise page and used by the sizing helper (assets/js/licensing.js, fed via jsonify).
 # Source: sharplight-server docs/marketing/pricing-licensing-2026-12.md (#1698) and docs/licensing.md.
-# The product owner decided (#1727, Q75) that prices are on request: no amounts, discounts or price factors in this
-# public repository.
+# Prices (#1701): the owner approved the revised list of sharplight-server docs/marketing/pricing-revision-2026-12.md
+# (#1725) for publication on 2026-12-06 (Q79). Only these list amounts are public; discounts, partner margins, perpetual
+# factors and service-provider prices stay off the site.
 
 # Capacity unit rule (the GPU-memory meter).
 cu:
@@ -10,6 +11,19 @@ cu:
   cap: 8              # at most 8 units per device
   unified_share: 0.5  # unified-memory devices count half their memory
   cpu_worker: 1       # a worker node without an accelerator counts 1 unit
+
+# List prices in EUR excluding VAT, valid from general availability (GA) of Sharplight Server. Per month, billed
+# yearly. User price bands are graduated: each user is charged at the share of the band it falls in.
+prices:
+  currency: "€"
+  effective: "general availability of Sharplight Server"
+  standard: { cu_month: 30, user_month: 8, min_year: 6000 }
+  enterprise: { cu_month: 45, user_month: 12, min_year: 40000 }
+  user_bands:
+    - { from: 1, to: 250, share: 1 }
+    - { from: 251, to: 1000, share: 0.75 }
+    - { from: 1001, to: 5000, share: 0.5 }
+    - { from: 5001, share: 0.3 }
 
 community: { nodes: 1, gpus: 2, users: 10 }
 evaluation: { days: 60, nodes: 2, gpus: 8, users: 25 }

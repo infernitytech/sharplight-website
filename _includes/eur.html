@@ -1,0 +1,7 @@
+{%- comment -%}Euro amount (#1701): include.n as "€1,234" or "€3.60" (cents only when the amount has them; up to 999,999).{%- endcomment -%}
+{%- assign eur_c = include.n | times: 100 | round -%}
+{%- assign eur_i = eur_c | divided_by: 100 -%}
+{%- assign eur_f = eur_c | modulo: 100 -%}
+{%- capture eur_s -%}{% include count.html n=eur_i %}{%- endcapture -%}
+{%- if eur_f != 0 -%}{%- assign eur_s = eur_f | prepend: '0' | slice: -2, 2 | prepend: '.' | prepend: eur_s -%}{%- endif -%}
+{{ site.data.licensing.prices.currency }}{{ eur_s }}

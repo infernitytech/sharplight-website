@@ -1,7 +1,8 @@
-{%- comment -%}Sharplight Server license model (#1727): meters, editions, license types and the sizing helper. Data:
-_data/licensing.yml; behaviour: assets/js/licensing.js (enterprise.md lists it in `scripts`). Prices are on request
-(owner decision), so nothing here shows an amount.{%- endcomment -%}
+{%- comment -%}Sharplight Server license model (#1727) and list prices (#1701): meters with the per-device price table,
+editions, prices with the price calculator, license types. Data: _data/licensing.yml (prices: the owner-approved list,
+Q79); behaviour: assets/js/licensing.js (enterprise.md lists it in `scripts`).{%- endcomment -%}
 {%- assign L = site.data.licensing -%}
+{%- assign P = L.prices -%}
 {%- assign mail = 'mailto:' | append: site.contact_email | append: '?subject=Sharplight%20Server%20quote' -%}
 <section class="section" id="licensing" aria-labelledby="licensing-title"><div class="wrap">
   <p class="eyebrow">Licensing</p>
@@ -25,8 +26,8 @@ _data/licensing.yml; behaviour: assets/js/licensing.js (enterprise.md lists it i
     </div>
   </div>
   <div class="table-scroll"><table class="table lic-units">
-    <caption class="small muted">How common hardware counts</caption>
-    <thead><tr><th scope="col">Device</th><th scope="col">Memory</th><th scope="col" class="num">Capacity units</th></tr></thead>
+    <caption class="small muted">How common hardware counts, and its list price per GPU (or CPU worker node) per month, billed yearly, excluding VAT, from {{ P.effective }}</caption>
+    <thead><tr><th scope="col">Device</th><th scope="col">Memory</th><th scope="col" class="num">Capacity units</th><th scope="col" class="num">Standard / month</th><th scope="col" class="num">Enterprise / month</th></tr></thead>
     <tbody>
     {%- for d in L.devices %}
       {%- if d.cpu -%}{%- assign units = L.cu.cpu_worker -%}{%- assign memtext = 'no GPU' -%}
@@ -35,7 +36,7 @@ _data/licensing.yml; behaviour: assets/js/licensing.js (enterprise.md lists it i
         {%- if d.unified -%}{%- assign m = d.mem | times: L.cu.unified_share -%}{%- assign memtext = memtext | append: ' unified, counts ' | append: m | append: ' GB' -%}{%- endif -%}
         {%- assign units = m | times: 1.0 | divided_by: L.cu.gb | ceil -%}{%- if units > L.cu.cap -%}{%- assign units = L.cu.cap -%}{%- endif -%}
       {%- endif %}
-      <tr><td>{{ d.name }}</td><td>{{ memtext | replace: '.0 GB', ' GB' }}</td><td class="num">{{ units }}</td></tr>
+      <tr><td>{{ d.name }}</td><td>{{ memtext | replace: '.0 GB', ' GB' }}</td><td class="num">{{ units }}</td>{%- assign ps = units | times: P.standard.cu_month -%}{%- assign pe = units | times: P.enterprise.cu_month -%}<td class="num">{% include eur.html n=ps %}</td><td class="num">{% include eur.html n=pe %}</td></tr>
     {%- endfor %}
     </tbody>
   </table></div>
@@ -48,7 +49,7 @@ _data/licensing.yml; behaviour: assets/js/licensing.js (enterprise.md lists it i
   <div class="table-scroll"><table class="table compare editions">
     <thead><tr><th scope="col"></th><th scope="col">Community</th><th scope="col">Standard</th><th scope="col">Enterprise</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Price</th><td>Free, also in production</td><td>Yearly subscription, on request</td><td>Yearly subscription or perpetual, on request</td></tr>
+      <tr><th scope="row">Price</th><td>Free, also in production</td><td>{% include eur.html n=P.standard.cu_month %} per capacity unit and {% include eur.html n=P.standard.user_month %} per user per month, billed yearly; at least {% include eur.html n=P.standard.min_year %} a year</td><td>From {% include eur.html n=P.enterprise.min_year %} a year: {% include eur.html n=P.enterprise.cu_month %} per capacity unit and {% include eur.html n=P.enterprise.user_month %} per user per month; yearly subscription or perpetual</td></tr>
       <tr><th scope="row">Size</th><td>{{ L.community.nodes }} node, {{ L.community.gpus }} GPUs, {{ L.community.users }} users</td><td>Up to {{ L.standard.nodes }} nodes, {{ L.standard.cu }} capacity units, {{ L.standard.users | divided_by: 1000 }},{{ L.standard.users | modulo: 1000 | prepend: '00' | slice: -3, 3 }} users</td><td>Unlimited</td></tr>
       <tr><th scope="row">Models and APIs</th><td colspan="3">All model kinds, OpenAI- and Anthropic-compatible endpoints, chat in the browser, tools and MCP with approval, the signed model feed, quotas, usage records, metrics and the audit log, in every edition</td></tr>
       <tr><th scope="row">Sign-in</th><td>Passwords, OpenID Connect</td><td>Also AD / LDAP, Kerberos, SAML, MFA</td><td>Also AD / LDAP, Kerberos, SAML, MFA</td></tr>
@@ -62,7 +63,52 @@ _data/licensing.yml; behaviour: assets/js/licensing.js (enterprise.md lists it i
   <p class="small muted">Trying it out: a free {{ L.evaluation.days }}-day evaluation license unlocks every feature on up to {{ L.evaluation.nodes }} nodes, {{ L.evaluation.gpus }} GPUs and {{ L.evaluation.users }} users.</p>
 </div></section>
 
-<section class="section" id="license-types" aria-labelledby="types-title"><div class="wrap">
+<section class="section" id="prices" aria-labelledby="prices-title"><div class="wrap">
+  <p class="eyebrow">Prices</p>
+  <h2 id="prices-title">List prices and your yearly price</h2>
+  <p class="lead">You pay per capacity unit and per user each month, billed yearly. Users above 250 cost less the more you have. Prices are in euros, excluding VAT, and apply from {{ P.effective }}. Server is in development until then; early-access pilots are quoted individually.</p>
+  <div class="table-scroll"><table class="table lic-prices">
+    <caption class="small muted">Per month, billed yearly, excluding VAT. User prices are graduated: with 300 users, the first 250 cost the first band's price and the other 50 the second band's. Standard ends at {% include count.html n=L.standard.users %} users.</caption>
+    <thead><tr><th scope="col"></th><th scope="col" class="num">Standard</th><th scope="col" class="num">Enterprise</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Per capacity unit ({{ L.cu.gb }} GB of GPU memory)</th><td class="num">{% include eur.html n=P.standard.cu_month %}</td><td class="num">{% include eur.html n=P.enterprise.cu_month %}</td></tr>
+    {%- for b in P.user_bands %}
+      {%- assign us = P.standard.user_month | times: b.share -%}{%- assign ue = P.enterprise.user_month | times: b.share -%}
+      {%- capture lo -%}{% include count.html n=b.from %}{%- endcapture -%}
+      {%- if b.to -%}{%- capture hi -%}{% include count.html n=b.to %}{%- endcapture -%}{%- assign band = 'users ' | append: lo | append: '–' | append: hi -%}
+      {%- else -%}{%- assign above = b.from | minus: 1 -%}{%- capture hi -%}{% include count.html n=above %}{%- endcapture -%}{%- assign band = 'above ' | append: hi | append: ' users' -%}{%- endif %}
+      <tr><th scope="row">Per user, {{ band }}</th><td class="num">{% if b.from > L.standard.users %}<span class="muted">Enterprise only</span>{% else %}{% include eur.html n=us %}{% endif %}</td><td class="num">{% include eur.html n=ue %}</td></tr>
+    {%- endfor %}
+      <tr><th scope="row">Minimum per year</th><td class="num">{% include eur.html n=P.standard.min_year %}</td><td class="num">{% include eur.html n=P.enterprise.min_year %}</td></tr>
+    </tbody>
+  </table></div>
+  <h3 id="sizing">Your yearly price</h3>
+  <p>Add your hardware and the people who sign in. The calculator applies the unit rule, the user bands and the minimums, and shows the yearly list price of each edition that fits.</p>
+  <script type="application/json" id="lic-data">{{ L | jsonify }}</script>
+  <form class="lic-calc" id="lic-calc" data-mail="{{ site.contact_email }}" hidden>
+    <fieldset class="lic-rows"><legend>Hardware running models</legend>
+      <ol id="lic-rows"></ol>
+      <button type="button" class="btn btn-small btn-ghost" id="lic-add">Add hardware</button>
+    </fieldset>
+    <div class="lic-users">
+      <label for="lic-users-n">People who sign in</label>
+      <input type="number" id="lic-users-n" min="0" step="1" value="50" inputmode="numeric">
+    </div>
+    <dl class="spec lic-out" aria-live="polite">
+      <div><dt>Capacity units</dt><dd id="lic-cu">0</dd></div>
+      <div><dt>Users</dt><dd id="lic-u">0</dd></div>
+      <div><dt>Edition</dt><dd id="lic-ed">Community</dd></div>
+      <div><dt>Standard per year</dt><dd id="lic-ps">–</dd></div>
+      <div><dt>Enterprise per year</dt><dd id="lic-pe">–</dd></div>
+    </dl>
+    <p class="small muted" id="lic-note"></p>
+    <p class="small muted" id="lic-break"></p>
+    <div class="btn-row"><a class="btn btn-big" id="lic-quote" href="{{ mail }}">Request a quote</a></div>
+  </form>
+  <noscript><p>Count each GPU's memory in units of {{ L.cu.gb }} GB (rounded up, at most {{ L.cu.cap }} per GPU, unified memory counts half, a worker node without a GPU counts {{ L.cu.cpu_worker }}). The yearly price is 12 × (units × the unit price + the users at their band prices), at least the edition's minimum. Or <a href="{{ mail }}">send us the numbers</a> and we answer with a quote.</p></noscript>
+</div></section>
+
+<section class="section section-alt" id="license-types" aria-labelledby="types-title"><div class="wrap">
   <p class="eyebrow">License types</p>
   <h2 id="types-title">Buy it the way your organization buys software</h2>
   <div class="benefits">
@@ -100,27 +146,4 @@ _data/licensing.yml; behaviour: assets/js/licensing.js (enterprise.md lists it i
   <p class="small muted">The license is a signed file checked on your servers; nothing is reported to us. Going over a licensed amount shows a warning to your administrators and never stops anything. At renewal we settle any difference with the counts your console shows.</p>
 </div></section>
 
-<section class="section section-alt" id="sizing" aria-labelledby="sizing-title"><div class="wrap">
-  <p class="eyebrow">Your quote</p>
-  <h2 id="sizing-title">Count your hardware and people, then ask for a quote</h2>
-  <p class="lead">Prices are on request while Sharplight Server is in early access. Tell us what you run and we answer with a written quote for Standard and Enterprise.</p>
-  <script type="application/json" id="lic-data">{{ L | jsonify }}</script>
-  <form class="lic-calc" id="lic-calc" data-mail="{{ site.contact_email }}" hidden>
-    <fieldset class="lic-rows"><legend>Hardware running models</legend>
-      <ol id="lic-rows"></ol>
-      <button type="button" class="btn btn-small btn-ghost" id="lic-add">Add hardware</button>
-    </fieldset>
-    <div class="lic-users">
-      <label for="lic-users-n">People who sign in</label>
-      <input type="number" id="lic-users-n" min="0" step="1" value="50" inputmode="numeric">
-    </div>
-    <dl class="spec lic-out" aria-live="polite">
-      <div><dt>Capacity units</dt><dd id="lic-cu">0</dd></div>
-      <div><dt>Users</dt><dd id="lic-u">0</dd></div>
-      <div><dt>Edition</dt><dd id="lic-ed">Community</dd></div>
-    </dl>
-    <p class="small muted" id="lic-note"></p>
-    <div class="btn-row"><a class="btn btn-big" id="lic-quote" href="{{ mail }}">Request a quote</a></div>
-  </form>
-  <noscript><p>Count each GPU's memory in units of {{ L.cu.gb }} GB (rounded up, at most {{ L.cu.cap }} per GPU) and the people who will sign in, and <a href="{{ mail }}">send us the numbers</a>.</p></noscript>
-</div></section>
+

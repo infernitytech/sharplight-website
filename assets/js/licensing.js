@@ -1,5 +1,6 @@
-// Sizing helper of the Enterprise page's licensing section (#1727): hardware rows + users -> capacity units, the
-// edition that fits, and a prefilled quote request. Rules and device list come from _data/licensing.yml (#lic-data).
+// Price calculator of the Enterprise page's licensing section (#1727, prices #1701): hardware rows + users -> capacity
+// units, the edition that fits, the yearly list price of Standard and Enterprise (unit price, graduated user bands,
+// minimum), and a prefilled quote request. Rules, prices and devices come from _data/licensing.yml (#lic-data).
 (function () {
   var form = document.getElementById('lic-calc');
   var dataEl = document.getElementById('lic-data');
@@ -20,6 +21,25 @@
     for (var i = 0; i < L.devices.length; i++) if (L.devices[i].id === id) return L.devices[i];
     return null;
   }
+  var P = L.prices;
+  var eur = new Intl.NumberFormat('en', { maximumFractionDigits: 0 });
+  function money(v) { return P.currency + eur.format(Math.round(v)); }
+  // Yearly user price: each user at the share of the band it falls in.
+  function usersYear(users, perMonth) {
+    var sum = 0;
+    P.user_bands.forEach(function (b) {
+      var hi = b.to ? Math.min(users, b.to) : users;
+      var n = hi - b.from + 1;
+      if (n > 0) sum += n * perMonth * b.share * 12;
+    });
+    return sum;
+  }
+  // Yearly list price of an edition: capacity + users, at least the minimum.
+  function price(ed, cu, users) {
+    var cap = cu * ed.cu_month * 12, usr = usersYear(users, ed.user_month);
+    return { cap: cap, users: usr, total: Math.max(ed.min_year, cap + usr), min: cap + usr < ed.min_year };
+  }
+
   function count(input) {
     var n = parseInt(input.value, 10);
     return isFinite(n) && n > 0 ? n : 0;
@@ -61,11 +81,11 @@
       lines.push('- ' + n + ' x ' + d.name + (d.cpu ? '' : ' (' + d.mem + ' GB' + (d.unified ? ' unified' : '') + ')'));
     });
     var users = count(usersIn);
-    var ed, note;
+    var ed, note, fitsStandard = cu <= L.standard.cu && users <= L.standard.users;
     if (gpus <= L.community.gpus && cpuNodes <= 1 && users <= L.community.users) {
       ed = 'Community';
       note = 'Free on one node with up to ' + L.community.gpus + ' GPUs and ' + L.community.users + ' users, also in production. Download it and start; ask for a quote when you grow.';
-    } else if (cu <= L.standard.cu && users <= L.standard.users) {
+    } else if (fitsStandard) {
       ed = 'Standard or Enterprise';
       note = 'Fits Standard on up to ' + L.standard.nodes + ' nodes at one site. Enterprise adds unlimited accounts, several sites and 24/7 support.';
     } else {
@@ -76,9 +96,19 @@
     document.getElementById('lic-u').textContent = nf.format(users);
     document.getElementById('lic-ed').textContent = ed;
     document.getElementById('lic-note').textContent = note;
+    var ps = price(P.standard, cu, users), pe = price(P.enterprise, cu, users);
+    function line(name, p) {
+      return name + ': ' + nf.format(cu) + (cu === 1 ? ' unit ' : ' units ') + money(p.cap) + ' + ' + nf.format(users) +
+        (users === 1 ? ' user ' : ' users ') + money(p.users) + (p.min ? ' = ' + money(p.cap + p.users) + ', so the minimum applies' : '') + '.';
+    }
+    document.getElementById('lic-ps').textContent = fitsStandard ? money(ps.total) : 'above Standard’s limits';
+    document.getElementById('lic-pe').textContent = money(pe.total);
+    document.getElementById('lic-break').textContent = (fitsStandard ? line('Standard', ps) + ' ' : '') + line('Enterprise', pe) +
+      ' List prices per year, excluding VAT, from ' + P.effective + '.';
     var body = 'Hello,\n\nplease send us a quote for Sharplight Server.\n\nHardware running models:\n' +
       (lines.length ? lines.join('\n') : '- (not decided yet)') +
       '\nCapacity units: ' + cu + '\nPeople who sign in: ' + users + '\nEdition: ' + ed +
+      '\nList price per year: ' + (fitsStandard ? 'Standard ' + money(ps.total) + ', ' : '') + 'Enterprise ' + money(pe.total) +
       '\n\nOrganization:\nModels we plan to run:\n';
     document.getElementById('lic-quote').href = 'mailto:' + form.getAttribute('data-mail') +
       '?subject=' + encodeURIComponent('Sharplight Server quote') + '&body=' + encodeURIComponent(body);

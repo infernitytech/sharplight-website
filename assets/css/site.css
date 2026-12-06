@@ -481,9 +481,11 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;font-weight:var
 .table.editions{display:table;min-width:760px}
 .table.editions td[colspan]{color:var(--text2)}
 .table.editions .badge{margin-left:6px;vertical-align:middle}
-.table.lic-units{display:table;max-width:40rem}
-.table.lic-units caption{caption-side:bottom;text-align:left;padding-top:10px}
-.table.lic-units .num{text-align:right}
+.table.lic-units,.table.lic-prices{display:table;width:100%;min-width:640px}
+.table.lic-prices{max-width:44rem;min-width:0}
+.table.lic-units caption,.table.lic-prices caption{caption-side:bottom;text-align:left;padding-top:10px}
+.table.lic-units .num,.table.lic-prices .num{text-align:right;white-space:nowrap}
+#sizing{margin-top:48px}
 .lic-calc{margin-top:32px;border-top:1px solid var(--hair);padding-top:24px}
 .lic-calc fieldset{border:0;padding:0;margin:0}
 .lic-calc legend,.lic-users label{display:block;font:var(--sl-font-size-caption) var(--mono);color:var(--text2);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em}
