@@ -15,7 +15,7 @@ await using var provider = services.BuildServiceProvider();
 var generator = provider.GetRequiredService<IImageGenerator>();
 
 var request = new ImageGenerationRequest { Prompt = "a lighthouse at dusk", NegativePrompt = "blurry" };
-var options = new ImageGenerationOptions { Steps = 20, GuidanceScale = 7.5f, Seed = 42, Scheduler = Samplers.DpmPlusPlus2MKarras, PreviewInterval = 5 };
+var options = new ImageGenerationOptions { Steps = 20, GuidanceScale = 7.5f, Seed = 42, Sampler = Samplers.DpmPlusPlus2MKarras, PreviewInterval = 5 };
 await foreach (var update in generator.GenerateStreamingAsync(request, options))
 {
     Console.Write($"\r{update.Step}/{update.TotalSteps}");        // update.Preview: a latent-resolution preview every 5 steps
@@ -42,7 +42,7 @@ More families (Qwen-Image, FLUX.1 Kontext for editing) are in the
 
 | Option | Notes |
 |---|---|
-| `Scheduler` (`Samplers`) | `euler`, `euler-karras`, `euler-ancestral`, `ddim`, `pndm`, `dpm++2m`, `dpm++2m-karras`; flow models use `euler`. Default: the sampler the model was published with. Each matches the diffusers scheduler step by step. |
+| `Sampler` (`Samplers`) | `euler`, `euler-karras`, `euler-ancestral`, `ddim`, `pndm`, `dpm++2m`, `dpm++2m-karras`; flow models use `euler`. Default: the sampler the model was published with. Each matches the diffusers scheduler step by step. |
 | `GuidanceScale` | Classifier-free guidance, with an optional negative prompt. Guidance-distilled models take the scale as an input; FLUX.1-schnell ignores it. |
 | `Seed` | Image *i* of a request uses `Seed + i`. The noise is identical on every machine and provider. |
 | `Width`, `Height` | Native size is 512×512 (SD 1.x) or 1024×1024 (SDXL, FLUX). Other sizes (multiples of 64; FLUX: 16) rebuild the model once per size. |
@@ -50,7 +50,7 @@ More families (Qwen-Image, FLUX.1 Kontext for editing) are in the
 
 ## Image to image and inpainting
 
-Set `ImageGenerationRequest.Image` and `Strength`. Add `Mask` for inpainting: white areas are regenerated.
+Set `ImageGenerationRequest.Image` and `Strength` (default 0.75). Add `Mask` for inpainting: white areas are regenerated.
 
 ## Models in several files
 
@@ -87,8 +87,8 @@ using var model = TaskModel.Load(loader, new TaskLoadOptions
 });
 ```
 
-Reads kohya-ss, diffusers / PEFT and ComfyUI files for SD 1.x / 2.x / XL, FLUX, Chroma and Qwen-Image. LyCORIS and DoRA
-are rejected.
+Reads kohya-ss, diffusers / PEFT and ComfyUI files for SD 1.x / 2.x / XL, SD3, FLUX, Chroma and Qwen-Image, including
+LyCORIS (LoCon, LoHa, LoKr) and DoRA.
 
 ## Memory
 
@@ -97,9 +97,9 @@ VAE. Conditioning is reused while the prompt stays the same.
 
 ## HTTP and command line
 
-- `services.AddSharplightImageGenerator(name: "sd15")` serves `POST /v1/images/generations` (`prompt`, `n`, `size`,
-  `response_format: "b64_json"`; extensions `negative_prompt`, `steps`, `guidance_scale`, `seed`, `sampler`). One
-  request per generator at a time.
+- `services.AddSharplightImageGenerator(name: "sd15")` serves `POST /v1/images/generations` and `POST /v1/images/edits`
+  (`prompt`, `n`, `size`, `response_format: "b64_json"`; extensions `negative_prompt`, `steps`, `guidance_scale`, `seed`,
+  `sampler`; `image`, `mask` and `strength` for image to image and inpainting). One request per generator at a time.
 - `sharplight-generate-image` (samples/Sharplight.GenerateImage).
 
 Source: [api-overview.md, Image generation](https://github.com/infernitytech/sharplight/blob/main/docs/api-overview.md).

@@ -3,14 +3,14 @@ title: Sharplight for .NET developers
 lead: Run AI models inside your .NET application.
 description: NuGet quick start for Sharplight, the open-source .NET inference engine. Text generation, embeddings, speech, images and serving.
 permalink: /developers/
-install: dotnet add package Sharplight
+install: dotnet add package Sharplight --prerelease
 ---
 
 ```sh
-dotnet add package Sharplight
+dotnet add package Sharplight --prerelease
 ```
 
-.NET 11. Version 0.2; the API may still change before 1.0.
+.NET 11. Version 0.6 (alpha); the API may still change before 1.0.
 
 ## Generate text
 
@@ -30,7 +30,7 @@ await using var provider = services.BuildServiceProvider();
 
 var generator = provider.GetRequiredService<ITextGenerator>();
 TextGenerationResult completion = await generator.GenerateAsync(
-    "The capital of France is", new GenerationOptions { MaxNewTokens = 32 });
+    "The capital of France is", new TextGenerationOptions { MaxTokens = 32 });
 ```
 
 `ModelPath` takes a GGUF file, a Hugging Face checkpoint folder, an ONNX model or a `.slm` package.
@@ -48,14 +48,14 @@ TextGenerationResult completion = await generator.GenerateAsync(
 | Image classification | `IImageClassifier` | `ClassifyAsync(image)` |
 | Image embeddings, zero-shot | `IImageEmbedder` | `EmbedImageAsync`, `EmbedTextAsync`, `ClassifyZeroShotAsync` |
 | Object detection | `IObjectDetector` | `DetectAsync(image)` |
-| Segmentation | `IImageSegmenter` | `EncodeImageAsync`, `SegmentAsync` |
+| Segmentation | `IPromptableSegmenter`, `ISemanticSegmenter` | `EncodeImageAsync`, `SegmentAsync` |
 | Depth estimation | `IDepthEstimator` | `EstimateAsync(image)` |
 | OCR | `ITextRecognizer` | `RecognizeAsync(image)` |
 | Upscaling | `IImageUpscaler` | `UpscaleAsync(image)` |
 | Audio codecs | `IAudioCodec` | `EncodeAsync`, `DecodeAsync` |
 | Voice activity | `IVoiceActivityDetector` | `DetectAsync(audio)` |
 
-Text embeddings and reranking: `EmbeddingModel`, `Reranker`. Several models are several registrations, keyed:
+Text embeddings and reranking: `ITextEmbedder` (`EmbedAsync`), `ITextReranker` (`RerankAsync`). Several models are several registrations, keyed:
 
 ```csharp
 var services = new ServiceCollection()
@@ -65,7 +65,8 @@ var services = new ServiceCollection()
 await using var provider = services.BuildServiceProvider();
 
 var recognizer = provider.GetRequiredKeyedService<ISpeechRecognizer>("whisper");
-Transcription text = await recognizer.TranscribeAsync(WavFile.Read("talk.wav"));
+var decoder = provider.GetRequiredService<IAudioFileDecoder>();
+SpeechRecognitionResult text = await recognizer.TranscribeAsync(decoder.Decode("talk.wav"));
 ```
 
 `...Async` methods return before compute starts, so they are safe to call from a UI thread.
@@ -78,10 +79,10 @@ Prometheus metrics. Each model serves one request at a time; further requests wa
 
 ```csharp
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddSharplightServer(host, o =>               // a ModelHost; or pass a ModelService for a single model
+builder.Services.AddSharplightServer(host, o =>               // a ModelHost
 {
     o.ApiKeys.Add("secret");
-    o.DefaultSampling = new SamplingParams { Temperature = 0.7f, TopP = 0.95f };
+    o.DefaultSampling = new SamplingOptions { Temperature = 0.7f, TopP = 0.95f };
 });
 
 var app = builder.Build();
@@ -101,7 +102,7 @@ and `IImageGenerator`.
 
 ```csharp
 var services = new ServiceCollection().AddSharplight();
-services.AddSharplightChatClient(o => { o.ModelPath = "qwen3-4b-q4_k_m.gguf"; o.Devices = [slot]; }, client => client.EnableThinking = false)
+services.AddSharplightChatClient(o => { o.ModelPath = "qwen3-4b-q4_k_m.gguf"; o.Devices = [slot]; })
     .UseFunctionInvocation();
 
 var provider = services.BuildServiceProvider();
@@ -113,7 +114,7 @@ var answer = await chat.GetResponseAsync("Why is the sky blue?");
 
 - **Formats**: GGUF, safetensors (including FP8, NVFP4, MXFP4, GPTQ, AWQ), ONNX, diffusers folders and single-file
   checkpoints, whisper.cpp. [Model formats]({{ '/docs/model-formats/' | relative_url }})
-- **Providers**: Vulkan GPU and CPU, with fallback kernels for features a device lacks.
+- **Providers**: CUDA, Vulkan, Metal and CPU, with fallback kernels for features a device lacks.
   [Hardware]({{ '/docs/hardware/' | relative_url }})
 - **`.slm` packages**: one file with optimized graphs, weights and optional precompiled GPU code.
 - **Serving**: one request at a time per model with a bounded queue, multi-turn context reuse, speculative decoding,
@@ -128,7 +129,8 @@ var answer = await chat.GetResponseAsync("Why is the sky blue?");
 |---|---|
 | `Sharplight` | Entry point: `services.AddSharplight()` with everything wired up |
 | `Sharplight.Core` | Engine and task layer, tokenizers, chat templates, architectures, `.slm` |
-| `Sharplight.Cpu`, `Sharplight.Vulkan` | Execution providers |
+| `Sharplight.Cpu`, `Sharplight.Vulkan`, `Sharplight.Metal` | Execution providers |
+| `Sharplight.Cuda` | CUDA provider for NVIDIA GPUs (not part of `Sharplight`: add it and call `AddCudaProvider()`) |
 | `Sharplight.Import.Gguf`, `.HuggingFace`, `.Onnx` | One importer per source format |
 | `Sharplight.AspNetCore` | OpenAI- and Anthropic-compatible HTTP endpoints |
 | `Sharplight.Extensions.AI` | `Microsoft.Extensions.AI` adapters |

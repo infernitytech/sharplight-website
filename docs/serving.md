@@ -31,12 +31,12 @@ key. Other commands: `search`, `pull`, `list`, `show`, `run` (interactive chat),
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddSharplight();
 
-// ... create a ModelHost (below) or a ModelService for a single model ...
+// ... create a ModelHost (below); a single ModelService goes in with host.Adopt(name, service) ...
 
-builder.Services.AddSharplightServer(host, o =>               // a ModelHost; or pass a ModelService for a single model
+builder.Services.AddSharplightServer(host, o =>
 {
     o.ApiKeys.Add("secret");
-    o.DefaultSampling = new SamplingParams { Temperature = 0.7f, TopP = 0.95f };
+    o.DefaultSampling = new SamplingOptions { Temperature = 0.7f, TopP = 0.95f };
 });
 
 var app = builder.Build();
@@ -69,12 +69,15 @@ number of requests that run at the same time (default 1; each extra one is a sep
 
 | API | Endpoints |
 |---|---|
-| OpenAI-compatible | `/v1/chat/completions`, `/v1/completions`, `/v1/models` |
+| OpenAI-compatible | `/v1/chat/completions`, `/v1/responses`, `/v1/completions`, `/v1/models` |
 | Anthropic-compatible | `/v1/messages`, `/v1/messages/count_tokens` |
-| Retrieval, for registered models | `/v1/embeddings`, `/v1/rerank` |
-| Speech, for registered recognizers | `/v1/audio/transcriptions`, `/v1/audio/translations` |
-| Images, for registered generators | `/v1/images/generations` |
-| Operations | `/health`, `/health/live`, `/health/ready`, `/metrics` (Prometheus), `/admin/models` |
+| Retrieval, for registered models | `/v1/embeddings`, `/v1/multi-vector`, `/v1/rerank` |
+| Speech | `/v1/audio/transcriptions` (also live over WebSocket), `/v1/audio/translations`, `/v1/realtime`, `/v1/audio/speech`, `/v1/audio/voices`, `/v1/audio/conversation` |
+| Images | `/v1/images/generations`, `/v1/images/edits` |
+| Classification | `/v1/classify`, `/v1/classify/zero-shot`, `/v1/classify/tokens`, `/v1/classify/entities`, `/v1/score/spans` |
+| Time series | `/v1/timeseries/forecast` |
+| Protein and DNA | `/v1/bio/embeddings`, `/v1/bio/predict`, `/v1/bio/variants`, `/v1/bio/contacts`, `/v1/bio/likelihood`, `/v1/bio/structure` ([details]({{ '/docs/biology/#http' | relative_url }})) |
+| Operations | `/health`, `/health/live`, `/health/ready`, `/metrics` (Prometheus), `/admin/models`, `/admin/status` |
 
 Additional request fields: `min_tokens`, `ignore_eos`, `user`,
 `response_format` (`json_object`, `json_schema`), strict tools, and the vLLM guided-decoding fields (`guided_json`,
@@ -82,11 +85,11 @@ Additional request fields: `min_tokens`, `ignore_eos`, `user`,
 
 ## Scheduling
 
-Each chat model serves one request at a time:
+Each session of a chat model serves one request at a time:
 
 - A request runs alone on a session of the model, with its own sampling. Further requests wait in a first-in, first-out
-  queue (`maxQueue`).
-- `slots` (`--slots`, `MaxConcurrentRequests`) above 1 runs that many independent sessions side by side, each with its
+  queue (`--max-queue`, `ChatModelOptions.MaxQueue`).
+- `slots` (`--slots`, default 4 in the command; `ChatModelOptions.MaxConcurrentRequests`, default 1) above 1 runs that many independent sessions side by side, each with its
   own KV cache; they are not merged into one forward pass.
 - A session keeps its context, so the next turn of a conversation reads only the new part of the prompt.
 - Speculative decoding (draft heads, n-gram drafts) and structured output work per request.

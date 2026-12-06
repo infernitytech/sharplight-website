@@ -25,7 +25,7 @@ registry. The container provides:
 |---|---|
 | `ModelLoader` | opens and builds models through the registered importers and architectures |
 | `ExecutionProviderCatalog` | lists providers and their devices |
-| `ModelConverter` | converts any loadable model to `.slm` |
+| `PackageTools` | converts any loadable model to `.slm` and precompiles packages |
 | task clients | the ones you registered |
 
 Extend with `AddModelImporter<T>()`, `AddModelAdapter<T>()`, `AddTaskClientFactory<T>()` or `AddExecutionProvider<T>()`.
@@ -41,13 +41,14 @@ Each kind has a whole-result method, a streaming method where it makes sense, an
 | `speech-synthesis` | `ISpeechSynthesizer` | `SynthesizeAsync(text)` | `SynthesizeStreamingAsync` → `AudioBuffer` |
 | `image-generation` | `IImageGenerator` | `GenerateAsync(ImageGenerationRequest)` | `GenerateStreamingAsync` → `ImageGenerationUpdate` |
 | `video-generation` | `IVideoGenerator` | `GenerateAsync(VideoGenerationRequest)` | `GenerateStreamingAsync` → `VideoGenerationUpdate` |
-| `image-classification` | `IImageClassifier` | `ClassifyAsync(ImageInput)` | |
+| `image-classification` | `IImageClassifier` | `ClassifyAsync(RgbImage)` | |
 | `image-embedding` | `IImageEmbedder` | `EmbedImageAsync`, `EmbedTextAsync`, `ClassifyZeroShotAsync` | |
-| `object-detection` | `IObjectDetector` | `DetectAsync(ImageInput)` | |
-| `image-segmentation` | `IImageSegmenter` | `EncodeImageAsync`, then `SegmentAsync` per prompt | |
-| `depth-estimation` | `IDepthEstimator` | `EstimateAsync(ImageInput)` | |
-| `ocr` | `ITextRecognizer` | `RecognizeAsync(ImageInput)` | |
-| `image-upscaling` | `IImageUpscaler` | `UpscaleAsync(ImageInput)` | progress callback |
+| `object-detection` | `IObjectDetector` | `DetectAsync(RgbImage)` | |
+| `image-segmentation` | `IPromptableSegmenter` | `EncodeImageAsync`, then `SegmentAsync` per prompt | |
+| `image-segmentation-semantic` | `ISemanticSegmenter` | `SegmentAsync(RgbImage)` | |
+| `depth-estimation` | `IDepthEstimator` | `EstimateAsync(RgbImage)` | |
+| `ocr` | `ITextRecognizer` | `RecognizeAsync(RgbImage)` | |
+| `image-upscaling` | `IImageUpscaler` | `UpscaleAsync(RgbImage)` | progress callback |
 | `audio-codec` | `IAudioCodec` | `EncodeAsync`, `DecodeAsync` | |
 | `voice-activity` | `IVoiceActivityDetector` | `DetectAsync(AudioBuffer)` | |
 
@@ -74,8 +75,7 @@ Each kind has a whole-result method, a streaming method where it makes sense, an
 
 - Types that own device memory or threads (models, task clients, sessions, engines) are `IDisposable`. Dispose in
   reverse order of creation; the container does this for what it created.
-- Thread-safe: engines (`IGenerationEngine`), `ModelHost`, `ModelService`, `EmbeddingModel`, `Reranker`. One thread at a time:
-  sessions, generators, samplers.
+- Thread-safe: engines (`IGenerationEngine`), `ModelHost`, `ModelService`. Task clients serialize their requests.
 - Request options are immutable records with working defaults. Load and host options are classes with settable
   properties.
 - Failures a caller can act on are typed exceptions, for example `QueueFullException` and `PromptTooLongException`.

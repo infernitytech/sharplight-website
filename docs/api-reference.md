@@ -10,7 +10,7 @@ A generated API reference is not published yet. Until then:
 - **XML documentation** on every public type and member, shipped with the packages.
 - **[api-overview.md](https://github.com/infernitytech/sharplight/blob/main/docs/api-overview.md)**: the long-form tour of the public API.
 
-Types and members can still be renamed or moved between versions; the README's Packages section records package renames.
+Types and members can still be renamed or moved between versions; the README's Packages section records package renames and [migration.md](https://github.com/infernitytech/sharplight/blob/main/docs/migration.md) lists every API break, old to new.
 
 ## Entry points
 
@@ -18,14 +18,14 @@ Types and members can still be renamed or moved between versions; the README's P
 |---|---|---|
 | Registration | `Sharplight` | `services.AddSharplight()`, `SharplightDefaults.CreateServiceProvider()` |
 | Loading | `Sharplight.Core` | `ModelLoader`, `TaskModel`, `TaskLoadOptions`, `LlmModel`, `LlmLoadOptions` |
-| Devices | `Sharplight.Core`, `.Cpu`, `.Vulkan`, `.Cuda` | `ExecutionProviderCatalog`, `DeviceSlot`, `CpuExecutionProvider`, `VulkanProvider`, `CudaProvider` |
-| Text generation | `Sharplight.Core` | `ITextGenerator`, `GenerationOptions`, `SamplingOptions`, `InferenceSession`, `Generator` |
+| Devices | `Sharplight.Core`, `.Cpu`, `.Vulkan`, `.Cuda`, `.Metal` | `ExecutionProviderCatalog`, `DeviceSlot`, `CpuProvider`, `VulkanProvider`, `CudaProvider` |
+| Text generation | `Sharplight.Core` | `ITextGenerator`, `TextGenerationOptions`, `TextGenerationResult`, `SamplingOptions` |
 | Serving | `Sharplight.Core` | `IGenerationEngine`, `GenerationRequest`, `ModelService`, `ChatRequest`, `ModelHost`, `OutputFormat`, `GrammarConstraint` |
-| Retrieval | `Sharplight.Core` | `EmbeddingModel`, `Reranker`, `ITextEmbedder`, `ITextReranker` |
-| Speech | `Sharplight.Core` | `ISpeechRecognizer`, `SpeechRecognitionOptions`, `ISpeechSynthesizer`, `SpeechSynthesisOptions`, `VoiceProfile`, `AudioBuffer`, `WavFile` |
+| Retrieval | `Sharplight.Core` | `ITextEmbedder`, `ITextReranker` |
+| Speech | `Sharplight.Core` | `ISpeechRecognizer`, `SpeechRecognitionOptions`, `ISpeechSynthesizer`, `SpeechSynthesisOptions`, `VoiceProfile`, `AudioBuffer`, `IAudioFileDecoder`, `IAudioFileEncoder` |
 | Images and video | `Sharplight.Core`, `Sharplight.Video` | `IImageGenerator`, `ImageGenerationRequest`, `ImageGenerationOptions`, `IVideoGenerator`, `VideoEncoderCatalog`, `PngCodec` |
-| Vision | `Sharplight.Core` | `IImageClassifier`, `IImageEmbedder`, `IObjectDetector`, `IImageSegmenter`, `IDepthEstimator`, `ITextRecognizer`, `IImageUpscaler`, `ImageInput` |
-| Packages | `Sharplight.Core` (`Sharplight.Package`) | `ModelConverter`, `ModelPackage`, `PackagePrecompiler` |
+| Vision | `Sharplight.Core` | `IImageClassifier`, `IImageEmbedder`, `IObjectDetector`, `IPromptableSegmenter`, `ISemanticSegmenter`, `IDepthEstimator`, `ITextRecognizer`, `IImageUpscaler`, `RgbImage` |
+| Packages | `Sharplight.Core` (`Sharplight.Package`) | `PackageTools`, `ModelPackage` |
 | Model hub | `Sharplight.Hub` | `HubClient`, `ModelPuller`, `ModelStore` |
 | HTTP | `Sharplight.AspNetCore` | `AddSharplightServer`, `UseSharplightServer`, `MapSharplightServer`, `SharplightServerOptions` |
 | Microsoft.Extensions.AI | `Sharplight.Extensions.AI` | `SharplightChatClient`, `SharplightEmbeddingGenerator`, `SharplightSpeechToTextClient`, `SharplightTextToSpeechClient`, `SharplightImageGenerator` |
@@ -38,5 +38,5 @@ The repository's [docs folder](https://github.com/infernitytech/sharplight/tree/
 
 ## Samples
 
-`samples/`: `Sharplight.Cli` (chat and benchmark), `Sharplight.Convert`, `Sharplight.OnnxRun`, `Sharplight.Transcribe`,
-`Sharplight.Vision`, `Sharplight.GenerateImage`, `Sharplight.GenerateVideo`.
+`samples/`: `Sharplight.Cli` (`sharplight`: generate, chat, benchmark, serve), `Sharplight.Convert`, `Sharplight.OnnxRun`, `Sharplight.Transcribe`,
+`Sharplight.Speak`, `Sharplight.Vision`, `Sharplight.GenerateImage`, `Sharplight.GenerateVideo`, `Sharplight.EnhanceVideo`.

@@ -32,13 +32,16 @@ estimate. Installed models are in the **Library**: load, inspect, convert, remov
 
 | Page | Does |
 |---|---|
-| Chat | Text generation, with images and documents |
-| Transcribe | Speech to text from files or the microphone; export as `.txt`, `.srt` or `.vtt` |
-| Speak | Text to speech with streaming playback; save and reuse cloned voices |
-| Image | Text to image, image to image, inpainting with a mask file, LoRAs, live preview |
-| Video | Video generation |
-| Vision | Classification, detection, segmentation, depth, OCR, upscaling |
-| Audio | Audio models |
+| Chat | Text generation, with images, recordings, videos and documents |
+| Search | Search a folder of documents by meaning with an embedding model, and ask a chat model with citations |
+| Classify | Text, zero-shot and token classification |
+| Images: Generate | Text to image, image to image, inpainting with a mask file, LoRAs, live preview |
+| Images: Vision | Classification, detection, segmentation, depth, OCR, upscaling |
+| Video: Generate, Enhance | Video generation; video enhancement |
+| Audio: Transcribe | Speech to text from files or the microphone; export as `.txt`, `.srt` or `.vtt` |
+| Audio: Speak, Converse | Text to speech with streaming playback and saved cloned voices; speech to speech |
+| Audio: Music & tools | Music and audio generation, source separation, audio tagging |
+| Data | Time series forecasting; protein and DNA sequence models |
 
 Each page keeps its presets, run history and output files.
 
@@ -50,16 +53,16 @@ can be resident at once.
 On NVIDIA GPUs Studio can run a model on Vulkan (the default) or CUDA: Settings > Engine > Compute devices has a
 provider per GPU (*Automatic*, *Vulkan*, *CUDA*). See [hardware]({{ '/docs/hardware/' | relative_url }}#choosing-between-cuda-and-vulkan).
 
-**Reduced precision** (off by default) enables faster half-precision paths; the default keeps near-f32 accuracy.
+**Matrix precision** (*Strict* by default) keeps near-f32 accuracy; *Reduced* enables faster half-precision paths, *Fast* is TF32-class.
 
 ## Local API server
 
 The **Server** page starts an OpenAI- and Anthropic-compatible API on the host and port you choose, with an optional API
 key and CORS origins.
 
-- Requests route by their `model` field to any resident chat model; `/v1/models` lists them.
+- Requests route by their `model` field to any resident model; `/v1/models` lists them. Besides chat (`/v1/chat/completions`,
+  `/v1/responses`, `/v1/messages`) the server answers embeddings, speech to text, text to speech and image generation.
 - *Load library models on demand* loads a requested model that is not resident. Idle models unload after the configured time.
-- Speech models are not served yet.
 
 ## Statistics
 
@@ -89,7 +92,6 @@ artifacts.
 ## Current limits
 
 - Conversion during a download shows its log, not a percentage.
-- Image conversations run one request at a time.
 - Inpainting masks are files; there is no painting tool yet.
 
 Source: [studio.md](https://github.com/infernitytech/sharplight/blob/main/docs/studio.md).

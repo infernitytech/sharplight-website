@@ -24,7 +24,7 @@ providers.
 | Source | Kept quantized on the device | Decoded to BF16 at load |
 |---|---|---|
 | GGUF | F32, F16, BF16, Q4_0 to Q8_0, K-quants (Q2_K to Q6_K), IQ formats, TQ1_0 / TQ2_0, MXFP4, NVFP4 | |
-| Hugging Face | BF16 / F16 / F32, FP8, NVFP4, MXFP4, GPTQ, AWQ, compressed-tensors integer weights, bitsandbytes NF4, MLX 4-bit | bitsandbytes FP4 / LLM.int8, other MLX bit widths |
+| Hugging Face | BF16 / F16 / F32, FP8, NVFP4, MXFP4, GPTQ, AWQ, compressed-tensors integer weights, bitsandbytes (NF4, FP4, LLM.int8), HQQ, MLX 2 to 5-bit | MLX 6 and 8-bit; some rarer schemes (for example FP-Quant, VPTQ) |
 
 Details: [model-support.md](https://github.com/infernitytech/sharplight/blob/main/docs/model-support.md).
 
@@ -44,7 +44,7 @@ with portable code only, on one model (2026-11-13, RTX PRO 6000; model-format.md
 
 ### Convert
 
-In code, use `ModelConverter` from the container. On the command line:
+In code, use `PackageTools` from the container. On the command line:
 
 ```sh
 sharplight-convert convert model.gguf model.slm

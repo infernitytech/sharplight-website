@@ -15,3 +15,20 @@
 - { id: image-upscaling, label: Upscaling }
 - { id: audio-codec, label: Audio codecs }
 - { id: voice-activity, label: Voice activity detection }
+- { id: reranker, label: Reranking }
+- { id: multi-vector-embedding, label: Multi-vector embeddings }
+- { id: entity-extraction, label: Entity extraction }
+- { id: token-classification, label: Token classification }
+- { id: text-classification, label: Text classification }
+- { id: zero-shot-classification, label: Zero-shot classification }
+- { id: audio-embedding, label: Audio embeddings }
+- { id: audio-generation, label: Audio generation }
+- { id: music-generation, label: Music generation }
+- { id: audio-separation, label: Audio separation }
+- { id: speech-to-speech, label: Speech to speech }
+- { id: video-enhancement, label: Video enhancement }
+- { id: 3d-generation, label: 3D generation }
+- { id: time-series, label: Time-series forecasting }
+- { id: bio-sequence, label: Protein and DNA sequences }
+- { id: protein-structure, label: Protein structure }
+- { id: robot-action, label: Robot actions }

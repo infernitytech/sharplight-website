@@ -29,6 +29,8 @@ These pages describe the current development line. Long-form reference documents
 - [Image generation]({{ '/docs/image-generation/' | relative_url }})
 - [Video generation]({{ '/docs/video-generation/' | relative_url }})
 - [Vision]({{ '/docs/vision/' | relative_url }})
+- [Protein and DNA models]({{ '/docs/biology/' | relative_url }})
+- [Robot actions]({{ '/docs/robotics/' | relative_url }})
 
 ## Serving
 

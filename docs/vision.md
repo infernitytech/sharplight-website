@@ -9,16 +9,16 @@ permalink: /docs/vision/
 
 | Task | Register | Client | Call | Result | Model families |
 |---|---|---|---|---|---|
-| Classification | `AddImageClassifier` | `IImageClassifier` | `ClassifyAsync(image)` | labels with scores | ViT, DINOv2, ResNet, ConvNeXt |
-| Image and text embeddings | `AddImageEmbedder` | `IImageEmbedder` | `EmbedImageAsync`, `EmbedTextAsync`, `ClassifyZeroShotAsync` | vectors, zero-shot scores | CLIP, SigLIP |
+| Classification | `AddImageClassifier` | `IImageClassifier` | `ClassifyAsync(image)` | `ImageClassificationResult`: labels with scores | ViT, DINOv2, ResNet, ConvNeXt |
+| Image and text embeddings | `AddImageEmbedder` | `IImageEmbedder` | `EmbedImageAsync`, `EmbedTextAsync`, `ClassifyZeroShotAsync` | `ImageEmbeddingResult` (`Embedding`), zero-shot scores | CLIP, SigLIP |
 | Object detection | `AddObjectDetector` | `IObjectDetector` | `DetectAsync(image)` | boxes, labels, scores | DETR, RT-DETR |
-| Promptable segmentation | `AddImageSegmenter` | `IImageSegmenter` | `EncodeImageAsync` once, `SegmentAsync` per prompt | masks with predicted quality | SAM 2 |
-| Semantic segmentation | | `ISemanticSegmenter` | `SegmentAsync(image)` | label map, class names | SegFormer |
+| Promptable segmentation | `AddPromptableSegmenter` | `IPromptableSegmenter` | `EncodeImageAsync` once, `SegmentAsync` per prompt | masks with predicted quality | SAM 2 |
+| Semantic segmentation | `AddSemanticSegmenter` | `ISemanticSegmenter` | `SegmentAsync(image)` | label map, class names | SegFormer |
 | Depth estimation | `AddDepthEstimator` | `IDepthEstimator` | `EstimateAsync(image)` | `DepthMap` with `ToGrayscale()` | Depth Anything |
 | OCR | `AddTextRecognizer` | `ITextRecognizer` | `RecognizeAsync(image)` | text, regions | TrOCR |
 | Upscaling | `AddImageUpscaler` | `IImageUpscaler` | `UpscaleAsync(image)` | image at `Scale` times the size | Real-ESRGAN |
 
-Images are `ImageInput` values; `PngCodec.Read(path)` loads a PNG. Pass the original image: resizing, cropping and
+Images are `RgbImage` values; `ImageCodec.Read(path)` (package `Sharplight.ImageCodecs`) loads PNG, JPEG, WebP and other formats. Pass the original image: resizing, cropping and
 normalization follow each model's processor configuration.
 
 ## Object detection
@@ -30,7 +30,7 @@ var services = new ServiceCollection()
 await using var provider = services.BuildServiceProvider();
 var detector = provider.GetRequiredService<IObjectDetector>();
 
-ObjectDetection found = await detector.DetectAsync(PngCodec.Read("street.png"));
+using ObjectDetectionResult found = await detector.DetectAsync(ImageCodec.Read("street.png"));
 foreach (var item in found.Objects)
 {
     Console.WriteLine($"{item.Label} {item.Score:F2} {item.Box}");
@@ -53,12 +53,12 @@ for search.
 
 ## Upscaling
 
-Images larger than one tile are cut into overlapping tiles (`UpscaleOptions.TileSize`, `TilePadding`) and blended.
-`UpscaleOptions.Progress` reports finished tiles.
+Images larger than one tile are cut into overlapping tiles (`ImageUpscalingOptions.TileSize`, `TilePadding`) and blended.
+The `progress` argument of `UpscaleAsync` reports finished tiles.
 
 ## Command line
 
-`samples/Sharplight.Vision`: `sharplight-vision classify|detect|depth model image.png [--label prompt]... [-o out.png]`
+`samples/Sharplight.Vision`: `sharplight-vision classify|detect|depth|segment|ocr|upscale model image.png [--label prompt]... [--point x,y]... [--box x1,y1,x2,y2] [--tile pixels] [-o out.png]`
 
 ## Verified models
 

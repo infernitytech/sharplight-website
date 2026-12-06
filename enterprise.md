@@ -4,9 +4,9 @@ title: "Sharplight Server: AI on your own hardware"
 headline: Run AI for your whole organization on servers you control
 lead: >-
   Sharplight Server runs language, speech and vision models for your whole organization on servers you control. It is
-  built on one of the fastest inference engines we measured and works with GPUs from any vendor.
+  built on one of the fastest inference engines we measured and runs on your own GPUs.
 description: >-
-  Sharplight Server from Infernity Technologies GmbH: on-premise AI for organizations on your own GPUs from any vendor.
+  Sharplight Server from Infernity Technologies GmbH: on-premise AI for organizations on your own GPUs.
   Data stays in your network. OpenAI-compatible APIs, clustering, sign-in and tenancy, plus hardware and consulting.
 permalink: /enterprise/
 status: Early access
@@ -14,7 +14,7 @@ scripts: [licensing.js]
 hero_points:
   - Your data stays in your network
   - OpenAI- and Anthropic-compatible APIs
-  - NVIDIA, AMD and Intel GPUs
+  - Validated on NVIDIA GPUs
   - Licensed per GPU memory and user, no token fees
 closing:
   title: Let's talk about your AI on your hardware
@@ -34,8 +34,8 @@ closing:
       <p>Prompts, documents and answers are processed on your servers. No external AI provider, no transfer to a third country. Designed for GDPR compliance: <a href="{{ '/enterprise/gdpr/' | relative_url }}">data protection with Sharplight Server</a>.</p>
     </div>
     <div class="benefit">
-      <h3>No GPU vendor lock-in</h3>
-      <p>Runs on NVIDIA, AMD and Intel GPUs. Choose hardware by price and availability, and keep the servers you already have.</p>
+      <h3>Your hardware, your choice</h3>
+      <p>NVIDIA GPUs on Linux are the reference hardware. AMD and Intel GPUs may work through the engine's Vulkan provider but are not validated for the first version.</p>
     </div>
     <div class="benefit">
       <h3>One platform for text, speech and vision</h3>
@@ -163,7 +163,7 @@ closing:
     <details><summary>How does Sharplight Server help us with the GDPR?</summary>
       <p>You stay the controller and nothing is sent to us, so we are not a processor unless you give us access for support. In the product, administrators erase users, users export their conversations, and you set the retention of chats and the audit log. <a href="{{ '/enterprise/gdpr/' | relative_url }}">Data protection with Sharplight Server</a> lists what is stored, the security measures and what you do as the operator; a data processing agreement and a TOM annex are available on request.</p></details>
     <details><summary>Do we need NVIDIA GPUs?</summary>
-      <p>No. Sharplight runs on NVIDIA, AMD and Intel GPUs, so you can buy by price and availability or use what you already have.</p></details>
+      <p>NVIDIA GPUs on Linux are the reference hardware we validate. AMD and Intel GPUs may work through the engine's Vulkan provider, but they are not validated for the first version: ask us before you buy.</p></details>
     <details><summary>Will our existing applications work with it?</summary>
       <p>Most will. The endpoints speak the OpenAI and Anthropic APIs, so a client that works with those changes its base URL and key.</p></details>
     <details><summary>Which models can we run?</summary>

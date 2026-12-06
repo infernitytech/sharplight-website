@@ -17,6 +17,8 @@
     - { title: Image generation, url: /docs/image-generation/ }
     - { title: Video generation, url: /docs/video-generation/ }
     - { title: Vision, url: /docs/vision/ }
+    - { title: Protein and DNA models, url: /docs/biology/ }
+    - { title: Robot actions, url: /docs/robotics/ }
 - title: Serving
   items:
     - { title: Serve an OpenAI-compatible endpoint, url: /docs/serving/ }

@@ -53,7 +53,7 @@ Classification, object detection, click-to-segment, depth, OCR and upscaling, wi
 ## Local API server
 
 Loaded chat models answer on OpenAI- and Anthropic-compatible endpoints, with load on demand, unload when idle and a
-request log. Speech models are not served yet.
+request log. Embeddings, speech and image models are served too.
 
 ![Server page with host, port, API key settings and a request log]({{ '/assets/img/studio/studio-server.png' | relative_url }})
 

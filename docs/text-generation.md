@@ -15,18 +15,23 @@ using Microsoft.Extensions.DependencyInjection;
 
 var services = new ServiceCollection()
     .AddSharplight()
-    .AddTextGenerator((o, sp) =>
+    .AddTextGenerator(o =>
     {
-        var gpu = sp.GetRequiredService<ExecutionProviderCatalog>().Discover().First(d => d.Availability.IsAvailable).Provider;
         o.ModelPath = "Qwen3-0.6B-Q8_0.gguf";
-        o.Devices = [new DeviceSlot { Device = gpu.OpenDevice(gpu.GetDevices()[0]) }];
         o.ContextLength = 8192;
+    });
+// Settings that need other services go through the options builder of the registration.
+services.AddOptions<TaskLoadOptions>(TaskLoadOptions.NameFor<ITextGenerator>())
+    .Configure<ExecutionProviderCatalog>((o, catalog) =>
+    {
+        var gpu = catalog.Discover().First(d => d.Availability.IsAvailable).Provider;
+        o.Devices = [new DeviceSlot { Device = gpu.OpenDevice(gpu.GetDevices()[0]) }];
     });
 await using var provider = services.BuildServiceProvider();
 
 var generator = provider.GetRequiredService<ITextGenerator>();
 TextGenerationResult completion = await generator.GenerateAsync(
-    "The capital of France is", new GenerationOptions { MaxNewTokens = 32 });
+    "The capital of France is", new TextGenerationOptions { MaxTokens = 32 });
 Console.WriteLine(completion.Text);
 ```
 
@@ -36,9 +41,9 @@ required. The model loads once, on first use.
 ## Stream tokens
 
 ```csharp
-var options = new GenerationOptions
+var options = new TextGenerationOptions
 {
-    MaxNewTokens = 128,
+    MaxTokens = 128,
     Sampling = new SamplingOptions { Temperature = 0.7f, TopP = 0.95f, Seed = 42 },
     StopStrings = ["\n\n"],
 };
@@ -51,40 +56,30 @@ await foreach (var token in generator.GenerateStreamingAsync("Once upon a time",
 The call returns before any compute starts and tokens are produced on a background thread, so it is safe on a UI
 thread. Cancellation is observed between tokens.
 
-## Lower level: model, session, generator
+## Load the model yourself
 
-For direct control over the context:
+To control the model object, load it and create the client from it:
 
 ```csharp
 var loader = provider.GetRequiredService<ModelLoader>();
-using var model = LlmModel.Load(loader, "Qwen3-0.6B-Q8_0.gguf", new LlmLoadOptions { Devices = [slot], ContextLength = 8192 });
+using var model = new LlmModel(TaskModel.Load(loader, new LlmLoadOptions { ModelPath = "Qwen3-0.6B-Q8_0.gguf", Devices = [slot], ContextLength = 8192 }));
 
-using var session = model.CreateSession();           // holds the context (KV cache)
-var generator = new Generator(session, model.Tokenizer);
-foreach (var token in generator.Generate("The capital of France is", options))
-{
-    Console.Write(token.Text);
-}
-
-Console.WriteLine($"{generator.LastStats!.DecodeTokensPerSecond:F1} tok/s");
+using var generator = model.CreateTextGenerator();
+var result = await generator.GenerateAsync("The capital of France is", options);
+Console.WriteLine($"{result.Stats?.DecodeTokensPerSecond:F1} tok/s");
 ```
 
-- Successive `Generate` calls continue the same context.
-- `LlmModel.Load` reads the file and builds the graphs. Nothing is compiled or uploaded until a session is created.
+- Each call starts from an empty context. For multi-turn chat with context reuse, use an engine
+  ([chat]({{ '/docs/chat/#with-the-engine-and-modelservice' | relative_url }})).
+- `TaskModel.Load` reads the file and builds the graphs. Nothing is compiled or uploaded until the first request.
 - `LlmLoadOptions` also controls splitting a model over several devices and the CPU fallback for what does not fit.
-- Sessions and generators are for one thread at a time.
+- A text generator is for one thread at a time.
 
 ## Images in the prompt
 
-For vision-language models, create the session on the multimodal graph and pass a vision encoder:
-
-```csharp
-using var vision = model.CreateVisionEncoder();
-using var session = model.CreateSession(WellKnown.DecodeMultimodalGraph);
-var generator = new Generator(session, model.Tokenizer, vision);
-var image = new ImageInput(width, height, rgbBytes);
-foreach (var token in generator.Generate(promptWithImagePlaceholder, [image], options)) { /* ... */ }
-```
+Images go through the engine and the chat layer: `model.CreateEngine` loads the vision encoder with the model
+(`ChatModelOptions.RgbImage`, on by default), and `ModelService` takes image parts in chat messages
+([chat]({{ '/docs/chat/#with-the-engine-and-modelservice' | relative_url }})).
 
 A GGUF vision model takes its projector file in the load options: `Auxiliary = { [AuxiliaryRoles.Mmproj] = path }`.
 

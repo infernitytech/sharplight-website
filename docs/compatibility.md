@@ -12,7 +12,7 @@ been tried yet; that does not mean it fails.
 ## Levels
 
 A listed model **imports** (format read, architecture recognized, tokenizer and chat template or feature extractor
-included) and **runs** on the CPU provider, a GPU provider (Vulkan, CUDA), or both.
+included) and **runs** on the CPU provider, a GPU provider (Vulkan, CUDA, Metal), or both.
 
 | Level | Meaning |
 |---|---|
@@ -43,7 +43,7 @@ was seen.
   [model-support.md](https://github.com/infernitytech/sharplight/blob/main/docs/model-support.md)
 - **ONNX.** Operator coverage and conformance:
   [onnx-support.md](https://github.com/infernitytech/sharplight/blob/main/docs/onnx-support.md)
-- **Known not to work**, with reasons: the last section of
+- **Known not to work**, with reasons: section 10 of
   [compatible-models.md](https://github.com/infernitytech/sharplight/blob/main/docs/compatible-models.md)
 
 ## Request or add a model

@@ -12,7 +12,8 @@ var services = new ServiceCollection().AddSharplight()
     .AddSpeechRecognizer(o => { o.ModelPath = "ggml-small.bin"; o.Devices = [slot]; });   // or a HF directory / .slm
 await using var provider = services.BuildServiceProvider();
 var recognizer = provider.GetRequiredService<ISpeechRecognizer>();
-var result = await recognizer.TranscribeAsync(WavFile.Read("talk.wav"), new SpeechRecognitionOptions { Language = "en" });
+var decoder = provider.GetRequiredService<IAudioFileDecoder>();   // registered by AddSharplight()
+var result = await recognizer.TranscribeAsync(decoder.Decode("talk.wav"), new SpeechRecognitionOptions { Language = "en" });
 foreach (var segment in result.Segments)
 {
     Console.WriteLine($"[{segment.Start:mm\\:ss\\.ff} - {segment.End:mm\\:ss\\.ff}] {segment.Text}");
@@ -34,21 +35,21 @@ foreach (var segment in result.Segments)
 |---|---|
 | `Language` | null detects it |
 | `Translate` | translate to English |
-| `Timestamps` | segment (default), word where the model supports it, or none |
+| `Timestamps` | `TimestampGranularity`: segment (default), word where the model supports it (Whisper included), or none |
 | `BeamSize`, `Sampling` | beam search, or sampling instead of greedy decoding |
+| `TemperatureFallback` | decodes a failed window again at rising temperatures (`TemperatureFallbackOptions.Whisper`); off by default |
 | `Prompt` | conditions the first window |
 | `ConditionOnPreviousText` | prompts each window with the text so far |
-| `UseVoiceActivityDetection` | needs a voice-activity model |
+| `VoiceActivity` | `VoiceActivityDetectionOptions`: when set, the recording is split by a voice-activity model first |
 
-Recordings are processed in windows of up to 30 seconds. Each segment carries its token ids, mean log probability and
-no-speech probability.
-
-Not yet: temperature fallback, and word timestamps for the Whisper family.
+Recordings are processed in windows of up to 30 seconds. Each segment carries its mean log probability and no-speech
+probability.
 
 ### Audio input
 
-`WavFile.Read` reads PCM and float WAV. `AudioBuffer` converts to mono and resamples. `IAudioDecoder` decodes FLAC, MP3,
-Ogg Vorbis and Ogg Opus; the same native library opens microphones and playback devices.
+`IAudioFileDecoder` (from the container) reads PCM and float WAV, and with `services.AddSharplightAudio()` also FLAC, MP3,
+Ogg Vorbis and Ogg Opus. `AudioBuffer` converts to mono and resamples (`ConvertTo`, `Resample`). The same native library
+opens microphones and playback devices. `IAudioFileEncoder.Save(audio, path)` writes WAV, and Ogg Opus with `AddSharplightAudio()`.
 
 ## Text to speech
 
@@ -59,7 +60,7 @@ await using var provider = services.BuildServiceProvider();
 var synthesizer = provider.GetRequiredService<ISpeechSynthesizer>();
 
 SpeechSynthesisResult speech = await synthesizer.SynthesizeAsync("Hello from a local model.");
-WavFile.Write("hello.wav", speech.Audio);
+provider.GetRequiredService<IAudioFileEncoder>().Save(speech.Audio, "hello.wav");
 ```
 
 `SynthesizeStreamingAsync` yields audio chunks during generation.
@@ -70,23 +71,21 @@ WavFile.Write("hello.wav", speech.Audio);
 
 | Option | Meaning |
 |---|---|
-| `Voice` | a built-in voice of the model |
-| `ReferenceAudio`, `ReferenceText` | a recording to clone; its words for models that align them (F5-TTS, CosyVoice 3) |
+| `Voice` | a `SpeechVoice`: `SpeechVoice.Named(name)` for a built-in voice (a string converts), `SpeechVoice.FromRecording(audio, text)` to clone a recording (`text`: its words, for models that align them: F5-TTS, CosyVoice 3), `SpeechVoice.FromProfile(profile)` for a saved voice |
 | `Instructions` | how to speak, in natural language (CosyVoice 3) |
 | `Language`, `Speed` | |
-| `NormalizeText` | `false` passes the text as written |
+| `TextNormalizer` | null is the model's default; `TextNormalizers.None` passes the text as written |
 
 ```csharp
 var options = new SpeechSynthesisOptions
 {
-    ReferenceAudio = WavFile.Read("my-voice.wav"),
-    ReferenceText = "The words spoken in the recording.",
+    Voice = SpeechVoice.FromRecording(decoder.Decode("my-voice.wav"), "The words spoken in the recording."),
 };
 var speech = await synthesizer.SynthesizeAsync("This is said in the cloned voice.", options);
 ```
 
-Cloning models (Chatterbox, XTTS v2, CosyVoice 3, F5-TTS) can save a recording as a `VoiceProfile` and reuse it without
-running the encoders again. Clone only voices you have the right to use.
+Cloning models (Chatterbox, XTTS v2, CosyVoice 3, F5-TTS) can save a recording as a `VoiceProfile` (through `IVoiceCloner`) and reuse it
+(`SpeechVoice.FromProfile`) without running the encoders again. Clone only voices you have the right to use.
 
 Numbers, dates, times, currency amounts and common abbreviations are spelled out for English, German, French, Spanish,
 Italian, Portuguese, Chinese and Japanese.
@@ -95,7 +94,7 @@ Verified models: [model list]({{ '/models/?kind=speech-synthesis' | relative_url
 
 ## HTTP and Microsoft.Extensions.AI
 
-- `services.AddSharplightSpeechRecognizer("whisper-1")` serves `/v1/audio/transcriptions` and `/v1/audio/translations`
+- `services.AddSharplightSpeechRecognizer(name: "whisper-1")` serves `/v1/audio/transcriptions` and `/v1/audio/translations`
   (WAV upload; `json`, `text`, `srt`, `vtt`, `verbose_json`).
 - `SharplightSpeechToTextClient` and `SharplightTextToSpeechClient` implement `ISpeechToTextClient` and `ITextToSpeechClient`.
 

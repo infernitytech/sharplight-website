@@ -17,10 +17,10 @@ permalink: /docs/getting-started/
 ## Install
 
 ```sh
-dotnet add package Sharplight
+dotnet add package Sharplight --prerelease
 ```
 
-Version 0.2; the API may still change before 1.0.
+Version 0.6 (alpha); the API may still change before 1.0.
 
 ## Register and discover devices
 
@@ -54,16 +54,16 @@ The other guides use `slot` for this device.
 ```csharp
 var services = new ServiceCollection()
     .AddGgufImporter()
-    .AddBuiltinArchitectures()
+    .AddSharplightArchitectures()
     .AddCpuProvider();
 ```
 
 | Package | Registration | Adds |
 |---|---|---|
 | `Sharplight` | `AddSharplight()` | everything below |
-| `Sharplight.Core` | `AddSharplightTasks()`, `AddBuiltinArchitectures()`, `AddPackageImporter()` | task clients, model architectures, `.slm` packages |
+| `Sharplight.Core` | `AddSharplightTasks()`, `AddSharplightArchitectures()`, `AddPackageImporter()` | task clients, model architectures, `.slm` packages |
 | `Sharplight.Import.Gguf` / `.HuggingFace` / `.Onnx` | `AddGgufImporter()`, `AddHuggingFaceImporter()`, `AddOnnxImporter()` | one source format each |
-| `Sharplight.Cpu`, `Sharplight.Vulkan` | `AddCpuProvider()`, `AddVulkanProvider()` | execution providers (register GPUs first) |
+| `Sharplight.Cpu`, `Sharplight.Vulkan`, `Sharplight.Metal` | `AddCpuProvider()`, `AddVulkanProvider()`, `AddMetalProvider()` | execution providers (register GPUs first) |
 | `Sharplight.Cuda` (not in `Sharplight`) | `AddCudaProvider()` | the CUDA provider for NVIDIA GPUs (preview) |
 | `Sharplight.AspNetCore` | `AddSharplightServer(...)` | HTTP endpoints |
 | `Sharplight.Extensions.AI` | `AddSharplightChatClient(...)` and others | `Microsoft.Extensions.AI` adapters |

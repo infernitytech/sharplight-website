@@ -10,7 +10,7 @@ permalink: /docs/hardware/
 | | Windows | Linux | macOS (Apple silicon) |
 |---|---|---|---|
 | Architectures | x64, ARM64 | x64, ARM64 | ARM64 |
-| GPU | Vulkan; CUDA on NVIDIA (x64) | Vulkan; CUDA on NVIDIA | Metal (new), Vulkan through the bundled MoltenVK |
+| GPU | Vulkan; CUDA on NVIDIA (x64) | Vulkan; CUDA on NVIDIA | Metal (new); Vulkan through MoltenVK, opt-in |
 | CPU | yes | yes | yes |
 
 Intel Macs are not supported. On NVIDIA GPUs both GPU providers are available: Vulkan is the default, CUDA is chosen
@@ -28,9 +28,9 @@ Works with NVIDIA, AMD and Intel GPUs: it needs the GPU vendor's Vulkan driver a
   and llvmpipe, a software Vulkan driver. Published benchmarks are from NVIDIA RTX PRO cards. Intel GPUs are supported
   through the same Vulkan path but have not been tested by us yet; reports are welcome.
 - **Several GPUs.** A model can be split over devices by layers, with a CPU fallback for what does not fit.
-- **Precision.** Defaults keep near-f32 accuracy. `--reduced-precision` in the tools (a load option in Studio) opts in
-  to half-precision kernel paths where they exist. For ONNX models, `MatrixPrecision.Fast` is an opt-in mode in the
-  same accuracy class as TF32.
+- **Precision.** Defaults keep near-f32 accuracy. `--matrix-precision reduced` in the tools (`TaskLoadOptions.MatrixPrecision`; the *Reduced* matrix
+  precision in Studio) opts in to half-precision kernel paths where they exist. `MatrixPrecision.Fast` (`--matrix-precision fast`) is an
+  opt-in mode in the same accuracy class as TF32.
 
 ## The CUDA provider
 
@@ -75,12 +75,12 @@ fully optimized on first use, independent of the application's JIT settings.
 
 ## macOS
 
-Discovery order is Metal, Vulkan, CPU. The command-line tool's `--provider metal|vulkan` picks one.
+Discovery order is Metal, Vulkan (when MoltenVK is added), CPU. The command-line tool's `--provider metal|vulkan` picks one.
 
 - **Metal** (new, November 2026). The same kernel library as the Vulkan provider, compiled for Metal. In preview
   builds only, and so far tested and measured on a virtualized machine only.
-- **Vulkan through MoltenVK**, bundled with Studio. MoltenVK does not expose cooperative matrices, so the fallback
-  kernels run.
+- **Vulkan through MoltenVK**, an opt-in: add the `Sharplight.Vulkan.MoltenVK` package. The command-line tool and Studio
+  ship Metal and CPU only. MoltenVK does not expose cooperative matrices, so the fallback kernels run.
 - **CPU**.
 
 ## Choosing a device
@@ -99,7 +99,7 @@ var gpu = catalog.Discover().First(d => d.Availability.IsAvailable).Provider;
 var slot = new DeviceSlot { Device = gpu.OpenDevice(gpu.GetDevices()[0]) };
 ```
 
-Providers are listed GPUs first. `SHARPLIGHT_VK_DEVICES` selects which Vulkan devices are used, for example
+Providers are listed GPUs first. `VulkanProviderOptions.VisibleDevices` (or `SHARPLIGHT_VK_DEVICES`) selects which Vulkan devices are used, for example
 `SHARPLIGHT_VK_DEVICES=1`; `CUDA_VISIBLE_DEVICES` does the same for CUDA. To use CUDA, register it with
 `services.AddCudaProvider()` and pick it by name:
 

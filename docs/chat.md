@@ -12,7 +12,7 @@ reasoning becomes `TextReasoningContent`, tool calls `FunctionCallContent`, imag
 
 ```csharp
 var services = new ServiceCollection().AddSharplight();
-services.AddSharplightChatClient(o => { o.ModelPath = "qwen3-4b-q4_k_m.gguf"; o.Devices = [slot]; }, client => client.EnableThinking = false)
+services.AddSharplightChatClient(o => { o.ModelPath = "qwen3-4b-q4_k_m.gguf"; o.Devices = [slot]; }, client => client.DefaultReasoning = ChatReasoning.Off)
     .UseFunctionInvocation();
 
 var provider = services.BuildServiceProvider();
@@ -32,7 +32,7 @@ parses reasoning and tool calls.
 
 ```csharp
 var loader = provider.GetRequiredService<ModelLoader>();
-using var model = LlmModel.Load(loader, "qwen3-4b-q4_k_m.gguf", new LlmLoadOptions { Devices = [slot], ContextLength = 8192 });
+using var model = new LlmModel(TaskModel.Load(loader, new LlmLoadOptions { ModelPath = "qwen3-4b-q4_k_m.gguf", Devices = [slot], ContextLength = 8192 }));
 using var engine = model.CreateEngine(new ChatModelOptions { MaxConcurrentRequests = 1 });
 
 var service = new ModelService(engine, new ModelServiceOptions { ModelName = "qwen3" });   // the chat template comes with the engine
@@ -80,7 +80,7 @@ var request = new GenerationRequest { PromptTokens = prompt, MaxTokens = 200, Co
 ## Tool calls
 
 Tools in a chat request are rendered in the model's own tool syntax, and calls come back typed. A forced call
-(`ToolChoiceMode.Required` or a named function) or a strict tool is constrained to the tool-call syntax and the tool's
+(`ToolChoice.Required` or `ToolChoice.Function("name")`) or a strict tool is constrained to the tool-call syntax and the tool's
 parameter schema.
 
 ## Scheduling
@@ -100,9 +100,13 @@ share between tenants are features of [Sharplight Server]({{ '/enterprise/' | re
 The engine can draft several tokens and verify them in one pass. Greedy output stays token-identical; sampled output
 keeps the same distribution.
 
-| Drafter | Source of drafts |
+Turn it on with `ChatModelOptions`:
+
+| Option | Source of drafts |
 |---|---|
-| `NgramSpeculator` | prompt lookup; pays off for edits, code and quoting |
-| `MtpSpeculator` | the model's multi-token-prediction head, where the checkpoint has one |
+| `NgramDraftTokens` | prompt lookup; pays off for edits, code and quoting |
+| `MtpDraftTokens` | the model's multi-token-prediction head, where the checkpoint has one; takes precedence over `NgramDraftTokens` |
+
+The value is the number of draft tokens per step.
 
 Source: [api-overview.md, sections 3 and 6](https://github.com/infernitytech/sharplight/blob/main/docs/api-overview.md).

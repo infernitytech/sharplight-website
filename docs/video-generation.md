@@ -18,10 +18,10 @@ var request = new VideoGenerationRequest { Prompt = "a red fox trotting through 
 var options = new VideoGenerationOptions { Width = 832, Height = 480, Frames = 33, Steps = 30, Seed = 7 };
 await foreach (var update in generator.GenerateStreamingAsync(request, options))
 {
-    Console.Write($"\r{update.Phase} {update.Step}/{update.TotalSteps}");   // Denoising steps, then decoded frames (update.Frames)
-    if (update.Result is { } video)
+    Console.Write($"\r{update.Phase} {update.Step}/{update.TotalSteps}");   // Denoising steps, then decoded frames (update.Preview)
+    if (update.Result is { } result)
     {
-        // video.Frames: 8-bit RGB frames, video.FramesPerSecond
+        // result.Video: a VideoClip; result.Video.Frames are 8-bit RGB frames, result.Video.FramesPerSecond
     }
 }
 ```
@@ -32,7 +32,7 @@ await foreach (var update in generator.GenerateStreamingAsync(request, options))
 |---|---|
 | Wan 2.1 (text to video), Wan 2.2 TI2V (text and image to video) | diffusers folders; transformer-only GGUF or safetensors with a Wan diffusers folder of the same family for text encoder and VAE |
 | LTX-Video | diffusers folders, single files |
-| HunyuanVideo | GGUF |
+| HunyuanVideo | diffusers folders; transformer-only GGUF with a HunyuanVideo folder for the encoders and VAE |
 
 Verified variants: [model list]({{ '/models/?kind=video-generation' | relative_url }}).
 
@@ -42,10 +42,11 @@ Verified variants: [model list]({{ '/models/?kind=video-generation' | relative_u
 |---|---|
 | `Width`, `Height` | Multiples of 16 (Wan 2.1) or 32 (Wan 2.2 TI2V) |
 | `Frames` | 1 + 4k; other counts are rounded down |
-| Sampler | `unipc` (Wan default) or `euler` |
+| `Sampler` | `unipc` (Wan default) or `euler` |
 | `VideoGenerationRequest.Image` | Start image, on models with first-frame conditioning |
 
-`VideoGenerationDefaults` reports a model's defaults and whether it takes a start image:
+`IVideoGenerator.Defaults` (`VideoGenerationDefaults`) reports a model's defaults; `Capabilities` (`VideoGenerationCapabilities`)
+reports whether it takes a start or last image, and its size multiple and frame step:
 
 | Model | Size | Frames | Steps | Guidance |
 |---|---|---|---|---|
@@ -61,7 +62,7 @@ device memory, the text encoder is released after encoding and the transformer b
 
 ```csharp
 var videos = provider.GetRequiredService<VideoEncoderCatalog>();
-var clip = new VideoClip(frames, framesPerSecond: 24);      // frames: IReadOnlyList<ImageInput>, all the same size
+var clip = new VideoClip(frames, framesPerSecond: 24);      // frames: IReadOnlyList<RgbImage>, all the same size
 await videos.SaveAsync(clip, "out.mp4", new VideoEncodeOptions { Codec = VideoCodecs.Av1, Preset = VideoPresets.Slow, Quality = 85 });
 ```
 
