@@ -21,8 +21,8 @@ Jekyll 4 site, published with GitHub Pages; the repository is public, so only pu
 
 ## Layout and components
 
-- Navigation: `_data/nav.yml` (Product / Studio / Enterprise / Benchmarks / Docs; numbered by CSS). The Download button,
-  theme toggle are in `_includes/header.html`.
+- Navigation: `_data/nav.yml` (Product / Studio / Enterprise / Benchmarks / Docs; numbered by CSS). The Download button
+  and theme toggle are in `_includes/header.html`.
 - Layouts: `home` (index.md: hero, proof, pillars, products, prose, CTA band, all driven by front matter), `enterprise`
   (enterprise.md: hero with `headline`, `hero_points`, `closing`; the body is HTML sections), `page`, `doc`.
 - Look (#1544): an "instrument / datasheet" design, not a SaaS template. Hairline rules instead of floating cards,
