@@ -14,9 +14,14 @@
     - { title: "Chat, tools and structured output", url: /docs/chat/ }
     - { title: Embeddings and reranking, url: /docs/embeddings/ }
     - { title: Speech, url: /docs/speech/ }
+    - { title: Music and audio, url: /docs/audio-generation/ }
     - { title: Image generation, url: /docs/image-generation/ }
     - { title: Video generation, url: /docs/video-generation/ }
+    - { title: Video enhancement, url: /docs/video-enhancement/ }
     - { title: Vision, url: /docs/vision/ }
+    - { title: 3D generation, url: /docs/3d/ }
+    - { title: Classification, url: /docs/classification/ }
+    - { title: Time-series forecasting, url: /docs/time-series/ }
     - { title: Protein and DNA models, url: /docs/biology/ }
     - { title: Robot actions, url: /docs/robotics/ }
 - title: Serving
