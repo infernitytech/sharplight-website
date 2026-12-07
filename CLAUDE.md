@@ -75,6 +75,10 @@ Jekyll 4 site, published with GitHub Pages; the repository is public, so only pu
   Never claim them for the open packages. The comparison table is `_includes/editions-compare.html` (enterprise.md
   `#compare`, open-source.md); serving benchmark charts are labelled Sharplight Server (`server=true` of
   `benchmark-report.html`), single-stream charts are the open engine's. Keep in step with the engine README / docs.
+- Python guide (#2048): `docs/python.md` (`/docs/python/`, sidebar group "Other languages"). Sources: the engine's
+  `bindings/python/README.md` and `bindings/python/sharplight` (check names / keyword arguments against the code), `slots`
+  wording per docs/c-api.md (one session by default, the rest queue; open-core rule above). Install says "not on PyPI yet"
+  (GitHub release wheels or `SHARPLIGHT_LIBRARY`); switch it to `pip install sharplight` once engine #2047 publishes to PyPI.
 - GDPR page (#1733): `enterprise-gdpr.md` (`/enterprise/gdpr/`, layout `page`), linked from enterprise.md's "Your data
   stays with you" benefit and the FAQ. Its only source is sharplight-server `docs/gdpr.md`; it lists only what that doc
   says is built (not the gaps of its §9). When a gap closes there (per-user export, MFA requirement, cluster chat

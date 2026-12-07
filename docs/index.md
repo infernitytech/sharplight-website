@@ -41,6 +41,10 @@ These pages describe the current development line. Long-form reference documents
 
 - [Serve an OpenAI-compatible endpoint]({{ '/docs/serving/' | relative_url }})
 
+## Other languages
+
+- [Python]({{ '/docs/python/' | relative_url }})
+
 ## Reference
 
 - [Model compatibility]({{ '/docs/compatibility/' | relative_url }})
