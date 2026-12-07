@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Copy the benchmark charts and their numbers from the engine repository into the site (standard library only).
 
-    python3 scripts/sync-benchmarks.py [--engine ../sharplight] [--report llm=1392] [--report serving=1452] ...
+    python3 scripts/sync-benchmarks.py [--engine ../sharplight] [--report llm=1392] [--report serving=1945] [--only serving] ...
 
-For every report key (default: llm=1392, llm_bars=1444, serving=1452, vit=1491) it reads <engine>/docs/benchmarks/<issue>.md, the
+For every report key (default: llm=1392, llm_bars=1444, serving=1945, vit=1491) it reads <engine>/docs/benchmarks/<issue>.md, the
 report written by the engine's bench scripts (bench/s1292/simple_report.py for the LLM matrix), and its chart folder
 <engine>/docs/benchmarks/<issue>/*.svg. It writes, relative to the website root:
 
@@ -22,7 +22,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 GITHUB = "https://github.com/infernitytech/sharplight"
 # llm: same-file line charts (the claim, tiles and same-file tallies + per-file tables);
 # llm_bars: the same numbers as bar charts (every chart on the site: benchmarks pages and the home page teaser).
-DEFAULT_REPORTS = {"llm": "1392", "llm_bars": "1444", "serving": "1452", "vit": "1491"}
+DEFAULT_REPORTS = {"llm": "1392", "llm_bars": "1444", "serving": "1945", "vit": "1491"}
 PHASES = {"tg": "decode", "pp": "prefill"}
 
 
@@ -221,6 +221,21 @@ def parse_report(md_path, report_url, report_dir_url, assets_url):
         i += 1
     flush()
 
+    # Benchmark documents whose generated charts sit between hand-written numbered sections (#1945: "## #1945.2 Setup", tally tables,
+    # lists of follow-ups) show only their chart sections on the site: sections without a chart, chart-less groups (their content is
+    # tables) and paragraphs that are tables, code or HTML comments do not render as notes. "#1945.3 " numbering leaves the names.
+    if any(g["charts"] for m in report["models"] for g in m["groups"]):
+        report["models"] = [m for m in report["models"] if any(g["charts"] for g in m["groups"])]
+        for mdl in report["models"]:
+            name = re.sub(r"^#\d+(\.\d+)*\s+", "", mdl["name"])
+            if name != mdl["name"]:
+                mdl["name"], mdl["id"] = name, slug(name)
+                for g in mdl["groups"]:
+                    g["id"] = mdl["id"] + "-" + slug(g["name"])
+            mdl["groups"] = [g for g in mdl["groups"] if g["charts"]]
+    for notes in [report["intro"]] + [m["notes"] for m in report["models"]] + [g["notes"] for m in report["models"] for g in m["groups"]]:
+        notes[:] = [n for n in (re.sub(r"<!--.*?-->", "", n).strip() for n in notes) if n and not n.startswith(("|", "```"))]
+
     # The last group's paragraphs after its last chart belong to the whole report (the report's closing notes).
     if report["models"] and report["models"][-1]["groups"]:
         last = report["models"][-1]["groups"][-1]
@@ -326,6 +341,8 @@ def main():
     ap.add_argument("--engine", default=str(ROOT.parent / "sharplight"), help="engine repository checkout (default ../sharplight)")
     ap.add_argument("--report", action="append", default=[], metavar="KEY=ISSUE",
                     help="report to sync (repeatable; default " + ", ".join(f"{k}={v}" for k, v in DEFAULT_REPORTS.items()) + ")")
+    ap.add_argument("--only", action="append", default=[], metavar="KEY",
+                    help="sync only these report keys (repeatable; default every key), e.g. to leave an unreviewed report unpublished")
     args = ap.parse_args()
     engine = pathlib.Path(args.engine).resolve()
     if not (engine / "docs" / "benchmarks").is_dir():
@@ -337,6 +354,8 @@ def main():
             sys.exit(f"--report {r}: expected KEY=ISSUE")
         reports[k] = v
     for key, issue in reports.items():
+        if args.only and key not in args.only:
+            continue
         sync(engine, key, issue)
 
 

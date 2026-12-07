@@ -1,0 +1,169 @@
+{
+ "title": "Beat vLLM, the proof run — many requests at once (1-64 streams) and single stream, Sharplight vs vLLM vs llama-server on Qwen3.8-27B and Gemma 4 E4B (RTX PRO 6000 Blackwell Max-Q, CUDA / Vulkan)",
+ "date": "2026-12-07",
+ "intro": [],
+ "models": [
+  {
+   "name": "Results",
+   "id": "results",
+   "notes": [
+    "Sharplight (defaults) against the best other engine of the same file and backend: **140 won, 26 level, 18 lost** of 184 cells (won / lost = at least 5 % better / worse, level in between; against vLLM 100 / 23 / 15 of 138). The #1452 targets: at or above 0.95x in **37 of 40** throughput cells (closed loop and 8K prompts) and within 1.5x in **142 of 144** TTFT p50 / ITL p99 cells (closed loop, Poisson, 8K prompts)."
+   ],
+   "hardware": null,
+   "groups": [
+    {
+     "name": "Qwen3.8-27B (dense), FP8 (safetensors)",
+     "id": "results-qwen38-27b-dense-fp8-safetensors",
+     "notes": [],
+     "charts": [
+      {
+       "title": "Qwen3.8-27B (dense), FP8 (safetensors): many requests at once",
+       "label": "many requests at once",
+       "file": "qwen27b-fp8.svg",
+       "src": "/assets/benchmarks/serving/qwen27b-fp8.svg",
+       "id": "qwen27b-fp8",
+       "phase": null,
+       "summary": "Numbers: Poisson arrivals at 70 % of the engine's own closed-loop capacity",
+       "table": "| Engine | Streams | Output tok/s | TTFT p50 / p95 ms | ITL p50 / p99 ms | Requests / s offered | TTFT p50 from the send, ms | Measured at |\n|---|---:|---:|---|---|---:|---:|---|\n| Sharplight CUDA | 1 | 45.1 | 5,522 / 14,254 | 21.7 / 22.7 | 0.13 | 140 | `74f7df26a` |\n| Sharplight CUDA | 4 | 107 | 157 / 896 | 23.5 / 27.0 | 0.42 | 155 | `74f7df26a` |\n| Sharplight CUDA | 16 | 352 | 168 / 313 | 22.6 / 148 | 1.33 | 167 | `74f7df26a` |\n| Sharplight CUDA | 64 | 549 | 176 / 344 | 27.9 / 165 | 2.41 | 176 | `74f7df26a` |\n| vLLM CUDA | 1 | 46.9 | 5,212 / 13,626 | 20.8 / 21.5 | 0.13 | 155 | vllm 0.33.0 |\n| vLLM CUDA | 4 | 113 | 193 / 1,075 | 22.4 / 81.9 | 0.44 | 193 | vllm 0.33.0 |\n| vLLM CUDA | 16 | 348 | 210 / 431 | 23.5 / 98.8 | 1.31 | 209 | vllm 0.33.0 |\n| vLLM CUDA | 64 | 538 | 234 / 446 | 26.9 / 163 | 2.35 | 233 | vllm 0.33.0 |",
+       "width": 1126,
+       "height": 642
+      }
+     ]
+    },
+    {
+     "name": "Qwen3.8-27B (dense), NVFP4 (safetensors)",
+     "id": "results-qwen38-27b-dense-nvfp4-safetensors",
+     "notes": [],
+     "charts": [
+      {
+       "title": "Qwen3.8-27B (dense), NVFP4 (safetensors): many requests at once",
+       "label": "many requests at once",
+       "file": "qwen27b-nvfp4.svg",
+       "src": "/assets/benchmarks/serving/qwen27b-nvfp4.svg",
+       "id": "qwen27b-nvfp4",
+       "phase": null,
+       "summary": "Numbers: Poisson arrivals at 70 % of the engine's own closed-loop capacity",
+       "table": "| Engine | Streams | Output tok/s | TTFT p50 / p95 ms | ITL p50 / p99 ms | Requests / s offered | TTFT p50 from the send, ms | Measured at |\n|---|---:|---:|---|---|---:|---:|---|\n| Sharplight CUDA | 1 | 62.7 | 3,963 / 10,249 | 15.6 / 15.9 | 0.17 | 106 | `74f7df26a` |\n| Sharplight CUDA | 4 | 148 | 122 / 665 | 16.9 / 24.8 | 0.58 | 122 | `74f7df26a` |\n| Sharplight CUDA | 16 | 448 | 132 / 248 | 18.0 / 114 | 1.69 | 131 | `74f7df26a` |\n| Sharplight CUDA | 64 | 678 | 139 / 263 | 21.2 / 131 | 2.96 | 137 | `74f7df26a` |\n| vLLM CUDA | 1 | 56.0 | 6,581 / 13,063 | 16.1 / 26.0 | 0.17 | 110 | vllm 0.33.0 |\n| vLLM CUDA | 4 | 148 | 142 / 936 | 17.5 / 62.3 | 0.58 | 138 | vllm 0.33.0 |\n| vLLM CUDA | 16 | 462 | 161 / 295 | 18.0 / 111 | 1.76 | 160 | vllm 0.33.0 |\n| vLLM CUDA | 64 | 714 | 161 / 286 | 20.3 / 109 | 3.12 | 160 | vllm 0.33.0 |",
+       "width": 1126,
+       "height": 642
+      }
+     ]
+    },
+    {
+     "name": "Qwen3.8-27B (dense), 4-bit AWQ / W4A16 (safetensors)",
+     "id": "results-qwen38-27b-dense-4-bit-awq-w4a16-safetensors",
+     "notes": [],
+     "charts": [
+      {
+       "title": "Qwen3.8-27B (dense), 4-bit AWQ / W4A16 (safetensors): many requests at once",
+       "label": "many requests at once",
+       "file": "qwen27b-w4a16.svg",
+       "src": "/assets/benchmarks/serving/qwen27b-w4a16.svg",
+       "id": "qwen27b-w4a16",
+       "phase": null,
+       "summary": "Numbers: Poisson arrivals at 70 % of the engine's own closed-loop capacity",
+       "table": "| Engine | Streams | Output tok/s | TTFT p50 / p95 ms | ITL p50 / p99 ms | Requests / s offered | TTFT p50 from the send, ms | Measured at |\n|---|---:|---:|---|---|---:|---:|---|\n| Sharplight CUDA | 1 | 69.8 | 3,727 / 9,440 | 13.3 / 17.3 | 0.20 | 228 | `74f7df26a` |\n| Sharplight CUDA | 4 | 144 | 242 / 737 | 15.7 / 23.9 | 0.55 | 241 | `74f7df26a` |\n| Sharplight CUDA | 16 | 340 | 254 / 553 | 19.4 / 237 | 1.24 | 254 | `74f7df26a` |\n| Sharplight CUDA | 64 | 422 | 260 / 572 | 22.9 / 242 | 1.81 | 259 | `74f7df26a` |\n| vLLM CUDA | 1 | 67.1 | 3,899 / 9,781 | 14.0 / 14.7 | 0.19 | 240 | vllm 0.33.0 |\n| vLLM CUDA | 4 | 147 | 267 / 963 | 15.4 / 123 | 0.57 | 266 | vllm 0.33.0 |\n| vLLM CUDA | 16 | 366 | 297 / 709 | 17.4 / 137 | 1.34 | 296 | vllm 0.33.0 |\n| vLLM CUDA | 64 | 433 | 328 / 748 | 18.4 / 245 | 1.85 | 327 | vllm 0.33.0 |",
+       "width": 1126,
+       "height": 642
+      }
+     ]
+    },
+    {
+     "name": "Qwen3.8-27B (dense), Q4_K_M (GGUF)",
+     "id": "results-qwen38-27b-dense-q4-k-m-gguf",
+     "notes": [],
+     "charts": [
+      {
+       "title": "Qwen3.8-27B (dense), Q4_K_M (GGUF): many requests at once",
+       "label": "many requests at once",
+       "file": "qwen27b-q4_k_m.svg",
+       "src": "/assets/benchmarks/serving/qwen27b-q4_k_m.svg",
+       "id": "qwen27b-q4-k-m",
+       "phase": null,
+       "summary": "Numbers: Poisson arrivals at 70 % of the engine's own closed-loop capacity",
+       "table": "| Engine | Streams | Output tok/s | TTFT p50 / p95 ms | ITL p50 / p99 ms | Requests / s offered | TTFT p50 from the send, ms | Measured at |\n|---|---:|---:|---|---|---:|---:|---|\n| Sharplight CUDA | 1 | 69.2 | 3,698 / 9,392 | 13.5 / 13.8 | 0.19 | 263 | `74f7df26a` |\n| Sharplight CUDA | 4 | 131 | 278 / 722 | 16.9 / 18.3 | 0.50 | 277 | `74f7df26a` |\n| Sharplight CUDA | 16 | 316 | 289 / 666 | 19.2 / 271 | 1.15 | 288 | `74f7df26a` |\n| Sharplight CUDA | 64 | 374 | 305 / 651 | 21.0 / 288 | 1.61 | 305 | `74f7df26a` |\n| llama-server CUDA | 1 | 30.9 | 20,958 / 37,759 | 15.1 / 15.8 | 0.16 | 4,412 | llama.cpp b12948 |\n| llama-server CUDA | 4 | 49.0 | 32,404 / 55,924 | 15.9 / 17.4 | 0.36 | 16,882 | llama.cpp b12948 |\n| llama-server CUDA | 16 | 56.3 | 25,692 / 58,590 | 23.3 / 794 | 0.20 | 18,436 | llama.cpp b12948 |\n| llama-server CUDA | 64 | 116 | 34,469 / 114,993 | 73.6 / 1,000 | 0.50 | 34,467 | llama.cpp b12948 |\n| llama-server CUDA, --cache-ram 0 | 1 | 58.8 | 4,488 / 11,191 | 15.4 / 17.3 | 0.16 | 413 | llama.cpp b12948 |\n| llama-server CUDA, --cache-ram 0 | 4 | 117 | 521 / 1,873 | 17.3 / 198 | 0.47 | 506 | llama.cpp b12948 |\n| llama-server CUDA, --cache-ram 0 | 16 | 217 | 679 / 1,607 | 21.0 / 249 | 0.77 | 678 | llama.cpp b12948 |\n| llama-server CUDA, --cache-ram 0 | 64 | 221 | 646 / 1,444 | 22.6 / 268 | 0.93 | 646 | llama.cpp b12948 |\n| Sharplight Vulkan | 1 | 66.7 | 4,162 / 10,034 | 13.7 / 17.8 | 0.19 | 323 | `74f7df26a` |\n| Sharplight Vulkan | 4 | 122 | 341 / 834 | 17.9 / 22.9 | 0.46 | 340 | `74f7df26a` |\n| Sharplight Vulkan | 16 | 269 | 375 / 896 | 22.8 / 336 | 0.98 | 370 | `74f7df26a` |\n| Sharplight Vulkan | 64 | 311 | 359 / 797 | 24.0 / 338 | 1.33 | 358 | `74f7df26a` |\n| llama-server Vulkan | 1 | 53.1 | 4,373 / 11,621 | 16.2 / 21.7 | 0.14 | 587 | llama.cpp b12948 |\n| llama-server Vulkan | 4 | 78.8 | 737 / 1,331 | 21.5 / 224 | 0.30 | 736 | llama.cpp b12948 |\n| llama-server Vulkan | 16 | 140 | 936 / 1,764 | 36.5 / 344 | 0.49 | 935 | llama.cpp b12948 |\n| llama-server Vulkan | 64 | 152 | 1,098 / 2,129 | 40.0 / 525 | 0.65 | 1,097 | llama.cpp b12948 |",
+       "width": 1126,
+       "height": 642
+      }
+     ]
+    },
+    {
+     "name": "Gemma 4 E4B-it, FP8 (safetensors)",
+     "id": "results-gemma-4-e4b-it-fp8-safetensors",
+     "notes": [],
+     "charts": [
+      {
+       "title": "Gemma 4 E4B-it, FP8 (safetensors): many requests at once",
+       "label": "many requests at once",
+       "file": "e4b-fp8.svg",
+       "src": "/assets/benchmarks/serving/e4b-fp8.svg",
+       "id": "e4b-fp8",
+       "phase": null,
+       "summary": "Numbers: Poisson arrivals at 70 % of the engine's own closed-loop capacity",
+       "table": "| Engine | Streams | Output tok/s | TTFT p50 / p95 ms | ITL p50 / p99 ms | Requests / s offered | TTFT p50 from the send, ms | Measured at |\n|---|---:|---:|---|---|---:|---:|---|\n| Sharplight CUDA | 1 | 208 | 2,863 / 5,475 | 4.69 / 5.57 | 0.59 | 25.2 | `74f7df26a` |\n| Sharplight CUDA | 4 | 518 | 80.9 / 2,127 | 5.84 / 11.7 | 1.77 | 28.6 | `74f7df26a` |\n| Sharplight CUDA | 16 | 1,681 | 31.1 / 44.0 | 5.59 / 23.5 | 6.21 | 30.4 | `74f7df26a` |\n| Sharplight CUDA | 64 | 3,181 | 39.2 / 69.1 | 7.91 / 29.2 | 12.61 | 38.5 | `74f7df26a` |\n| vLLM CUDA | 1 | 173 | 2,878 / 5,790 | 5.46 / 6.31 | 0.49 | 34.6 | vllm 0.33.0 |\n| vLLM CUDA | 4 | 530 | 125 / 2,139 | 5.67 / 20.3 | 1.82 | 40.4 | vllm 0.33.0 |\n| vLLM CUDA | 16 | 1,496 (1 errors) | 47.1 / 75.9 | 6.17 / 26.0 | 5.54 | 46.2 | vllm 0.33.0 |\n| vLLM CUDA | 64 | 2,777 | 57.2 / 98.7 | 7.59 / 46.6 | 10.96 | 56.5 | vllm 0.33.0 |",
+       "width": 1126,
+       "height": 642
+      }
+     ]
+    },
+    {
+     "name": "Gemma 4 E4B-it, NVFP4 (safetensors)",
+     "id": "results-gemma-4-e4b-it-nvfp4-safetensors",
+     "notes": [],
+     "charts": [
+      {
+       "title": "Gemma 4 E4B-it, NVFP4 (safetensors): many requests at once",
+       "label": "many requests at once",
+       "file": "e4b-nvfp4.svg",
+       "src": "/assets/benchmarks/serving/e4b-nvfp4.svg",
+       "id": "e4b-nvfp4",
+       "phase": null,
+       "summary": "Numbers: Poisson arrivals at 70 % of the engine's own closed-loop capacity",
+       "table": "| Engine | Streams | Output tok/s | TTFT p50 / p95 ms | ITL p50 / p99 ms | Requests / s offered | TTFT p50 from the send, ms | Measured at |\n|---|---:|---:|---|---|---:|---:|---|\n| Sharplight CUDA | 1 | 238 | 2,150 / 4,295 | 4.00 / 4.26 | 0.67 | 21.4 | `74f7df26a` |\n| Sharplight CUDA | 4 | 640 | 77.7 / 1,716 | 4.68 / 6.27 | 2.19 | 24.4 | `74f7df26a` |\n| Sharplight CUDA | 16 | 1,935 | 26.9 / 39.9 | 4.87 / 20.2 | 7.14 | 26.0 | `74f7df26a` |\n| Sharplight CUDA | 64 | 3,899 | 34.2 / 63.6 | 6.44 / 26.0 | 15.45 | 33.5 | `74f7df26a` |\n| vLLM CUDA | 1 | 192 | 2,568 / 5,179 | 4.90 / 6.73 | 0.55 | 30.3 | vllm 0.33.0 |\n| vLLM CUDA | 4 | 597 | 91.7 / 1,850 | 5.07 / 20.9 | 2.06 | 34.8 | vllm 0.33.0 |\n| vLLM CUDA | 16 | 1,806 | 37.6 / 59.7 | 5.30 / 25.3 | 6.67 | 37.0 | vllm 0.33.0 |\n| vLLM CUDA | 64 | 3,699 | 50.6 / 78.4 | 6.26 / 29.0 | 14.65 | 49.7 | vllm 0.33.0 |",
+       "width": 1126,
+       "height": 642
+      }
+     ]
+    },
+    {
+     "name": "Gemma 4 E4B-it, 4-bit AWQ / W4A16 (safetensors)",
+     "id": "results-gemma-4-e4b-it-4-bit-awq-w4a16-safetensors",
+     "notes": [],
+     "charts": [
+      {
+       "title": "Gemma 4 E4B-it, 4-bit AWQ / W4A16 (safetensors): many requests at once",
+       "label": "many requests at once",
+       "file": "e4b-w4a16.svg",
+       "src": "/assets/benchmarks/serving/e4b-w4a16.svg",
+       "id": "e4b-w4a16",
+       "phase": null,
+       "summary": "Numbers: Poisson arrivals at 70 % of the engine's own closed-loop capacity",
+       "table": "| Engine | Streams | Output tok/s | TTFT p50 / p95 ms | ITL p50 / p99 ms | Requests / s offered | TTFT p50 from the send, ms | Measured at |\n|---|---:|---:|---|---|---:|---:|---|\n| Sharplight CUDA | 1 | 257 | 1,915 / 3,854 | 3.63 / 3.92 | 0.73 | 29.7 | `74f7df26a` |\n| Sharplight CUDA | 4 | 635 | 70.6 / 1,709 | 4.55 / 18.1 | 2.16 | 34.2 | `74f7df26a` |\n| Sharplight CUDA | 16 | 1,694 | 37.3 / 57.9 | 4.91 / 30.3 | 6.21 | 36.7 | `74f7df26a` |\n| Sharplight CUDA | 64 | 2,574 | 45.5 / 87.9 | 6.45 / 36.8 | 10.11 | 44.8 | `74f7df26a` |\n| vLLM CUDA | 1 | 183 | 2,719 / 5,464 | 5.08 / 5.80 | 0.52 | 51.4 | vllm 0.33.0 |\n| vLLM CUDA | 4 | 549 | 124 / 2,057 | 5.15 / 19.7 | 1.88 | 58.2 | vllm 0.33.0 |\n| vLLM CUDA | 16 | 1,375 | 62.3 / 114 | 5.90 / 36.7 | 5.03 | 61.7 | vllm 0.33.0 |\n| vLLM CUDA | 64 | 2,063 | 72.2 / 146 | 7.14 / 52.6 | 8.09 | 71.5 | vllm 0.33.0 |",
+       "width": 1126,
+       "height": 642
+      }
+     ]
+    }
+   ],
+   "tally": [],
+   "scenarios": null,
+   "backends": [],
+   "engines": [],
+   "hardware_short": null
+  }
+ ],
+ "footer": [],
+ "tally": [],
+ "scenarios": null,
+ "engines": [],
+ "hardware_short": null,
+ "key": "serving",
+ "source": {
+  "issue": "1945",
+  "commit": "c4cb648a0d6eaa72b8b8014756cdff79e324b569",
+  "short": "c4cb648a0",
+  "committed": "2026-12-07",
+  "url": "https://github.com/infernitytech/sharplight/blob/c4cb648a0d6eaa72b8b8014756cdff79e324b569/docs/benchmarks/1945.md",
+  "path": "docs/benchmarks/1945.md"
+ }
+}

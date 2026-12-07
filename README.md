@@ -30,11 +30,12 @@ changes. Report keys:
 |---|---|---|
 | `llm` | #1392 same-file report (Gemma 4 E4B, Qwen3.8-27B; CUDA / Vulkan / Metal); its line charts are not shown | claim, tiles, same-file summary and the per-file tables on /benchmarks/technical/ |
 | `llm_bars` | #1444, the same numbers as bar charts | every chart: /benchmarks/, /benchmarks/technical/ (with its numbers tables), the teaser |
-| `serving` | #1452 many requests at once (not published yet) | section "Many requests at once", once the file exists |
+| `serving` | #1945 many requests at once (the #1452 matrix re-run after #1918 / #1942; #1452 itself was never published: its prefix-cache caveat) | section "Many requests at once" |
 | `vit` | #1491 vision transformers / ONNX (not published yet) | section "Vision models (ONNX)", once the file exists |
 
 A newer report of the same kind gets a new issue number: sync it with e.g. `--report llm=1520` and change the default in
-`DEFAULT_REPORTS` of the script. Reports that don't exist yet are skipped and their sections stay hidden.
+`DEFAULT_REPORTS` of the script. Reports that don't exist yet are skipped and their sections stay hidden. `--only KEY` (repeatable) syncs
+some keys only, e.g. to refresh `llm` / `llm_bars` / `serving` without publishing a report nobody has reviewed for the site yet.
 
 Local build: `bundle exec jekyll build` (Ruby ≥ 3). The claim sentence ("one of the fastest ...") lives in
 `_includes/benchmark-claim.html`; it must always name the engines, models and hardware and link the charts, and never say
