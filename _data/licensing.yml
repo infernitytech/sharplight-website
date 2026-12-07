@@ -25,7 +25,8 @@ prices:
     - { from: 1001, to: 5000, share: 0.5 }
     - { from: 5001, share: 0.3 }
 
-community: { nodes: 1, gpus: 2, users: 10 }
+# Community: 2 GPUs and at most 4 capacity units (owner decision P13, #2028: a pair of consumer / workstation cards).
+community: { nodes: 1, gpus: 2, cu: 4, users: 10 }
 evaluation: { days: 60, nodes: 2, gpus: 8, users: 25 }
 standard: { nodes: 4, cu: 64, users: 1000 }
 

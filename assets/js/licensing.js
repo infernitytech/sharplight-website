@@ -82,9 +82,9 @@
     });
     var users = count(usersIn);
     var ed, note, fitsStandard = cu <= L.standard.cu && users <= L.standard.users;
-    if (gpus <= L.community.gpus && cpuNodes <= 1 && users <= L.community.users) {
+    if (gpus <= L.community.gpus && cu <= L.community.cu && cpuNodes <= 1 && users <= L.community.users) {
       ed = 'Community';
-      note = 'Free on one node with up to ' + L.community.gpus + ' GPUs and ' + L.community.users + ' users, also in production. Download it and start; ask for a quote when you grow.';
+      note = 'Free on one node with up to ' + L.community.gpus + ' GPUs (' + L.community.cu + ' capacity units) and ' + L.community.users + ' users, also in production. Download it and start; ask for a quote when you grow.';
     } else if (fitsStandard) {
       ed = 'Standard or Enterprise';
       note = 'Fits Standard on up to ' + L.standard.nodes + ' nodes at one site. Enterprise adds unlimited accounts, several sites and 24/7 support.';
@@ -107,7 +107,7 @@
       ' List prices per year, excluding VAT, from ' + P.effective + '.';
     var body = 'Hello,\n\nplease send us a quote for Sharplight Server.\n\nHardware running models:\n' +
       (lines.length ? lines.join('\n') : '- (not decided yet)') +
-      '\nCapacity units: ' + cu + '\nPeople who sign in: ' + users + '\nEdition: ' + ed +
+      '\nCapacity units: ' + cu + '\nPeople who use it (our chat or an assistant of their own): ' + users + '\nEdition: ' + ed +
       '\nList price per year: ' + (fitsStandard ? 'Standard ' + money(ps.total) + ', ' : '') + 'Enterprise ' + money(pe.total) +
       '\n\nOrganization:\nModels we plan to run:\n';
     document.getElementById('lic-quote').href = 'mailto:' + form.getAttribute('data-mail') +

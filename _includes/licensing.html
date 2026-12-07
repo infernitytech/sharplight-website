@@ -13,8 +13,8 @@ Q79); behaviour: assets/js/licensing.js (enterprise.md lists it in `scripts`).{%
       <p>One capacity unit is {{ L.cu.gb }} GB of GPU memory, rounded up per GPU and capped at {{ L.cu.cap }} units per GPU. Memory decides which models fit, so a workstation card counts less than a data-centre GPU. Unified memory (Apple silicon, DGX Spark, Ryzen AI Max) counts half; a worker node without a GPU counts {{ L.cu.cpu_worker }}.</p>
     </div>
     <div class="benefit">
-      <h3>People who sign in</h3>
-      <p>A user is a person who can sign in to the console or the chat. API keys, service accounts and applications calling the endpoints do not count and are not limited by the license.</p>
+      <h3>People who use it</h3>
+      <p>A user is a person who can sign in to the console or the chat. Applications calling the endpoints do not count and are not limited by the license; people who use a chat assistant of your own on the server count like users of ours.</p>
     </div>
     <div class="benefit">
       <h3>No token meter</h3>
@@ -45,7 +45,7 @@ Q79); behaviour: assets/js/licensing.js (enterprise.md lists it in `scripts`).{%
     <thead><tr><th scope="col"></th><th scope="col">Community</th><th scope="col">Standard</th><th scope="col">Enterprise</th></tr></thead>
     <tbody>
       <tr><th scope="row">Price</th><td>Free, also in production</td><td>{% include eur.html n=P.standard.cu_month %} per capacity unit and {% include eur.html n=P.standard.user_month %} per user per month, billed yearly; at least {% include eur.html n=P.standard.min_year %} a year</td><td>From {% include eur.html n=P.enterprise.min_year %} a year: {% include eur.html n=P.enterprise.cu_month %} per capacity unit and {% include eur.html n=P.enterprise.user_month %} per user per month; yearly subscription or perpetual</td></tr>
-      <tr><th scope="row">Size</th><td>{{ L.community.nodes }} node, {{ L.community.gpus }} GPUs, {{ L.community.users }} users</td><td>Up to {{ L.standard.nodes }} nodes, {{ L.standard.cu }} capacity units, {{ L.standard.users | divided_by: 1000 }},{{ L.standard.users | modulo: 1000 | prepend: '00' | slice: -3, 3 }} users</td><td>Unlimited</td></tr>
+      <tr><th scope="row">Size</th><td>{{ L.community.nodes }} node, {{ L.community.gpus }} GPUs and up to {{ L.community.cu }} capacity units, {{ L.community.users }} users</td><td>Up to {{ L.standard.nodes }} nodes, {{ L.standard.cu }} capacity units, {{ L.standard.users | divided_by: 1000 }},{{ L.standard.users | modulo: 1000 | prepend: '00' | slice: -3, 3 }} users</td><td>Unlimited</td></tr>
       <tr><th scope="row">Models and APIs</th><td colspan="3">All model kinds, OpenAI- and Anthropic-compatible endpoints, chat in the browser, tools and MCP with approval, the signed model feed, quotas, usage records, metrics and the audit log, in every edition</td></tr>
       <tr><th scope="row">Sign-in</th><td>Passwords, OpenID Connect</td><td>Also AD / LDAP, Kerberos, SAML, MFA</td><td>Also AD / LDAP, Kerberos, SAML, MFA</td></tr>
       <tr><th scope="row">Organization</th><td>One account</td><td>One account, unlimited spaces</td><td>Unlimited accounts, for groups and service providers</td></tr>
@@ -85,7 +85,7 @@ Q79); behaviour: assets/js/licensing.js (enterprise.md lists it in `scripts`).{%
       <button type="button" class="btn btn-small btn-ghost" id="lic-add">Add hardware</button>
     </fieldset>
     <div class="lic-users">
-      <label for="lic-users-n">People who sign in</label>
+      <label for="lic-users-n">People who use it (our chat or an assistant of your own)</label>
       <input type="number" id="lic-users-n" min="0" step="1" value="50" inputmode="numeric">
     </div>
     <dl class="spec lic-out" aria-live="polite">

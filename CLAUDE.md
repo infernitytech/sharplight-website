@@ -69,6 +69,8 @@ Jekyll 4 site, published with GitHub Pages; the repository is public, so only pu
   (#1725), valid from general availability. Discounts, partner margins, perpetual factors, service-provider and add-on
   prices stay off the site. The model (16 GB capacity units, cap 8, unified memory half, CPU worker 1; named users;
   editions; user bands) comes from sharplight-server `docs/marketing/pricing-licensing-2026-12.md`; change both together.
+  Owner decisions P13 / P14 (#2028): Community is 2 GPUs **and** `community.cu` (4) capacity units (the calculator's Community fit
+  checks both); the "Users" card says people using a chat assistant of their own on the server count like users of ours.
 - Open core (#1949, engine #1946-#1948): the open engine serves one request at a time per model (FIFO queue, optional
   side-by-side sessions, per-request speculation, multi-turn context reuse); continuous batching, the cross-request
   prefix cache, priorities / tenant fair share and multi-node (distributed) inference are Sharplight Server features.
