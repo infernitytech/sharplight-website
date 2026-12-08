@@ -18,7 +18,7 @@ permalink: /docs/vision/
 | OCR | `AddTextRecognizer` | `ITextRecognizer` | `RecognizeAsync(image)` | text, regions | TrOCR |
 | Upscaling | `AddImageUpscaler` | `IImageUpscaler` | `UpscaleAsync(image)` | image at `Scale` times the size | Real-ESRGAN |
 
-Images are `RgbImage` values; `ImageCodec.Read(path)` (package `Sharplight.ImageCodecs`) loads PNG, JPEG, WebP and other formats. Pass the original image: resizing, cropping and
+Images are `RgbImage` values; `ImageCodec.Read(path)` (package `Sharplight.Images`; `Sharplight.ImageCodecs` up to 0.5) loads PNG, JPEG, WebP and other formats. Pass the original image: resizing, cropping and
 normalization follow each model's processor configuration.
 
 ## Object detection
