@@ -1,5 +1,5 @@
 title: Sharplight
-tagline: One of the fastest inference engines, native to .NET
+tagline: Ultra fast inference for .NET, with bindings for Python, Node.js, Rust and C/C++
 description: Sharplight is an open-source .NET inference engine for language, speech, vision, image and video models on CUDA, Vulkan, Metal and CPU, with a free desktop app (Sharplight Studio) and an enterprise server (Sharplight Server).
 # Temporary project-pages URL. For go-live switch to: url: https://sharplight.dev, baseurl: "" (see README).
 url: https://infernitytech.github.io

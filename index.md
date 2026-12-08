@@ -1,26 +1,27 @@
 ---
 layout: home
-title: Fast AI inference for .NET
+title: Ultra fast inference for .NET and other languages
 lead: >-
   One open-source engine for language, speech, vision, image and video models, on NVIDIA, AMD, Intel and Apple GPUs
-  (CUDA, Vulkan, Metal) or the CPU. Written from scratch in C# with its own GPU kernels: no Python, not a wrapper around
-  another engine.
+  (CUDA, Vulkan, Metal) or the CPU. Written from scratch in C# with its own GPU kernels, not a wrapper around another
+  engine. Native to .NET, with bindings for Python, Node.js, Rust and C/C++.
 description: >-
   Sharplight is an open-source .NET inference engine for language, speech, vision, image and video models on CUDA,
-  Vulkan, Metal and CPU, and one of the fastest inference engines we measured. Free desktop app: Sharplight Studio.
+  Vulkan, Metal and CPU: ultra fast inference for .NET, with bindings for Python, Node.js, Rust and C/C++. Free desktop
+  app: Sharplight Studio.
 permalink: /
 hero:
-  headline: Fast AI inference, native to .NET
+  headline: Ultra fast inference
   primary: { label: Download Studio, url: /download/ }
   secondary: { label: "dotnet add package Sharplight", url: /developers/ }
   meta: "Windows, Linux and macOS · CUDA, Vulkan, Metal, CPU · Source on GitHub"
   image: studio-chat
   image_alt: Sharplight Studio's chat page with an answer streaming from a local model
 speed:
-  title: Ultra fast inference
+  title: Measured against llama.cpp, vLLM, ONNX Runtime and TensorRT
   text: >-
-    Same hardware, same model files and the same procedure for every engine. We measure against llama.cpp, vLLM,
-    ONNX Runtime and TensorRT.
+    Same hardware, same model files and the same procedure for every engine. The benchmark page shows the comparisons
+    in which Sharplight is level with or ahead of the fastest other engine, by category.
 pillars_title: Why Sharplight
 pillars:
   - title: Fast on the GPU you have
@@ -35,10 +36,10 @@ pillars:
     text: >-
       NVIDIA through CUDA or Vulkan, AMD and Intel through Vulkan, Apple silicon through Metal. Choose hardware by price,
       not by lock-in.
-  - title: Native to .NET
+  - title: Native to .NET, bindings for other languages
     text: >-
       One NuGet package, services.AddSharplight(), Microsoft.Extensions.AI adapters, and OpenAI- and Anthropic-compatible
-      endpoints for ASP.NET Core.
+      endpoints for ASP.NET Core. Bindings for Python, Node.js, Rust and C/C++ use the same engine through its C API.
   - title: Checked models
     text: >-
       A catalog of open models that states how each one was checked against its reference implementation.
@@ -79,7 +80,9 @@ var generator = provider.GetRequiredService<ITextGenerator>();
 var completion = await generator.GenerateAsync("The capital of France is", new TextGenerationOptions { MaxTokens = 32 });
 ```
 
-[Quick start]({{ '/developers/' | relative_url }}) · [Docs]({{ '/docs/' | relative_url }}) · [GitHub]({{ site.github_repo }})
+[Quick start]({{ '/developers/' | relative_url }}) · Other languages: [Python]({{ '/docs/python/' | relative_url }}),
+[Node.js]({{ '/docs/nodejs/' | relative_url }}), [Rust]({{ '/docs/rust/' | relative_url }}),
+[C/C++]({{ '/docs/cpp/' | relative_url }}) · [Docs]({{ '/docs/' | relative_url }}) · [GitHub]({{ site.github_repo }})
 
 ## What it runs
 

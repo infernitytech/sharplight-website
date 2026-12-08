@@ -16,6 +16,11 @@ Jekyll 4 site, published with GitHub Pages; the repository is public, so only pu
   comparisons and no links to the engine reports. The script filters and draws: the engine's #1444 bar charts where all their
   comparisons are shown, its own pair-bar charts (`grid_chart`) everywhere else; nothing that is behind in `_data/bench`.
   The page keeps its one-paragraph statement of what it shows. One page: `/benchmarks/technical/` only redirects.
+- Benchmark tabs (#2463): the sections are category tabs (Language models, Many requests (Server), ONNX vision transformers,
+  More ONNX models), each with sub-tabs per model / chart group (`benchmark-report.html tabs=true`; the tab shows a short
+  label, the panel heading the full name). Generic `assets/js/tabs.js` (page front matter `scripts: [tabs.js]`): every
+  `[data-tabs]` gets a tab list from its direct `[data-tab-panel data-tab-label]` children, a `#hash` inside a panel opens
+  it, a chosen tab writes its panel id to the URL; without JS all panels show one after another. Styles: `.tablist` in site.css.
 - Data: `scripts/sync-data.py` (catalog, Studio releases), `scripts/sync-icons.py` (icon set from the engine's
   `design/icons.json` into `_data/icons.json`; draw with `{% include icon.html name="bolt" %}`).
 - Design tokens: `scripts/sync-tokens.py` copies the engine's generated `src/Sharplight.DesignTokens/wwwroot/sharplight-tokens.css`
@@ -60,8 +65,9 @@ Jekyll 4 site, published with GitHub Pages; the repository is public, so only pu
   stays the no-JS fallback and the state), the word-AND search over each row's `data-q`, and keeps `?kind=&q=…` in the URL.
 - Benchmark numbers are never typed into pages. `_includes/benchmark-proof.html` (home, enterprise) shows the teaser
   (`benchmark-teaser.html`: claim, the first #1444 chart, link to /benchmarks/).
-- Claim (owner wording, #2458): "Ultra fast inference" (`benchmark-claim.html`, the home page's speed title), without counts
-  such as "fastest in N of M tests"; never "the fastest". Enterprise copy only promises what sharplight-server's README and
+- Claim (owner wording, #2458 / #2463): "Ultra fast inference" (`benchmark-claim.html`, the home hero headline, `site.tagline`), without counts
+  such as "fastest in N of M tests"; never "the fastest" or "one of the fastest". The home page and tagline also name the
+  bindings (Python, Node.js, Rust, C/C++). Enterprise copy only promises what sharplight-server's README and
   docs/ describe; no customer names, internal hostnames or dates, and no prices except the approved list in `_data/licensing.yml`.
 - Server licensing and prices (#1727, #1701): `_includes/licensing.html` (four sections on enterprise.md: meters + the
   per-device table with CU and € per GPU per month, editions with the price row, `#prices` with the price table and the

@@ -298,6 +298,16 @@ kbd{font-family:var(--mono);font-size:.8em;padding:1px 6px;border:1px solid var(
 .linkish{font:inherit;background:none;border:0;padding:0;color:var(--accent-text);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .m-one-kind .m-kind{display:none}
 @media(max-width:700px){.m-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.m-tabs [role=tab]{flex:none}}
+/* #2463 generic tabs (assets/js/tabs.js; benchmark page categories and sub-tabs). Same look as the models browser's tabs. */
+.tablist{display:flex;flex-wrap:wrap;margin:28px 0 8px;border-bottom:1px solid var(--hair)}
+.tablist [role=tab]{font:inherit;font-size:.95rem;padding:10px 14px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:var(--text2);cursor:pointer}
+.tablist [role=tab]:hover{color:var(--text);background:var(--hover)}
+.tablist [role=tab][aria-selected=true]{color:var(--text);border-bottom-color:var(--accent)}
+.tabs-on .tabs-on>.tablist{margin-top:20px}
+.tabs-on .tabs-on>.tablist [role=tab]{font-size:.875rem;padding:8px 12px}
+[data-tab-panel][hidden]{display:none}
+.tabs-on>[data-tab-panel]>.tab-h{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:700px){.tablist{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.tablist [role=tab]{flex:none}}
 
 /* ---------- benchmarks ---------- */
 :root{--e-sl:#7C5CFF;--e-sl2:#A996FF;--e-llcuda:#8A91A1;--e-llvk:#B4BAC8;--e-vllm:#1798BD;--e-onnx:#D97706;--e-trt:#6B7385;--e-pt:#DB2777;--e-other:#DB2777}

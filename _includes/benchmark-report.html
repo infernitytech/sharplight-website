@@ -1,11 +1,33 @@
 {%- comment -%}All models and bar charts of one synced report (_data/bench/<key>.json). The data holds only the comparisons where
 Sharplight is ahead of or level with the fastest other engine (#2458); groups and models without one are left out.
-Parameters: report; collapse (true: only the first chart group of a model is open, the rest sit in a "More charts" fold);
-h (heading level of the model, default 2; a report with one model has no model heading, its groups take that level);
-prefix (id prefix); server (true: measured with Sharplight Server's continuous batching, many requests at once).{%- endcomment -%}
+Parameters: report; tabs (true, #2463: one tab panel per model and chart group, for assets/js/tabs.js; the panel's
+heading keeps the full name, the tab a short label); collapse (without tabs: only the first chart group of a model is
+open, the rest sit in a "More charts" fold); h (heading level of the model, default 2; a report with one model has no
+model heading, its groups take that level); prefix (id prefix); server (true: measured with Sharplight Server's
+continuous batching, many requests at once).{%- endcomment -%}
 {%- assign r = include.report -%}{%- assign h = include.h | default: 2 -%}{%- assign h2 = h | plus: 1 -%}
 {%- assign models = r.models | where_exp: "m", "m.cells.shown > 0" -%}
 {%- if r.models.size == 1 -%}{%- assign h2 = h -%}{%- endif -%}
+{%- if include.tabs %}
+<div class="tabs bench-tabs" data-tabs>
+{%- for m in models %}
+{%- assign groups = m.groups | where_exp: "g", "g.cells.shown > 0" -%}
+{%- for g in groups %}
+{%- if r.models.size > 1 -%}{%- assign full = m.name | append: ", " | append: g.name -%}{%- else -%}{%- assign full = g.name -%}{%- endif -%}
+{%- assign label = full | remove: " (dense)" | remove: " (safetensors)" | remove: " (GGUF)" | remove: " (4-bit floating point)" | split: " (" | first %}
+<section class="bench-model" id="{{ include.prefix }}{{ g.id }}" data-tab-panel data-tab-label="{{ label }}">
+{%- if forloop.first and r.models.size > 1 %}<span id="{{ include.prefix }}{{ m.id }}"></span>{% endif %}
+<h{{ h }}>{{ full }}</h{{ h }}>
+{%- for c in g.charts %}
+{%- if c.src %}
+{% include benchmark-figure.html chart=c model=m report=r prefix=include.prefix server=include.server %}
+{%- endif %}
+{%- endfor %}
+</section>
+{%- endfor %}
+{%- endfor %}
+</div>
+{%- else %}
 {%- for m in models %}
 <section class="bench-model" id="{{ include.prefix }}{{ m.id }}">
 {%- if r.models.size > 1 %}
@@ -30,3 +52,4 @@ prefix (id prefix); server (true: measured with Sharplight Server's continuous b
 {%- endfor %}
 </section>
 {%- endfor %}
+{%- endif %}

@@ -4,7 +4,7 @@ title: "Sharplight Server: AI on your own hardware"
 headline: Run AI for your whole organization on servers you control
 lead: >-
   Sharplight Server runs language, speech and vision models for your whole organization on servers you control. It is
-  built on one of the fastest inference engines we measured and runs on your own GPUs.
+  built on Sharplight's ultra fast inference engine and runs on your own GPUs.
 description: >-
   Sharplight Server from Infernity Technologies GmbH: on-premise AI for organizations on your own GPUs.
   Data stays in your network. OpenAI-compatible APIs, clustering, sign-in and tenancy, plus hardware and consulting.
@@ -27,7 +27,7 @@ closing:
   <div class="benefits">
     <div class="benefit">
       <h3>More from every GPU</h3>
-      <p>One of the fastest inference engines we measured, with continuous batching: many requests share every step on the GPU, and a shared prefix cache skips the parts of prompts it has already read. Fewer GPUs for the same load, and no per-token fees.</p>
+      <p>Ultra fast inference with continuous batching: many requests share every step on the GPU, and a shared prefix cache skips the parts of prompts it has already read. Fewer GPUs for the same load, and no per-token fees.</p>
     </div>
     <div class="benefit">
       <h3>Your data stays with you</h3>
