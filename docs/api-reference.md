@@ -18,7 +18,7 @@ Types and members can still be renamed or moved between versions; the README's P
 |---|---|---|
 | Registration | `Sharplight` | `services.AddSharplight()`, `SharplightDefaults.CreateServiceProvider()` |
 | Loading | `Sharplight.Core` | `ModelLoader`, `TaskModel`, `TaskLoadOptions`, `LlmModel`, `LlmLoadOptions` |
-| Devices | `Sharplight.Core`, `.Cpu`, `.Vulkan`, `.Cuda`, `.Metal` | `ExecutionProviderCatalog`, `DeviceSlot`, `CpuProvider`, `VulkanProvider`, `CudaProvider` |
+| Devices | `Sharplight.Core`, `.Cpu`, `.Vulkan`, `.Cuda`, `.Metal`, `.WebGpu` | `ExecutionProviderCatalog`, `DeviceSlot`, `CpuProvider`, `VulkanProvider`, `CudaProvider`, `WebGpuProvider` |
 | Text generation | `Sharplight.Core` | `ITextGenerator`, `TextGenerationOptions`, `TextGenerationResult`, `SamplingOptions` |
 | Serving | `Sharplight.Core` | `IGenerationEngine`, `GenerationRequest`, `ModelService`, `ChatRequest`, `ModelHost`, `OutputFormat`, `GrammarConstraint` |
 | Retrieval | `Sharplight.Core` | `ITextEmbedder`, `ITextReranker` |

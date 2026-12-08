@@ -3,18 +3,18 @@ layout: home
 title: Ultra fast inference for .NET and other languages
 lead: >-
   One open-source engine for language, speech, vision, image and video models, on NVIDIA, AMD, Intel and Apple GPUs
-  (CUDA, Vulkan, Metal) or the CPU. Written from scratch in C# with its own GPU kernels, not a wrapper around another
+  (CUDA, Vulkan, Metal; WebGPU experimental, HIP for AMD in development) or the CPU. Written from scratch in C# with its own GPU kernels, not a wrapper around another
   engine. Native to .NET, with bindings for Python, Node.js, Rust and C/C++.
 description: >-
   Sharplight is an open-source .NET inference engine for language, speech, vision, image and video models on CUDA,
-  Vulkan, Metal and CPU: ultra fast inference for .NET, with bindings for Python, Node.js, Rust and C/C++. Free desktop
+  Vulkan, Metal, WebGPU and CPU: ultra fast inference for .NET, with bindings for Python, Node.js, Rust and C/C++. Free desktop
   app: Sharplight Studio.
 permalink: /
 hero:
   headline: Ultra fast inference
   primary: { label: Download Studio, url: /download/ }
   secondary: { label: "dotnet add package Sharplight", url: /developers/ }
-  meta: "Windows, Linux and macOS · CUDA, Vulkan, Metal, CPU · Source on GitHub"
+  meta: "Windows, Linux and macOS · CUDA, Vulkan, Metal, WebGPU, CPU · Source on GitHub"
   image: studio-chat
   image_alt: Sharplight Studio's chat page with an answer streaming from a local model
 speed:
@@ -34,8 +34,9 @@ pillars:
       client pattern.
   - title: Any GPU vendor
     text: >-
-      NVIDIA through CUDA or Vulkan, AMD and Intel through Vulkan, Apple silicon through Metal. Choose hardware by price,
-      not by lock-in.
+      NVIDIA through CUDA or Vulkan, AMD and Intel through Vulkan, Apple silicon through Metal, and any of them through
+      the experimental WebGPU provider, also in the browser. A native HIP provider for AMD GPUs is in development. Choose
+      hardware by price, not by lock-in.
   - title: Native to .NET, bindings for other languages
     text: >-
       One NuGet package, services.AddSharplight(), Microsoft.Extensions.AI adapters, and OpenAI- and Anthropic-compatible
@@ -107,5 +108,9 @@ var completion = await generator.GenerateAsync("The capital of France is", new T
 | AMD and Intel GPUs | Vulkan | Vulkan | |
 | Apple GPUs | | | Metal, or Vulkan via MoltenVK |
 | CPU | x64, ARM64 | x64, ARM64 | ARM64 |
+| Experimental | WebGPU | WebGPU | WebGPU |
+
+WebGPU also runs the engine in Chrome and Edge as a technology preview. A native provider for AMD GPUs over ROCm's HIP
+runtime is in development; until it is released, AMD GPUs run on Vulkan.
 
 [Hardware and providers]({{ '/docs/hardware/' | relative_url }})

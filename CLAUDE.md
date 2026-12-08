@@ -101,6 +101,10 @@ Jekyll 4 site, published with GitHub Pages; the repository is public, so only pu
 - Hardware page (`docs/hardware.md`): providers Vulkan, CUDA, Metal, CPU; WebGPU experimental (desktop over wgpu-native, Studio
   opt-in, browser preview); AMD runs on Vulkan, the HIP provider is in development (engine docs/hip.md) — don't call it usable
   until that doc says it runs models.
+- Providers across the site (#2523): CUDA, Vulkan, Metal, CPU everywhere; WebGPU named as experimental (home meta, spec strip,
+  `_config.yml` description, pillars, platform table); HIP only as "in development" (home lead / pillar / platform note,
+  developers, concepts, enterprise, editions-compare, hardware table) until engine docs/hip.md says it runs models; then
+  update all of these together (`grep -rn HIP`).
 - GDPR page (#1733): `enterprise-gdpr.md` (`/enterprise/gdpr/`, layout `page`), linked from enterprise.md's "Your data
   stays with you" benefit and the FAQ. Its only source is sharplight-server `docs/gdpr.md`; it lists only what that doc
   says is built (not the gaps of its §9). When a gap closes there (per-user export, MFA requirement, cluster chat

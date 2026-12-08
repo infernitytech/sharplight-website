@@ -65,6 +65,7 @@ var services = new ServiceCollection()
 | `Sharplight.Import.Gguf` / `.HuggingFace` / `.Onnx` | `AddGgufImporter()`, `AddHuggingFaceImporter()`, `AddOnnxImporter()` | one source format each |
 | `Sharplight.Cpu`, `Sharplight.Vulkan`, `Sharplight.Metal` | `AddCpuProvider()`, `AddVulkanProvider()`, `AddMetalProvider()` | execution providers (register GPUs first) |
 | `Sharplight.Cuda` (not in `Sharplight`) | `AddCudaProvider()` | the CUDA provider for NVIDIA GPUs (preview) |
+| `Sharplight.WebGpu` + `Sharplight.WebGpu.Runtime` (not in `Sharplight`) | `AddWebGpuProvider()` | the WebGPU provider (experimental) |
 | `Sharplight.AspNetCore` | `AddSharplightServer(...)` | HTTP endpoints |
 | `Sharplight.Extensions.AI` | `AddSharplightChatClient(...)` and others | `Microsoft.Extensions.AI` adapters |
 

@@ -11,7 +11,8 @@ permalink: /docs/concepts/
 - **The core** (`Sharplight.Core`) turns a model source into compute graphs, optimizes them, and provides the task layer
   and the `.slm` package format. It knows no file format.
 - **Execution providers** compile and run the graphs: `Sharplight.Vulkan` for GPUs, `Sharplight.Cuda` for NVIDIA
-  GPUs, `Sharplight.Metal` for Apple GPUs (preview), `Sharplight.Cpu` for CPUs.
+  GPUs, `Sharplight.Metal` for Apple GPUs (preview), `Sharplight.Cpu` for CPUs, and `Sharplight.WebGpu` for GPUs
+  through the WebGPU API (experimental). `Sharplight.Hip`, a native provider for AMD GPUs, is in development.
 
 Every model kind becomes graphs, weights and a description of its components, so all kinds share one load path and one
 optimization pipeline.

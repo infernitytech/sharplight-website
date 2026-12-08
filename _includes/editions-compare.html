@@ -6,7 +6,7 @@ README / docs describe. Parameter: licensing_url (where the editions and license
   <thead><tr><th scope="col"></th><th scope="col">Open source: engine, Studio, CLI</th><th scope="col">Sharplight Server</th></tr></thead>
   <tbody>
     <tr><th scope="row">For</th><td>Your application, your desktop, an endpoint for a team</td><td>Your whole organization, many people at once</td></tr>
-    <tr><th scope="row">Engine</th><td>The full engine: CUDA, Vulkan, Metal and CPU; text, speech, vision, image and video models; .NET packages, Studio, the <code>sharplight</code> command and the C API</td><td>The same engine</td></tr>
+    <tr><th scope="row">Engine</th><td>The full engine: CUDA, Vulkan, Metal and CPU (WebGPU experimental, HIP in development); text, speech, vision, image and video models; .NET packages, Studio, the <code>sharplight</code> command and the C API</td><td>The same engine</td></tr>
     <tr><th scope="row">Serving</th><td>OpenAI- and Anthropic-compatible endpoints in ASP.NET Core, Studio or <code>sharplight serve</code>. One request at a time per model; further requests wait in a queue (or run as separate sessions side by side)</td><td>Continuous batching: many requests share every step on the GPU, the throughput of our <a href="{{ '/benchmarks/' | relative_url }}">many-requests benchmarks</a>. Priorities and fair sharing between groups</td></tr>
     <tr><th scope="row">Prompt reuse</th><td>A conversation reuses its own context for the next turn</td><td>A prefix cache shared across requests and users, kept apart per space, and requests routed to the node that holds their prefix</td></tr>
     <tr><th scope="row">Speculative decoding</th><td>No: one token per step</td><td>Draft heads, EAGLE-3 / DFlash drafters, n-gram prompt lookup</td></tr>

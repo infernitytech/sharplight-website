@@ -114,7 +114,8 @@ var answer = await chat.GetResponseAsync("Why is the sky blue?");
 
 - **Formats**: GGUF, safetensors (including FP8, NVFP4, MXFP4, GPTQ, AWQ), ONNX, diffusers folders and single-file
   checkpoints, whisper.cpp. [Model formats]({{ '/docs/model-formats/' | relative_url }})
-- **Providers**: CUDA, Vulkan, Metal and CPU (WebGPU experimental), with fallback kernels for features a device lacks.
+- **Providers**: CUDA, Vulkan, Metal and CPU, with fallback kernels for features a device lacks. WebGPU is experimental
+  (desktop and browser); a native HIP provider for AMD GPUs is in development.
   [Hardware]({{ '/docs/hardware/' | relative_url }})
 - **`.slm` packages**: one file with optimized graphs, weights and optional precompiled GPU code.
 - **Serving**: one request at a time per model with a bounded queue, multi-turn context reuse,
@@ -137,7 +138,7 @@ The same engine is a native library with a C API (`Sharplight.Native`, no .NET r
 | `Sharplight.Core` | Engine and task layer, tokenizers, chat templates, architectures, `.slm` |
 | `Sharplight.Cpu`, `Sharplight.Vulkan`, `Sharplight.Metal` | Execution providers |
 | `Sharplight.Cuda` | CUDA provider for NVIDIA GPUs (not part of `Sharplight`: add it and call `AddCudaProvider()`) |
-| `Sharplight.WebGpu` | Experimental WebGPU provider (not part of `Sharplight`; wgpu-native in `Sharplight.WebGpu.Runtime`) |
+| `Sharplight.WebGpu` | Experimental WebGPU provider (not part of `Sharplight`: add it and `Sharplight.WebGpu.Runtime`, which carries wgpu-native, and call `AddWebGpuProvider()`) |
 | `Sharplight.Import.Gguf`, `.HuggingFace`, `.Onnx` | One importer per source format |
 | `Sharplight.AspNetCore` | OpenAI- and Anthropic-compatible HTTP endpoints |
 | `Sharplight.Extensions.AI` | `Microsoft.Extensions.AI` adapters |

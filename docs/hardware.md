@@ -1,7 +1,7 @@
 ---
 title: Hardware and providers
 lead: Execution providers, tested devices and device selection.
-description: Sharplight execution providers, covering Vulkan, CUDA, Metal and WebGPU, AMD GPUs, the CPU, the browser, device features and fallbacks.
+description: Sharplight execution providers, covering Vulkan, CUDA, Metal, WebGPU and HIP, AMD GPUs, the CPU, the browser, device features and fallbacks.
 permalink: /docs/hardware/
 ---
 
@@ -13,6 +13,7 @@ permalink: /docs/hardware/
 | GPU | Vulkan; CUDA on NVIDIA (x64) | Vulkan; CUDA on NVIDIA | Metal (new); Vulkan through MoltenVK, opt-in |
 | CPU | yes | yes | yes |
 | Experimental | WebGPU (x64) | WebGPU (x64, ARM64) | WebGPU |
+| In development | HIP on AMD GPUs (HIP SDK) | HIP on AMD GPUs (ROCm 6 / 7) | |
 
 Intel Macs are not supported. On NVIDIA GPUs both GPU providers are available: Vulkan is the default, CUDA is chosen
 per GPU (see [choosing between CUDA and Vulkan](#choosing-between-cuda-and-vulkan)). Windows on ARM64 has no NVIDIA

@@ -35,7 +35,7 @@ closing:
     </div>
     <div class="benefit">
       <h3>Your hardware, your choice</h3>
-      <p>NVIDIA GPUs on Linux are the reference hardware. AMD and Intel GPUs may work through the engine's Vulkan provider but are not validated for the first version.</p>
+      <p>NVIDIA GPUs on Linux are the reference hardware. AMD and Intel GPUs may work through the engine's Vulkan provider but are not validated for the first version. A native provider for AMD GPUs over ROCm's HIP runtime is in development.</p>
     </div>
     <div class="benefit">
       <h3>One platform for text, speech and vision</h3>
@@ -163,7 +163,7 @@ closing:
     <details><summary>How does Sharplight Server help us with the GDPR?</summary>
       <p>You stay the controller and nothing is sent to us, so we are not a processor unless you give us access for support. In the product, administrators erase users, users export their conversations, and you set the retention of chats and the audit log. <a href="{{ '/enterprise/gdpr/' | relative_url }}">Data protection with Sharplight Server</a> lists what is stored, the security measures and what you do as the operator; a data processing agreement and a TOM annex are available on request.</p></details>
     <details><summary>Do we need NVIDIA GPUs?</summary>
-      <p>NVIDIA GPUs on Linux are the reference hardware we validate. AMD and Intel GPUs may work through the engine's Vulkan provider, but they are not validated for the first version: ask us before you buy.</p></details>
+      <p>NVIDIA GPUs on Linux are the reference hardware we validate. AMD and Intel GPUs may work through the engine's Vulkan provider, but they are not validated for the first version: ask us before you buy. A native provider for AMD GPUs over ROCm's HIP runtime is in development.</p></details>
     <details><summary>Will our existing applications work with it?</summary>
       <p>Most will. The endpoints speak the OpenAI and Anthropic APIs, so a client that works with those changes its base URL and key.</p></details>
     <details><summary>Which models can we run?</summary>
