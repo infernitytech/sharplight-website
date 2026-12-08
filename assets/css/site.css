@@ -1,29 +1,47 @@
 /* Sharplight website: plain layout (#1967 design audit). Whitespace and type contrast structure the pages; borders,
    colour and motion are used only where they show state (focus, hover, selection, warnings) or separate table rows.
    Mono type is only for code, commands and numbers in tables.
-   Every colour, font, radius and spacing step comes from assets/css/tokens.css (generated from the engine's
-   design/tokens.json, synced by scripts/sync-tokens.py). This file only maps the --sl-* properties to short aliases and
-   combines them; it never repeats a token value. The only literals are the fixed benchmark engine colours (--e-*) and
-   the display type scale (marketing headings are larger than Studio's app scale). No third-party resources. */
+   Look (#2526): paper and ink. The page and text colour are the site's own pair (--page / --ink, below); every other
+   neutral is the ink mixed into the page. Headings h1 / h2 use the serif display face (Faustina, regular weight), body
+   and UI text Inter. Accent, semantic colours, the sans / mono fonts, radii and spacing come from assets/css/tokens.css
+   (generated from the engine's design/tokens.json, synced by scripts/sync-tokens.py); this file maps the --sl-*
+   properties to short aliases and never repeats a token value. The only literals are --page / --ink, the fixed benchmark
+   engine colours (--e-*) and the display type scale. No third-party resources. */
 /* Inter, self-hosted (#1557) so the token family (--sl-font-sans: Inter, ...) renders for every visitor, not only those
    with Inter installed. Inter 4.1 variable, wght 400-600 (the token weights) + opsz, Latin subset; SIL OFL 1.1, see
    assets/fonts/Inter-LICENSE.txt. Preloaded in _includes/head.html. */
 @font-face{font-family:Inter;font-style:normal;font-weight:400 600;font-display:swap;
   src:url("../fonts/inter-latin-wght.woff2") format("woff2-variations"),url("../fonts/inter-latin-wght.woff2") format("woff2");
   unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2190-2199,U+2212,U+2215,U+2248,U+2260,U+2264-2265,U+FEFF,U+FFFD}
+/* Faustina, self-hosted (#2526): the display face for h1 / h2 and large titles (serif, regular weight, tight tracking;
+   reference: the owner's example of a paper page with serif headings). Faustina variable, wght 400-500, the same Latin
+   subset as Inter; SIL OFL 1.1, see assets/fonts/Faustina-LICENSE.txt. Preloaded in _includes/head.html. */
+@font-face{font-family:Faustina;font-style:normal;font-weight:400 500;font-display:swap;
+  src:url("../fonts/faustina-latin-wght.woff2") format("woff2-variations"),url("../fonts/faustina-latin-wght.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2190-2199,U+2212,U+2215,U+2248,U+2260,U+2264-2265,U+FEFF,U+FFFD}
+/* Paper and ink (#2526): the website's own page pair instead of Studio's app background / text tokens. Light (the default,
+   data-theme="light" on <html>) is an off-white paper page with near-black ink; dark is black with paper-white ink.
+   Every other neutral below is mixed from these two. These four literals and the benchmark engine colours are the only
+   colour values in this file. */
+:root,[data-theme=dark]{--page:#000000;--ink:#F3F3F3}
+[data-theme=light]{--page:#F3F3F3;--ink:#15181D}
+@media(prefers-color-scheme:light){:root:not([data-theme]){--page:#F3F3F3;--ink:#15181D}}
 :root{
-  --bg:var(--sl-color-app-background);--side:var(--sl-color-sidebar);--surface:var(--sl-color-surface);
-  --surface-alt:var(--sl-color-surface-alt);--hover:var(--sl-color-surface-hover);--border:var(--sl-color-border-subtle);
-  --text:var(--sl-color-text-primary);--text2:var(--sl-color-text-secondary);--muted:var(--sl-color-text-muted);
-  --code-bg:var(--sl-color-code-background);--inline:var(--sl-color-inline-code);--gridline:var(--sl-color-grid-line);
+  --bg:var(--page);--side:var(--page);--text:var(--ink);
+  /* secondary text, surfaces and rules: the ink at fixed strengths over the page (#2526), so contrast is the same in both themes */
+  --text2:color-mix(in srgb,var(--ink) 72%,var(--page));--muted:color-mix(in srgb,var(--ink) 60%,var(--page));
+  --surface:color-mix(in srgb,var(--ink) 4%,var(--page));--surface-alt:color-mix(in srgb,var(--ink) 8%,var(--page));
+  --hover:color-mix(in srgb,var(--ink) 6%,var(--page));--border:color-mix(in srgb,var(--ink) 15%,var(--page));
+  --code-bg:color-mix(in srgb,var(--ink) 4%,var(--page));--inline:color-mix(in srgb,var(--ink) 8%,var(--page));
+  --gridline:color-mix(in srgb,var(--ink) 40%,var(--page));
   --accent:var(--sl-color-accent);--accent2:var(--sl-color-accent-secondary);--soft:var(--sl-color-accent-soft);
   --on-accent:var(--sl-color-text-primary);
   /* readable accent / semantic text: the token colour pulled towards the theme's text colour (works in both themes) */
   --accent-text:color-mix(in srgb,var(--accent) 62%,var(--text));
   --ok:color-mix(in srgb,var(--sl-color-success) 70%,var(--text));--warn:color-mix(in srgb,var(--sl-color-warning) 70%,var(--text));
   --danger:color-mix(in srgb,var(--sl-color-danger) 75%,var(--text));
-  --hair:color-mix(in srgb,var(--gridline) 45%,transparent);--faint:color-mix(in srgb,var(--gridline) 14%,transparent);
-  --font:var(--sl-font-sans);--mono:var(--sl-font-mono);
+  --hair:color-mix(in srgb,var(--ink) 14%,transparent);--faint:color-mix(in srgb,var(--ink) 6%,transparent);
+  --font:var(--sl-font-sans);--mono:var(--sl-font-mono);--display:Faustina,Georgia,"Times New Roman",serif;
   --r-xs:var(--sl-radius-xs);--r-sm:var(--sl-radius-sm);--r-md:var(--sl-radius-md);--r-lg:var(--sl-radius-lg);--r-xl:var(--sl-radius-xl);--r-2xl:var(--sl-radius-2xl);
   --s1:var(--sl-space-1);--s2:var(--sl-space-2);--s3:var(--sl-space-3);--s4:var(--sl-space-4);--s5:var(--sl-space-5);--s6:var(--sl-space-6);--s8:var(--sl-space-8);
   --shadow:var(--sl-shadow-popover);--radius:var(--r-xl);
@@ -35,10 +53,10 @@
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px;background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.65 var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.65 var(--font);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 ::selection{background:var(--accent);color:var(--on-accent)}
-a{color:var(--accent-text);text-underline-offset:3px;text-decoration-thickness:1px}
-a:hover{text-decoration-thickness:2px}
+a{color:var(--accent-text);text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+a:hover{text-decoration-color:currentColor}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:var(--r-xs)}
 img{max-width:100%}
 .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
@@ -48,11 +66,13 @@ img{max-width:100%}
 .muted{color:var(--text2)}.small{font-size:.875rem}
 .plain{color:inherit;text-decoration:none}.plain:hover{text-decoration:underline}
 .center{text-align:center}
-h1,h2,h3,h4{line-height:1.12;font-weight:var(--sl-font-weight-semibold);letter-spacing:-.02em;text-wrap:balance}
-h1{font-size:clamp(2.3rem,4.6vw,4rem);letter-spacing:-.045em;line-height:1}
-h2{font-size:clamp(1.6rem,2.6vw,2.3rem);letter-spacing:-.03em;margin:2.2em 0 .6em}
+h1,h2,h3,h4{line-height:1.12;font-weight:var(--sl-font-weight-semibold);letter-spacing:-.01em;text-wrap:balance}
+/* display headings: serif, regular weight, slightly tight; the contrast to the sans body carries the hierarchy (#2526) */
+h1,h2,.display{font-family:var(--display);font-weight:var(--sl-font-weight-regular);letter-spacing:-.02em}
+h1{font-size:clamp(2.5rem,5vw,4.5rem);line-height:1.02}
+h2{font-size:clamp(1.75rem,2.9vw,2.6rem);line-height:1.08;margin:2.2em 0 .6em}
 h3{font-size:1.15rem;margin:1.6em 0 .5em}
-.lead{font-size:1.15rem;line-height:1.6;color:var(--text2);max-width:44rem;text-wrap:pretty}
+.lead{font-size:1.2rem;line-height:1.6;color:var(--text2);max-width:44rem;text-wrap:pretty;letter-spacing:-.01em}
 /* small secondary text: spec keys, captions, breadcrumbs */
 .crumbs,.spec dt,.fig figcaption,.pr-kind,.badge,.foot-cols strong,.stat .src,.legal{font-size:var(--sl-font-size-caption)}
 
@@ -85,12 +105,12 @@ h3{font-size:1.15rem;margin:1.6em 0 .5em}
 }
 
 /* ---------- buttons ---------- */
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--on-accent);font:inherit;font-weight:var(--sl-font-weight-semibold);padding:10px 18px;border-radius:var(--r-md);text-decoration:none;border:1px solid var(--accent);cursor:pointer;transition:background .15s,border-color .15s;line-height:1.3}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--on-accent);font:inherit;font-weight:var(--sl-font-weight-semibold);padding:10px 20px;border-radius:999px;text-decoration:none;border:1px solid var(--accent);cursor:pointer;transition:background .15s,border-color .15s;line-height:1.3}
 .btn:hover{text-decoration:none;background:color-mix(in srgb,var(--accent) 85%,var(--text))}
 .btn-small{padding:7px 14px;font-size:.88rem}
 .btn-big{padding:14px 24px;font-size:1.05rem}
-.btn-ghost{background:transparent;color:var(--text);border-color:var(--hair)}
-.btn-ghost:hover{background:var(--hover);border-color:var(--text2)}
+.btn-ghost{background:transparent;color:var(--text);border-color:var(--text)}
+.btn-ghost:hover{background:var(--text);color:var(--bg)}
 .btn-row{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}
 .center-row{justify-content:center}
 .badge{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:var(--r-sm);background:var(--soft);color:var(--accent-text);font-weight:var(--sl-font-weight-medium);font-size:var(--sl-font-size-section)}
@@ -141,7 +161,7 @@ h3{font-size:1.15rem;margin:1.6em 0 .5em}
 .product-row{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1.1fr) minmax(0,1.5fr) auto;gap:24px;align-items:baseline;padding:30px 4px;border-bottom:1px solid var(--hair);color:var(--text);text-decoration:none;transition:background .15s}
 .product-row:hover{background:var(--hover)}
 .pr-kind{color:var(--muted)}
-.pr-title{font-size:clamp(1.4rem,2.2vw,1.9rem);font-weight:var(--sl-font-weight-semibold);letter-spacing:-.03em;line-height:1.1}
+.pr-title{font-family:var(--display);font-size:clamp(1.6rem,2.4vw,2.1rem);font-weight:var(--sl-font-weight-regular);letter-spacing:-.02em;line-height:1.1}
 .pr-text{color:var(--text2)}
 .pr-go{font-weight:var(--sl-font-weight-semibold);color:var(--accent-text);white-space:nowrap}
 @media(max-width:900px){.product-row{grid-template-columns:1fr;gap:6px}}
@@ -154,7 +174,7 @@ h3{font-size:1.15rem;margin:1.6em 0 .5em}
 .crumbs a{color:var(--text2);text-decoration:none}.crumbs a:hover{color:var(--text);text-decoration:underline}
 .crumbs span:last-child{color:var(--text2)}
 .page{padding-top:48px;padding-bottom:96px}
-.prose{max-width:52rem}
+.prose{max-width:52rem;font-size:1.0625rem;line-height:1.7}
 .prose>h2{margin-top:2.4em}
 .prose>h2:first-child,.prose>p:first-child+h2{margin-top:.6em}
 .prose img{max-width:100%;height:auto;border-radius:var(--r-lg);border:1px solid var(--border)}
@@ -193,7 +213,7 @@ blockquote{margin:1.4em 0;padding:.2em 1.1em;border-left:2px solid var(--hair);c
 
 /* ---------- CTA band + footer ---------- */
 .cta-band{padding:96px 0;margin-top:96px;border-top:1px solid var(--hair)}
-.cta-band h2{margin:0 0 14px;max-width:24ch}
+.cta-band h2{margin:0 0 14px;max-width:24ch;font-size:clamp(2rem,3.6vw,3.2rem)}
 .cta-band .lead{margin:0}
 .site-footer{border-top:1px solid var(--hair);padding:56px 0 40px}
 .foot-cols{display:grid;gap:28px;grid-template-columns:1.4fr repeat(4,minmax(0,1fr))}
@@ -239,7 +259,7 @@ blockquote{margin:1.4em 0;padding:.2em 1.1em;border-left:2px solid var(--hair);c
 .doc-grid{display:grid;grid-template-columns:240px minmax(0,1fr) 210px;gap:48px;padding-top:44px;padding-bottom:96px}
 .doc-side,.doc-toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;font-size:.92rem}
 .doc-side{border-right:1px solid var(--hair);padding-right:16px}
-.side-sec h2{font-size:var(--sl-font-size-caption);font-weight:var(--sl-font-weight-semibold);letter-spacing:0;color:var(--text);margin:24px 0 6px;border:0;padding:0}
+.side-sec h2{font-family:var(--font);font-size:var(--sl-font-size-caption);font-weight:var(--sl-font-weight-semibold);letter-spacing:0;color:var(--text);margin:24px 0 6px;border:0;padding:0}
 .side-sec ul,.doc-toc ul{list-style:none;margin:0;padding:0}
 .side-sec a,.doc-toc a{display:block;padding:5px 10px;color:var(--text2);text-decoration:none;border-radius:var(--r-sm);border-left:2px solid transparent}
 .side-sec a:hover,.doc-toc a:hover{background:var(--hover);color:var(--text)}
@@ -247,6 +267,7 @@ blockquote{margin:1.4em 0;padding:.2em 1.1em;border-left:2px solid var(--hair);c
 .doc-toc strong{font-size:var(--sl-font-size-caption);font-weight:var(--sl-font-weight-semibold);color:var(--text);display:block;margin-bottom:6px}
 .doc-toc .l3{padding-left:22px}
 .doc-main>h1{font-size:clamp(2rem,3.6vw,2.9rem);margin:8px 0 16px}
+.doc-main h2{font-size:clamp(1.6rem,2.4vw,2.1rem)}
 .doc-search input,.filters input[type=search],select{padding:9px 12px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit}
 .doc-search input{width:100%}
 .doc-search input:focus,.filters input:focus,select:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px var(--soft)}

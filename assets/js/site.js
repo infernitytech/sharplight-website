@@ -4,7 +4,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  // theme toggle (default follows prefers-color-scheme)
+  // theme toggle (default: light paper, data-theme="light" on <html> in _layouts/default.html, #2526)
   // <picture> light/dark sources follow a theme chosen with the toggle, not only the system setting
   var syncPictures = function () {
     var t = document.documentElement.getAttribute('data-theme');

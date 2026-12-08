@@ -42,18 +42,27 @@ Jekyll 4 site, published with GitHub Pages; the repository is public, so only pu
   Badges only for non-default states (Early access, planned, gated, a weaker catalog level, the detected download).
   No decorative icons on headings or benefit items; no card grids (benefits are a plain text grid). Copy: plain nouns
   and verbs about the reader's task; no slogans, buzzwords or emoji.
-- Colours, fonts, radii, spacing and shadows come only from `assets/css/tokens.css` (`--sl-*`); `site.css` maps them to
+- Colours (except the page / ink pair above), fonts, radii, spacing and shadows come only from `assets/css/tokens.css` (`--sl-*`); `site.css` maps them to
   short aliases (`--bg`, `--text`, `--accent`, `--hair`, ...) and never repeats a token value. Readable accent / semantic
   text is the token colour mixed towards `--text` (`--accent-text`, `--ok`, `--warn`), so one rule works in both themes.
-  Literals allowed only for the fixed benchmark engine colours (`--e-*`) and the display heading sizes. Weights: the token
+  Literals allowed only for `--page` / `--ink`, the fixed benchmark engine colours (`--e-*`) and the display heading sizes. Weights: the token
   weights (max 600).
+- Paper and ink (#2526, owner reference: a light "paper" blog page with serif headings): the page / text colour pair is
+  the site's own (`--page` / `--ink` in `site.css`: light `#F3F3F3` / `#15181D`, dark `#000000` / `#F3F3F3`), not Studio's
+  app tokens; `--text2`, `--muted`, surfaces, borders and hairlines are the ink mixed into the page at fixed strengths, so
+  contrast is the same in both themes. **Light is the default** (owner decision Q109): `data-theme="light"` on `<html>` in
+  `_layouts/default.html`, the toggle's saved choice (`sl-theme`) overrides it. h1 / h2, `.pr-title` and `.display` use the
+  serif display face (`--display`: Faustina, regular weight, -.02em); h3 and everything else stay Inter. Buttons are pills.
+- Faustina (#2526) is self-hosted like Inter: `assets/fonts/faustina-latin-wght.woff2` (Faustina variable from google/fonts
+  `ofl/faustina`, wght 400-500, same Latin subset and commands as Inter below, ~25 KB), SIL OFL 1.1 in
+  `assets/fonts/Faustina-LICENSE.txt`, preloaded in `head.html`.
 - Font (#1557): Inter is self-hosted (`assets/fonts/inter-latin-wght.woff2`, Inter 4.1 variable, wght 400-600 + opsz,
   Latin subset, SIL OFL 1.1 in `assets/fonts/Inter-LICENSE.txt`); `@font-face` in `site.css` (family `Inter`, so the
   token stack `--sl-font-sans` picks it up), preloaded in `head.html`. Regenerate from the release's `InterVariable.ttf`
   with fonttools: `fonttools varLib.instancer InterVariable.ttf wght=400:600 -o lim.ttf`, then `pyftsubset lim.ttf
   --unicodes=<the unicode-range in site.css> --layout-features='*' --flavor=woff2` (needs `brotli`). Characters outside
   the range fall back to system fonts; widen both together if copy needs more. The mono stack stays system fonts.
-- Themes and accent: dark is the default (tokens), `data-theme` on `<html>` (saved in localStorage `sl-theme`, applied
+- Themes and accent: light is the default (#2526; the tokens' own default is dark), `data-theme` on `<html>` (saved in localStorage `sl-theme`, applied
   in `head.html` before paint). The accent is fixed to orange, Studio's Amber palette: `data-accent="amber"` on `<html>`
   in `_layouts/default.html` (#1925; no accent selector, `head.html` deletes the old `sl-accent` key). Everything
   accent-coloured must use `--accent*` / `--sl-color-accent*`, never the hex values.
