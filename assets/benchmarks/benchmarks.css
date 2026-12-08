@@ -8,21 +8,6 @@
 .prose .bench-figure img,.bench-figure img{display:block;width:100%;height:auto;border-radius:8px;border:0;background:#fff}
 .bench-figure figcaption{margin-top:12px}
 .bench-caption{margin:0 0 .4em;line-height:1.5}
-.bench-table summary{font-size:.9rem}
-.bench-table table{font-size:.85rem;margin-top:8px}
 .bench-more{margin:16px 0}
 .bench-more>summary{cursor:pointer;font-weight:600;padding:12px 16px;background:var(--surface-alt);border:1px solid var(--border);border-radius:var(--radius)}
-.bench-next{background:var(--surface-alt);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;margin:28px 0}
-.bench-summary td.num{text-align:right;font-variant-numeric:tabular-nums}
-.bench-cells{margin:20px 0}
-.bench-grid{font-size:.875rem}
-.bench-grid td,.bench-grid tbody th{font-variant-numeric:tabular-nums;padding-left:10px;padding-right:10px}
-.bench-grid td{min-width:7.5em}
-.bench-grid td strong,.bench-grid .x,.bench-grid tbody th{white-space:nowrap}
-.bench-grid tbody th{font-weight:400}
-.bench-grid thead .dir{display:block;font-weight:400}
-.vs{color:var(--text2)}
-.bench-grid .vs{display:block;font-size:.8125rem}
-.x{color:var(--ok);font-weight:600;margin-left:.35em;font-variant-numeric:tabular-nums}
-.x.level{color:var(--text2);font-weight:400}
 @media (max-width:640px){.bench-figure{padding:10px;margin:14px -4px}.bench-claim{font-size:1.05rem}}

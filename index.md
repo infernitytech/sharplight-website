@@ -17,10 +17,10 @@ hero:
   image: studio-chat
   image_alt: Sharplight Studio's chat page with an answer streaming from a local model
 speed:
-  title: One of the fastest inference engines we measured
+  title: Ultra fast inference
   text: >-
-    Same GPU, same model files and the same procedure for every engine. We measure against llama.cpp and vLLM, the
-    engines most teams run today, and publish every number.
+    Same hardware, same model files and the same procedure for every engine. We measure against llama.cpp, vLLM,
+    ONNX Runtime and TensorRT.
 pillars_title: Why Sharplight
 pillars:
   - title: Fast on the GPU you have

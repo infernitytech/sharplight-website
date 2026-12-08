@@ -1,17 +1,15 @@
-{%- comment -%}One synced chart with its caption and, folded, its comparisons (benchmark-grid.html). Only charts whose every
-comparison is shown on the site are synced (chart.complete, #2458). Parameters: chart, model, report (from
-_data/bench/<key>.json), prefix (id prefix), server (true: a Sharplight Server chart, many requests at once).{%- endcomment -%}
+{%- comment -%}One benchmark bar chart with its caption (#2458: comparisons are shown as bar charts only). The chart is the
+engine's #1444 bar chart or one drawn by scripts/sync-benchmarks.py from the shown comparisons (chart.generated).
+Parameters: chart, model, report (from _data/bench/<key>.json), prefix (id prefix), server (true: a Sharplight Server
+chart, many requests at once).{%- endcomment -%}
 {%- assign c = include.chart -%}{%- assign m = include.model -%}{%- assign r = include.report -%}
 <figure class="bench-figure" id="{{ include.prefix }}{{ c.id }}">
-<a class="bench-img" href="{{ c.src | relative_url }}"><img src="{{ c.src | relative_url }}" alt="{{ c.title }}. The numbers are in the table below the chart." loading="lazy" width="{{ c.width | default: 996 }}"{% if c.height %} height="{{ c.height }}"{% endif %}></a>
+<a class="bench-img" href="{{ c.src | relative_url }}"><img src="{{ c.src | relative_url }}" alt="{{ c.title }}: bar chart{% if c.generated %}, one pair of bars per comparison, Sharplight and the fastest other engine, each bar labelled with its value{% else %} of tokens per second per engine and backend, each bar labelled with its value{% endif %}." loading="lazy" width="{{ c.width | default: 996 }}"{% if c.height %} height="{{ c.height }}"{% endif %}></a>
 <figcaption>
+{%- unless c.generated %}
 <p class="bench-caption"><strong>{{ c.title }}{% if c.phase == "decode" %} (decode){% elsif c.phase == "prefill" %} (prefill){% endif %}.</strong>
-{%- if c.scenarios %} Sharplight was the fastest engine at {{ c.scenarios.fastest }} of {{ c.scenarios.total }} points (backend × context size){% if c.scenarios.fastest < c.scenarios.total %} and within 5 % of the fastest at the others{% endif %}. Sharplight's speed relative to {% for t in c.tally %}{{ t.against }}: {{ t.range }}{% unless forloop.last %}, {% endunless %}{% endfor %}.{% endif %}</p>
-<p class="bench-note">{% if m.hardware %}<strong>Hardware:</strong> {{ m.hardware }} {% endif %}<strong>Date:</strong> {{ m.date | default: r.date }}. {% if include.server %}Sharplight Server, many requests at once{% else %}Sharplight engine, one request at a time; longer bar = faster{% endif %}.</p>
+{%- if c.tally and c.tally.size > 0 %} Sharplight's speed relative to {% for t in c.tally %}{{ t.against }}: {{ t.range }}{% unless forloop.last %}, {% endunless %}{% endfor %}.{% endif %}</p>
+{%- endunless %}
+<p class="bench-note">{% if m.hardware %}<strong>Hardware:</strong> {{ m.hardware }} {% endif %}<strong>Date:</strong> {{ m.date | default: r.date }}. {% if include.server %}Sharplight Server, many requests at once{% else %}Sharplight engine, one request at a time{% endif %}.</p>
 </figcaption>
-{%- if c.grid %}
-<details class="more bench-table"><summary>Numbers: Sharplight against the fastest other engine</summary>
-{% include benchmark-grid.html chart=c %}
-</details>
-{%- endif %}
 </figure>

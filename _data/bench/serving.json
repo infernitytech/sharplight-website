@@ -17,10 +17,10 @@
      "notes": [],
      "charts": [
       {
-       "title": "Qwen3.8-27B (dense), FP8 (safetensors): many requests at once",
+       "title": "Qwen3.8-27B (dense), FP8 (safetensors)",
        "label": "many requests at once",
-       "file": null,
-       "src": null,
+       "file": "qwen27b-fp8.svg",
+       "src": "/assets/benchmarks/serving/qwen27b-fp8.svg",
        "id": "qwen27b-fp8",
        "phase": null,
        "summary": "Numbers: Poisson arrivals at 70 % of the engine's own closed-loop capacity",
@@ -253,8 +253,9 @@
        },
        "caption": null,
        "complete": false,
-       "width": null,
-       "height": null
+       "generated": true,
+       "width": 996,
+       "height": 688
       }
      ],
      "cells": {
@@ -270,10 +271,10 @@
      "notes": [],
      "charts": [
       {
-       "title": "Qwen3.8-27B (dense), NVFP4 (safetensors): many requests at once",
+       "title": "Qwen3.8-27B (dense), NVFP4 (safetensors)",
        "label": "many requests at once",
-       "file": null,
-       "src": null,
+       "file": "qwen27b-nvfp4.svg",
+       "src": "/assets/benchmarks/serving/qwen27b-nvfp4.svg",
        "id": "qwen27b-nvfp4",
        "phase": null,
        "summary": "Numbers: Poisson arrivals at 70 % of the engine's own closed-loop capacity",
@@ -486,8 +487,9 @@
        },
        "caption": null,
        "complete": false,
-       "width": null,
-       "height": null
+       "generated": true,
+       "width": 996,
+       "height": 626
       }
      ],
      "cells": {
@@ -503,10 +505,10 @@
      "notes": [],
      "charts": [
       {
-       "title": "Qwen3.8-27B (dense), 4-bit AWQ / W4A16 (safetensors): many requests at once",
+       "title": "Qwen3.8-27B (dense), 4-bit AWQ / W4A16 (safetensors)",
        "label": "many requests at once",
-       "file": null,
-       "src": null,
+       "file": "qwen27b-w4a16.svg",
+       "src": "/assets/benchmarks/serving/qwen27b-w4a16.svg",
        "id": "qwen27b-w4a16",
        "phase": null,
        "summary": "Numbers: Poisson arrivals at 70 % of the engine's own closed-loop capacity",
@@ -739,8 +741,9 @@
        },
        "caption": null,
        "complete": false,
-       "width": null,
-       "height": null
+       "generated": true,
+       "width": 996,
+       "height": 688
       }
      ],
      "cells": {
@@ -756,10 +759,10 @@
      "notes": [],
      "charts": [
       {
-       "title": "Qwen3.8-27B (dense), Q4_K_M (GGUF): many requests at once",
+       "title": "Qwen3.8-27B (dense), Q4_K_M (GGUF)",
        "label": "many requests at once",
-       "file": null,
-       "src": null,
+       "file": "qwen27b-q4-k-m.svg",
+       "src": "/assets/benchmarks/serving/qwen27b-q4-k-m.svg",
        "id": "qwen27b-q4-k-m",
        "phase": null,
        "summary": "Numbers: Poisson arrivals at 70 % of the engine's own closed-loop capacity",
@@ -1190,8 +1193,9 @@
        },
        "caption": null,
        "complete": false,
-       "width": null,
-       "height": null
+       "generated": true,
+       "width": 996,
+       "height": 2214
       }
      ],
      "cells": {
@@ -1207,7 +1211,7 @@
      "notes": [],
      "charts": [
       {
-       "title": "Gemma 4 E4B-it, FP8 (safetensors): many requests at once",
+       "title": "Gemma 4 E4B-it, FP8 (safetensors)",
        "label": "many requests at once",
        "file": "e4b-fp8.svg",
        "src": "/assets/benchmarks/serving/e4b-fp8.svg",
@@ -1449,8 +1453,9 @@
        },
        "caption": null,
        "complete": true,
-       "width": 1126,
-       "height": 642
+       "generated": true,
+       "width": 996,
+       "height": 688
       }
      ],
      "cells": {
@@ -1466,7 +1471,7 @@
      "notes": [],
      "charts": [
       {
-       "title": "Gemma 4 E4B-it, NVFP4 (safetensors): many requests at once",
+       "title": "Gemma 4 E4B-it, NVFP4 (safetensors)",
        "label": "many requests at once",
        "file": "e4b-nvfp4.svg",
        "src": "/assets/benchmarks/serving/e4b-nvfp4.svg",
@@ -1708,8 +1713,9 @@
        },
        "caption": null,
        "complete": true,
-       "width": 1126,
-       "height": 642
+       "generated": true,
+       "width": 996,
+       "height": 688
       }
      ],
      "cells": {
@@ -1725,7 +1731,7 @@
      "notes": [],
      "charts": [
       {
-       "title": "Gemma 4 E4B-it, 4-bit AWQ / W4A16 (safetensors): many requests at once",
+       "title": "Gemma 4 E4B-it, 4-bit AWQ / W4A16 (safetensors)",
        "label": "many requests at once",
        "file": "e4b-w4a16.svg",
        "src": "/assets/benchmarks/serving/e4b-w4a16.svg",
@@ -1967,8 +1973,9 @@
        },
        "caption": null,
        "complete": true,
-       "width": 1126,
-       "height": 642
+       "generated": true,
+       "width": 996,
+       "height": 688
       }
      ],
      "cells": {

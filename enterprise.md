@@ -62,7 +62,7 @@ closing:
 
 <section class="section section-alt" id="proof" aria-labelledby="proof-title"><div class="wrap">
   <h2 id="proof-title">Measured in the open</h2>
-  <p class="lead">Every engine runs the same model files on the same GPU with the same procedure, and every number is published with its method.</p>
+  <p class="lead">Every engine runs the same model files on the same hardware with the same procedure.</p>
   {% include benchmark-proof.html chart=false %}
 </div></section>
 

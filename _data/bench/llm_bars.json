@@ -191,6 +191,7 @@
        },
        "caption": "Writing the answer",
        "complete": true,
+       "generated": false,
        "width": 996,
        "height": 792
       },
@@ -366,6 +367,7 @@
        },
        "caption": "Reading the prompt",
        "complete": true,
+       "generated": false,
        "width": 996,
        "height": 792
       }
@@ -554,6 +556,7 @@
        },
        "caption": "Writing the answer",
        "complete": true,
+       "generated": false,
        "width": 996,
        "height": 792
       },
@@ -729,6 +732,7 @@
        },
        "caption": "Reading the prompt",
        "complete": true,
+       "generated": false,
        "width": 996,
        "height": 792
       }
@@ -917,6 +921,7 @@
        },
        "caption": "Writing the answer",
        "complete": true,
+       "generated": false,
        "width": 996,
        "height": 792
       },
@@ -1092,6 +1097,7 @@
        },
        "caption": "Reading the prompt",
        "complete": true,
+       "generated": false,
        "width": 996,
        "height": 792
       }
@@ -1306,6 +1312,7 @@
        },
        "caption": "Writing the answer",
        "complete": true,
+       "generated": false,
        "width": 996,
        "height": 712
       },
@@ -1446,6 +1453,7 @@
        },
        "caption": "Reading the prompt",
        "complete": true,
+       "generated": false,
        "width": 996,
        "height": 712
       }
@@ -1599,6 +1607,7 @@
        },
        "caption": "Writing the answer",
        "complete": true,
+       "generated": false,
        "width": 996,
        "height": 712
       },
@@ -1739,6 +1748,7 @@
        },
        "caption": "Reading the prompt",
        "complete": true,
+       "generated": false,
        "width": 996,
        "height": 712
       }
@@ -1892,6 +1902,7 @@
        },
        "caption": "Writing the answer",
        "complete": true,
+       "generated": false,
        "width": 996,
        "height": 712
       },
@@ -2032,6 +2043,7 @@
        },
        "caption": "Reading the prompt",
        "complete": true,
+       "generated": false,
        "width": 996,
        "height": 712
       }

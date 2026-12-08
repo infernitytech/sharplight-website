@@ -19,10 +19,10 @@
      ],
      "charts": [
       {
-       "title": "ViT-B/16 (google/vit-base-patch16-224), fp32: images/s",
+       "title": "ViT-B/16 (google/vit-base-patch16-224), fp32",
        "label": "images/s",
-       "file": null,
-       "src": null,
+       "file": "vit-b16-fp32.svg",
+       "src": "/assets/benchmarks/vit/vit-b16-fp32.svg",
        "id": "vit-b16-fp32",
        "phase": null,
        "summary": "Numbers: ViT-B/16 (google/vit-base-patch16-224), fp32 (images/s, median / p90 latency per batch)",
@@ -94,21 +94,21 @@
            {
             "ours": "43.1",
             "other": "36.6",
-            "by": "ONNX Runtime CPU EP",
+            "by": "ORT CPU EP",
             "x": "1.18×",
             "cls": "ahead"
            },
            {
             "ours": "67.2",
             "other": "42.3",
-            "by": "ONNX Runtime CPU EP",
+            "by": "ORT CPU EP",
             "x": "1.59×",
             "cls": "ahead"
            },
            {
             "ours": "63.4",
             "other": "37.4",
-            "by": "ONNX Runtime CPU EP",
+            "by": "ORT CPU EP",
             "x": "1.70×",
             "cls": "ahead"
            }
@@ -122,7 +122,7 @@
            {
             "ours": "105",
             "other": "99.3",
-            "by": "ONNX Runtime CoreML EP",
+            "by": "ORT CoreML EP",
             "x": "1.06×",
             "cls": "ahead"
            }
@@ -137,14 +137,15 @@
        },
        "caption": "fp32",
        "complete": false,
-       "width": null,
-       "height": null
+       "generated": true,
+       "width": 996,
+       "height": 378
       },
       {
-       "title": "ViT-B/16 (google/vit-base-patch16-224), fp16: images/s",
+       "title": "ViT-B/16 (google/vit-base-patch16-224), fp16",
        "label": "images/s",
-       "file": null,
-       "src": null,
+       "file": "vit-b16-fp16.svg",
+       "src": "/assets/benchmarks/vit/vit-b16-fp16.svg",
        "id": "vit-b16-fp16",
        "phase": null,
        "summary": "Numbers: ViT-B/16 (google/vit-base-patch16-224), fp16 (images/s, median / p90 latency per batch)",
@@ -170,21 +171,21 @@
            {
             "ours": "48.6",
             "other": "28.2",
-            "by": "ONNX Runtime CPU EP",
+            "by": "ORT CPU EP",
             "x": "1.72×",
             "cls": "ahead"
            },
            {
             "ours": "62.7",
             "other": "34.7",
-            "by": "ONNX Runtime CPU EP",
+            "by": "ORT CPU EP",
             "x": "1.81×",
             "cls": "ahead"
            },
            {
             "ours": "48.4",
             "other": "27.2",
-            "by": "ONNX Runtime CPU EP",
+            "by": "ORT CPU EP",
             "x": "1.78×",
             "cls": "ahead"
            }
@@ -196,7 +197,7 @@
            {
             "ours": "189",
             "other": "111",
-            "by": "ONNX Runtime CoreML EP",
+            "by": "ORT CoreML EP",
             "x": "1.70×",
             "cls": "ahead"
            },
@@ -213,14 +214,15 @@
        },
        "caption": "fp16",
        "complete": false,
-       "width": null,
-       "height": null
+       "generated": true,
+       "width": 996,
+       "height": 254
       },
       {
-       "title": "ViT-B/16 (google/vit-base-patch16-224), int8, static QDQ (calibrated): images/s",
+       "title": "ViT-B/16 (google/vit-base-patch16-224), int8, static QDQ (calibrated)",
        "label": "images/s",
-       "file": null,
-       "src": null,
+       "file": "vit-b16-int8-qdq.svg",
+       "src": "/assets/benchmarks/vit/vit-b16-int8-qdq.svg",
        "id": "vit-b16-int8-qdq",
        "phase": null,
        "summary": "Numbers: ViT-B/16 (google/vit-base-patch16-224), int8, static QDQ (calibrated) (images/s, median / p90 latency per batch)",
@@ -246,21 +248,21 @@
            {
             "ours": "36.6",
             "other": "14.1",
-            "by": "ONNX Runtime CPU EP",
+            "by": "ORT CPU EP",
             "x": "2.60×",
             "cls": "ahead"
            },
            {
             "ours": "47.1",
             "other": "32.0",
-            "by": "ONNX Runtime CPU EP",
+            "by": "ORT CPU EP",
             "x": "1.47×",
             "cls": "ahead"
            },
            {
             "ours": "32.3",
             "other": "33.4",
-            "by": "ONNX Runtime CPU EP",
+            "by": "ORT CPU EP",
             "x": "0.97×",
             "cls": "level"
            }
@@ -272,21 +274,21 @@
            {
             "ours": "124",
             "other": "7.8",
-            "by": "ONNX Runtime CoreML EP",
+            "by": "ORT CoreML EP",
             "x": "15.90×",
             "cls": "ahead"
            },
            {
             "ours": "151",
             "other": "19.9",
-            "by": "ONNX Runtime CoreML EP",
+            "by": "ORT CoreML EP",
             "x": "7.59×",
             "cls": "ahead"
            },
            {
             "ours": "158",
             "other": "34.5",
-            "by": "ONNX Runtime CoreML EP",
+            "by": "ORT CoreML EP",
             "x": "4.58×",
             "cls": "ahead"
            }
@@ -301,14 +303,15 @@
        },
        "caption": "int8, static QDQ (calibrated)",
        "complete": false,
-       "width": null,
-       "height": null
+       "generated": true,
+       "width": 996,
+       "height": 254
       },
       {
-       "title": "ViT-B/16 (google/vit-base-patch16-224), int8, dynamic (Hub file): images/s",
+       "title": "ViT-B/16 (google/vit-base-patch16-224), int8, dynamic (Hub file)",
        "label": "images/s",
-       "file": null,
-       "src": null,
+       "file": "vit-b16-int8-dyn.svg",
+       "src": "/assets/benchmarks/vit/vit-b16-int8-dyn.svg",
        "id": "vit-b16-int8-dyn",
        "phase": null,
        "summary": "Numbers: ViT-B/16 (google/vit-base-patch16-224), int8, dynamic (Hub file) (images/s, median / p90 latency per batch)",
@@ -334,21 +337,21 @@
            {
             "ours": "484",
             "other": "21.8",
-            "by": "ONNX Runtime CUDA EP",
+            "by": "ORT CUDA EP",
             "x": "22.20×",
             "cls": "ahead"
            },
            {
             "ours": "772",
             "other": "43.5",
-            "by": "ONNX Runtime CUDA EP",
+            "by": "ORT CUDA EP",
             "x": "17.75×",
             "cls": "ahead"
            },
            {
             "ours": "842",
             "other": "32.5",
-            "by": "ONNX Runtime CUDA EP",
+            "by": "ORT CUDA EP",
             "x": "25.91×",
             "cls": "ahead"
            }
@@ -360,21 +363,21 @@
            {
             "ours": "108",
             "other": "21.8",
-            "by": "ONNX Runtime CUDA EP",
+            "by": "ORT CUDA EP",
             "x": "4.95×",
             "cls": "ahead"
            },
            {
             "ours": "121",
             "other": "43.5",
-            "by": "ONNX Runtime CUDA EP",
+            "by": "ORT CUDA EP",
             "x": "2.78×",
             "cls": "ahead"
            },
            {
             "ours": "117",
             "other": "32.5",
-            "by": "ONNX Runtime CUDA EP",
+            "by": "ORT CUDA EP",
             "x": "3.60×",
             "cls": "ahead"
            }
@@ -386,21 +389,21 @@
            {
             "ours": "167",
             "other": "18.0",
-            "by": "ONNX Runtime CoreML EP",
+            "by": "ORT CoreML EP",
             "x": "9.28×",
             "cls": "ahead"
            },
            {
             "ours": "196",
             "other": "23.4",
-            "by": "ONNX Runtime CoreML EP",
+            "by": "ORT CoreML EP",
             "x": "8.38×",
             "cls": "ahead"
            },
            {
             "ours": "193",
             "other": "24.6",
-            "by": "ONNX Runtime CoreML EP",
+            "by": "ORT CoreML EP",
             "x": "7.85×",
             "cls": "ahead"
            }
@@ -412,21 +415,21 @@
            {
             "ours": "31.7",
             "other": "29.8",
-            "by": "ONNX Runtime CPU EP",
+            "by": "ORT CPU EP (M6)",
             "x": "1.06×",
             "cls": "ahead"
            },
            {
             "ours": "33.0",
             "other": "28.9",
-            "by": "ONNX Runtime CPU EP",
+            "by": "ORT CPU EP (M6)",
             "x": "1.14×",
             "cls": "ahead"
            },
            {
             "ours": "28.6",
             "other": "29.8",
-            "by": "ONNX Runtime CPU EP",
+            "by": "ORT CPU EP (M6)",
             "x": "0.96×",
             "cls": "level"
            }
@@ -441,8 +444,9 @@
        },
        "caption": "int8, dynamic (Hub file)",
        "complete": false,
-       "width": null,
-       "height": null
+       "generated": true,
+       "width": 996,
+       "height": 378
       }
      ],
      "cells": {
@@ -458,10 +462,10 @@
      "notes": [],
      "charts": [
       {
-       "title": "DINOv2 ViT-L/14 (facebook/dinov2-large), fp32: images/s",
+       "title": "DINOv2 ViT-L/14 (facebook/dinov2-large), fp32",
        "label": "images/s",
-       "file": null,
-       "src": null,
+       "file": "dinov2-l14-fp32.svg",
+       "src": "/assets/benchmarks/vit/dinov2-l14-fp32.svg",
        "id": "dinov2-l14-fp32",
        "phase": null,
        "summary": "Numbers: DINOv2 ViT-L/14 (facebook/dinov2-large), fp32 (images/s, median / p90 latency per batch)",
@@ -539,21 +543,21 @@
            {
             "ours": "10.9",
             "other": "6.6",
-            "by": "ONNX Runtime CPU EP",
+            "by": "ORT CPU EP",
             "x": "1.65×",
             "cls": "ahead"
            },
            {
             "ours": "14.1",
             "other": "8.2",
-            "by": "ONNX Runtime CPU EP",
+            "by": "ORT CPU EP",
             "x": "1.72×",
             "cls": "ahead"
            },
            {
             "ours": "13.2",
             "other": "7.2",
-            "by": "ONNX Runtime CPU EP",
+            "by": "ORT CPU EP",
             "x": "1.83×",
             "cls": "ahead"
            }
@@ -567,7 +571,7 @@
            {
             "ours": "24.8",
             "other": "24.8",
-            "by": "ONNX Runtime CoreML EP",
+            "by": "ORT CoreML EP",
             "x": "1.00×",
             "cls": "level"
            }
@@ -582,14 +586,15 @@
        },
        "caption": "fp32",
        "complete": false,
-       "width": null,
-       "height": null
+       "generated": true,
+       "width": 996,
+       "height": 378
       },
       {
-       "title": "DINOv2 ViT-L/14 (facebook/dinov2-large), fp16: images/s",
+       "title": "DINOv2 ViT-L/14 (facebook/dinov2-large), fp16",
        "label": "images/s",
-       "file": null,
-       "src": null,
+       "file": "dinov2-l14-fp16.svg",
+       "src": "/assets/benchmarks/vit/dinov2-l14-fp16.svg",
        "id": "dinov2-l14-fp16",
        "phase": null,
        "summary": "Numbers: DINOv2 ViT-L/14 (facebook/dinov2-large), fp16 (images/s, median / p90 latency per batch)",
@@ -615,21 +620,21 @@
            {
             "ours": "11.2",
             "other": "5.5",
-            "by": "ONNX Runtime CPU EP",
+            "by": "ORT CPU EP",
             "x": "2.04×",
             "cls": "ahead"
            },
            {
             "ours": "14.7",
             "other": "6.5",
-            "by": "ONNX Runtime CPU EP",
+            "by": "ORT CPU EP",
             "x": "2.26×",
             "cls": "ahead"
            },
            {
             "ours": "10.7",
             "other": "5.2",
-            "by": "ONNX Runtime CPU EP",
+            "by": "ORT CPU EP",
             "x": "2.06×",
             "cls": "ahead"
            }
@@ -643,7 +648,7 @@
            {
             "ours": "36.4",
             "other": "2.2",
-            "by": "ONNX Runtime CoreML EP",
+            "by": "ORT CoreML EP",
             "x": "16.55×",
             "cls": "ahead"
            }
@@ -658,14 +663,15 @@
        },
        "caption": "fp16",
        "complete": false,
-       "width": null,
-       "height": null
+       "generated": true,
+       "width": 996,
+       "height": 254
       },
       {
-       "title": "DINOv2 ViT-L/14 (facebook/dinov2-large), int8, static QDQ (calibrated): images/s",
+       "title": "DINOv2 ViT-L/14 (facebook/dinov2-large), int8, static QDQ (calibrated)",
        "label": "images/s",
-       "file": null,
-       "src": null,
+       "file": "dinov2-l14-int8-qdq.svg",
+       "src": "/assets/benchmarks/vit/dinov2-l14-int8-qdq.svg",
        "id": "dinov2-l14-int8-qdq",
        "phase": null,
        "summary": "Numbers: DINOv2 ViT-L/14 (facebook/dinov2-large), int8, static QDQ (calibrated) (images/s, median / p90 latency per batch)",
@@ -705,21 +711,21 @@
            {
             "ours": "10.8",
             "other": "3.4",
-            "by": "ONNX Runtime CPU EP",
+            "by": "ORT CPU EP",
             "x": "3.18×",
             "cls": "ahead"
            },
            {
             "ours": "10.8",
             "other": "7.3",
-            "by": "ONNX Runtime CPU EP",
+            "by": "ORT CPU EP",
             "x": "1.48×",
             "cls": "ahead"
            },
            {
             "ours": "7.6",
             "other": "7.3",
-            "by": "ONNX Runtime CPU EP",
+            "by": "ORT CPU EP",
             "x": "1.04×",
             "cls": "level"
            }
@@ -731,14 +737,14 @@
            {
             "ours": "30.1",
             "other": "2.2",
-            "by": "ONNX Runtime CoreML EP",
+            "by": "ORT CoreML EP",
             "x": "13.68×",
             "cls": "ahead"
            },
            {
             "ours": "37.1",
             "other": "5.6",
-            "by": "ONNX Runtime CoreML EP",
+            "by": "ORT CoreML EP",
             "x": "6.63×",
             "cls": "ahead"
            },
@@ -751,7 +757,7 @@
            {
             "ours": "5.1",
             "other": "5.2",
-            "by": "ONNX Runtime CPU EP",
+            "by": "ORT CPU EP (M6)",
             "x": "0.98×",
             "cls": "level"
            },
@@ -768,14 +774,15 @@
        },
        "caption": "int8, static QDQ (calibrated)",
        "complete": false,
-       "width": null,
-       "height": null
+       "generated": true,
+       "width": 996,
+       "height": 316
       },
       {
-       "title": "DINOv2 ViT-L/14 (facebook/dinov2-large), int8, dynamic (Hub file): images/s",
+       "title": "DINOv2 ViT-L/14 (facebook/dinov2-large), int8, dynamic (Hub file)",
        "label": "images/s",
-       "file": null,
-       "src": null,
+       "file": "dinov2-l14-int8-dyn.svg",
+       "src": "/assets/benchmarks/vit/dinov2-l14-int8-dyn.svg",
        "id": "dinov2-l14-int8-dyn",
        "phase": null,
        "summary": "Numbers: DINOv2 ViT-L/14 (facebook/dinov2-large), int8, dynamic (Hub file) (images/s, median / p90 latency per batch)",
@@ -801,21 +808,21 @@
            {
             "ours": "157",
             "other": "7.2",
-            "by": "ONNX Runtime CUDA EP",
+            "by": "ORT CUDA EP",
             "x": "21.81×",
             "cls": "ahead"
            },
            {
             "ours": "217",
             "other": "13.3",
-            "by": "ONNX Runtime CUDA EP",
+            "by": "ORT CUDA EP",
             "x": "16.32×",
             "cls": "ahead"
            },
            {
             "ours": "179",
             "other": "11.3",
-            "by": "ONNX Runtime CUDA EP",
+            "by": "ORT CUDA EP",
             "x": "15.84×",
             "cls": "ahead"
            }
@@ -827,21 +834,21 @@
            {
             "ours": "32.2",
             "other": "7.2",
-            "by": "ONNX Runtime CUDA EP",
+            "by": "ORT CUDA EP",
             "x": "4.47×",
             "cls": "ahead"
            },
            {
             "ours": "34.9",
             "other": "13.3",
-            "by": "ONNX Runtime CUDA EP",
+            "by": "ORT CUDA EP",
             "x": "2.62×",
             "cls": "ahead"
            },
            {
             "ours": "21.6",
             "other": "11.3",
-            "by": "ONNX Runtime CUDA EP",
+            "by": "ORT CUDA EP",
             "x": "1.91×",
             "cls": "ahead"
            }
@@ -853,14 +860,14 @@
            {
             "ours": "42.4",
             "other": "4.6",
-            "by": "ONNX Runtime CoreML EP",
+            "by": "ORT CoreML EP",
             "x": "9.22×",
             "cls": "ahead"
            },
            {
             "ours": "50.4",
             "other": "5.6",
-            "by": "ONNX Runtime CoreML EP",
+            "by": "ORT CoreML EP",
             "x": "9.00×",
             "cls": "ahead"
            },
@@ -876,8 +883,9 @@
        },
        "caption": "int8, dynamic (Hub file)",
        "complete": false,
-       "width": null,
-       "height": null
+       "generated": true,
+       "width": 996,
+       "height": 316
       }
      ],
      "cells": {

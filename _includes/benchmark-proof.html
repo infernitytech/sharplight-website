@@ -1,14 +1,6 @@
-{%- comment -%}
-Benchmark proof block for the home and enterprise pages. The numbers come from #1509's synced data through
-benchmark-teaser.html (claim sentence, stat tiles, optional chart, link to /benchmarks/). Until that data exists
-the fallback names the comparison without numbers. Parameters: chart (passed through; false = tiles only).
-{%- endcomment -%}
+{%- comment -%}Benchmark proof block for the home and enterprise pages: benchmark-teaser.html (the claim "Ultra fast inference"
+with its link to /benchmarks/, optional chart). Parameters, passed through: chart (false = no chart), claim (false = only the link; the page's heading
+already says it).{%- endcomment -%}
 <div class="proof">
-{%- if site.data.bench.llm -%}
-  {% include benchmark-teaser.html chart=include.chart %}
-{%- else -%}
-  <p class="proof-claim">Compared with llama.cpp and vLLM on the same model files: Gemma 4 E4B and Qwen3.8-27B on an
-    NVIDIA RTX PRO 6000 Blackwell (CUDA and Vulkan) and an Apple M6 (Metal).</p>
-  <p><a class="benchmark-teaser-link" href="{{ '/benchmarks/' | relative_url }}">See the benchmarks</a></p>
-{%- endif -%}
+  {% include benchmark-teaser.html chart=include.chart claim=include.claim %}
 </div>

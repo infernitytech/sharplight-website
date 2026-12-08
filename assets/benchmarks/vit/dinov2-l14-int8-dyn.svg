@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="996" height="316" viewBox="0 0 996 316" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12">
+<title>DINOv2 ViT-L/14 (facebook/dinov2-large), int8, dynamic (Hub file)</title>
+<rect width="996" height="316" rx="8" fill="#ffffff" stroke="#d8d8d8"/>
+<text x="16" y="24" font-size="15" font-weight="700" fill="#191919">DINOv2 ViT-L/14 (facebook/dinov2-large), int8, dynamic (Hub file)</text>
+<text x="16" y="43" fill="#666666">Images per second. Comparisons where Sharplight is ahead of or level with (within 5 %) the fastest other engine.</text>
+<rect x="16" y="58" width="14" height="10" rx="2" fill="#257de0"/><text x="36" y="67" fill="#191919">Sharplight</text>
+<rect x="122.0" y="58" width="14" height="10" rx="2" fill="#ec4647"/><text x="142.0" y="67" fill="#191919">ONNX Runtime (ORT)</text>
+<text x="287.2" y="67" font-size="11" fill="#666666">Each pair: Sharplight and the fastest other engine, bars scaled within the pair. N× = Sharplight's advantage.</text>
+<text x="16.0" y="102" font-size="13" font-weight="700" fill="#191919">Batch 1<tspan font-size="11" font-weight="400" fill="#666666">  longer bar = better</tspan></text>
+<line x1="109.2" y1="133" x2="109.2" y2="167" stroke="#bbbbbb"/>
+<text x="16.0" y="128" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA (RTX PRO 6000)</text>
+<text x="101.2" y="146" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M109.2 135H213.3Q217.3 135 217.3 139.0V145.0Q217.3 149 213.3 149H109.2Z" fill="#257de0"/><title>CUDA (RTX PRO 6000), Batch 1: Sharplight 157</title></g>
+<text x="222.3" y="146" font-size="11" font-weight="700" fill="#191919">157<tspan dx="8" font-weight="700" fill="#191919">21.81×</tspan></text>
+<text x="101.2" y="162" text-anchor="end" fill="#191919">ORT CUDA EP</text>
+<g><path d="M109.2 151H111.7Q114.2 151 114.2 153.47949044585988V162.52050955414012Q114.2 165 111.7 165H109.2Z" fill="#ec4647"/><title>CUDA (RTX PRO 6000), Batch 1: ORT CUDA EP 7.2</title></g>
+<text x="119.2" y="162" font-size="11" font-weight="400" fill="#191919">7.2</text>
+<line x1="109.2" y1="195" x2="109.2" y2="229" stroke="#bbbbbb"/>
+<text x="16.0" y="190" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">Vulkan (RTX PRO 6000)</text>
+<text x="101.2" y="208" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M109.2 197H213.3Q217.3 197 217.3 201.0V207.0Q217.3 211 213.3 211H109.2Z" fill="#257de0"/><title>Vulkan (RTX PRO 6000), Batch 1: Sharplight 32.2</title></g>
+<text x="222.3" y="208" font-size="11" font-weight="700" fill="#191919">32.2<tspan dx="8" font-weight="700" fill="#191919">4.47×</tspan></text>
+<text x="101.2" y="224" text-anchor="end" fill="#191919">ORT CUDA EP</text>
+<g><path d="M109.2 213H129.4Q133.4 213 133.4 217.0V223.0Q133.4 227 129.4 227H109.2Z" fill="#ec4647"/><title>Vulkan (RTX PRO 6000), Batch 1: ORT CUDA EP 7.2</title></g>
+<text x="138.4" y="224" font-size="11" font-weight="400" fill="#191919">7.2</text>
+<line x1="109.2" y1="257" x2="109.2" y2="291" stroke="#bbbbbb"/>
+<text x="16.0" y="252" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">Metal (Apple M6)</text>
+<text x="101.2" y="270" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M109.2 259H213.3Q217.3 259 217.3 263.0V269.0Q217.3 273 213.3 273H109.2Z" fill="#257de0"/><title>Metal (Apple M6), Batch 1: Sharplight 42.4</title></g>
+<text x="222.3" y="270" font-size="11" font-weight="700" fill="#191919">42.4<tspan dx="8" font-weight="700" fill="#191919">9.22×</tspan></text>
+<text x="101.2" y="286" text-anchor="end" fill="#191919">ORT CoreML EP</text>
+<g><path d="M109.2 275H116.9Q120.9 275 120.9 279.0V285.0Q120.9 289 116.9 289H109.2Z" fill="#ec4647"/><title>Metal (Apple M6), Batch 1: ORT CoreML EP 4.6</title></g>
+<text x="125.9" y="286" font-size="11" font-weight="400" fill="#191919">4.6</text>
+<text x="345.3" y="102" font-size="13" font-weight="700" fill="#191919">Batch 8<tspan font-size="11" font-weight="400" fill="#666666">  longer bar = better</tspan></text>
+<line x1="438.5" y1="133" x2="438.5" y2="167" stroke="#bbbbbb"/>
+<text x="345.3" y="128" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA (RTX PRO 6000)</text>
+<text x="430.5" y="146" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M438.5 135H542.7Q546.7 135 546.7 139.0V145.0Q546.7 149 542.7 149H438.5Z" fill="#257de0"/><title>CUDA (RTX PRO 6000), Batch 8: Sharplight 217</title></g>
+<text x="551.7" y="146" font-size="11" font-weight="700" fill="#191919">217<tspan dx="8" font-weight="700" fill="#191919">16.32×</tspan></text>
+<text x="430.5" y="162" text-anchor="end" fill="#191919">ORT CUDA EP</text>
+<g><path d="M438.5 151H441.8Q445.2 151 445.2 154.3137634408602V161.6862365591398Q445.2 165 441.8 165H438.5Z" fill="#ec4647"/><title>CUDA (RTX PRO 6000), Batch 8: ORT CUDA EP 13.3</title></g>
+<text x="450.2" y="162" font-size="11" font-weight="400" fill="#191919">13.3</text>
+<line x1="438.5" y1="195" x2="438.5" y2="229" stroke="#bbbbbb"/>
+<text x="345.3" y="190" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">Vulkan (RTX PRO 6000)</text>
+<text x="430.5" y="208" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M438.5 197H542.7Q546.7 197 546.7 201.0V207.0Q546.7 211 542.7 211H438.5Z" fill="#257de0"/><title>Vulkan (RTX PRO 6000), Batch 8: Sharplight 34.9</title></g>
+<text x="551.7" y="208" font-size="11" font-weight="700" fill="#191919">34.9<tspan dx="8" font-weight="700" fill="#191919">2.62×</tspan></text>
+<text x="430.5" y="224" text-anchor="end" fill="#191919">ORT CUDA EP</text>
+<g><path d="M438.5 213H475.7Q479.7 213 479.7 217.0V223.0Q479.7 227 475.7 227H438.5Z" fill="#ec4647"/><title>Vulkan (RTX PRO 6000), Batch 8: ORT CUDA EP 13.3</title></g>
+<text x="484.7" y="224" font-size="11" font-weight="400" fill="#191919">13.3</text>
+<line x1="438.5" y1="257" x2="438.5" y2="291" stroke="#bbbbbb"/>
+<text x="345.3" y="252" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">Metal (Apple M6)</text>
+<text x="430.5" y="270" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M438.5 259H542.7Q546.7 259 546.7 263.0V269.0Q546.7 273 542.7 273H438.5Z" fill="#257de0"/><title>Metal (Apple M6), Batch 8: Sharplight 50.4</title></g>
+<text x="551.7" y="270" font-size="11" font-weight="700" fill="#191919">50.4<tspan dx="8" font-weight="700" fill="#191919">9.00×</tspan></text>
+<text x="430.5" y="286" text-anchor="end" fill="#191919">ORT CoreML EP</text>
+<g><path d="M438.5 275H446.5Q450.5 275 450.5 279.0V285.0Q450.5 289 446.5 289H438.5Z" fill="#ec4647"/><title>Metal (Apple M6), Batch 8: ORT CoreML EP 5.6</title></g>
+<text x="455.5" y="286" font-size="11" font-weight="400" fill="#191919">5.6</text>
+<text x="674.7" y="102" font-size="13" font-weight="700" fill="#191919">Batch 32<tspan font-size="11" font-weight="400" fill="#666666">  longer bar = better</tspan></text>
+<line x1="767.9" y1="133" x2="767.9" y2="167" stroke="#bbbbbb"/>
+<text x="674.7" y="128" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA (RTX PRO 6000)</text>
+<text x="759.9" y="146" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M767.9 135H872.0Q876.0 135 876.0 139.0V145.0Q876.0 149 872.0 149H767.9Z" fill="#257de0"/><title>CUDA (RTX PRO 6000), Batch 32: Sharplight 179</title></g>
+<text x="881.0" y="146" font-size="11" font-weight="700" fill="#191919">179<tspan dx="8" font-weight="700" fill="#191919">15.84×</tspan></text>
+<text x="759.9" y="162" text-anchor="end" fill="#191919">ORT CUDA EP</text>
+<g><path d="M767.9 151H771.3Q774.7 151 774.7 154.41314711359405V161.58685288640595Q774.7 165 771.3 165H767.9Z" fill="#ec4647"/><title>CUDA (RTX PRO 6000), Batch 32: ORT CUDA EP 11.3</title></g>
+<text x="779.7" y="162" font-size="11" font-weight="400" fill="#191919">11.3</text>
+<line x1="767.9" y1="195" x2="767.9" y2="229" stroke="#bbbbbb"/>
+<text x="674.7" y="190" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">Vulkan (RTX PRO 6000)</text>
+<text x="759.9" y="208" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M767.9 197H872.0Q876.0 197 876.0 201.0V207.0Q876.0 211 872.0 211H767.9Z" fill="#257de0"/><title>Vulkan (RTX PRO 6000), Batch 32: Sharplight 21.6</title></g>
+<text x="881.0" y="208" font-size="11" font-weight="700" fill="#191919">21.6<tspan dx="8" font-weight="700" fill="#191919">1.91×</tspan></text>
+<text x="759.9" y="224" text-anchor="end" fill="#191919">ORT CUDA EP</text>
+<g><path d="M767.9 213H820.4Q824.4 213 824.4 217.0V223.0Q824.4 227 820.4 227H767.9Z" fill="#ec4647"/><title>Vulkan (RTX PRO 6000), Batch 32: ORT CUDA EP 11.3</title></g>
+<text x="829.4" y="224" font-size="11" font-weight="400" fill="#191919">11.3</text>
+</svg>

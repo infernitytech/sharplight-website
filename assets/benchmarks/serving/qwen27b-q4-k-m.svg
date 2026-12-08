@@ -1,0 +1,356 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="996" height="2214" viewBox="0 0 996 2214" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12">
+<title>Qwen3.8-27B (dense), Q4_K_M (GGUF)</title>
+<rect width="996" height="2214" rx="8" fill="#ffffff" stroke="#d8d8d8"/>
+<text x="16" y="24" font-size="15" font-weight="700" fill="#191919">Qwen3.8-27B (dense), Q4_K_M (GGUF)</text>
+<text x="16" y="43" fill="#666666">Comparisons where Sharplight is ahead of or level with (within 5 %) the fastest other engine.</text>
+<rect x="16" y="58" width="14" height="10" rx="2" fill="#257de0"/><text x="36" y="67" fill="#191919">Sharplight</text>
+<rect x="122.0" y="58" width="14" height="10" rx="2" fill="#f47230"/><text x="142.0" y="67" fill="#191919">llama.cpp</text>
+<text x="229.6" y="67" font-size="11" fill="#666666">Each pair: Sharplight and the fastest other engine, bars scaled within the pair. N× = Sharplight's advantage.</text>
+<text x="16.0" y="102" font-size="13" font-weight="700" fill="#191919">Tokens per second<tspan font-size="11" font-weight="400" fill="#666666">  longer bar = better</tspan></text>
+<line x1="198.8" y1="133" x2="198.8" y2="167" stroke="#bbbbbb"/>
+<text x="16.0" y="128" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 1 stream, closed loop</text>
+<text x="190.8" y="146" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M198.8 135H378.0Q382.0 135 382.0 139.0V145.0Q382.0 149 378.0 149H198.8Z" fill="#257de0"/><title>CUDA: 1 stream, closed loop, Tokens per second: Sharplight 70.1</title></g>
+<text x="387.0" y="146" font-size="11" font-weight="700" fill="#191919">70.1<tspan dx="8" font-weight="700" fill="#191919">1.16×</tspan></text>
+<text x="190.8" y="162" text-anchor="end" fill="#191919">llama-server</text>
+<g><path d="M198.8 151H352.1Q356.1 151 356.1 155.0V161.0Q356.1 165 352.1 165H198.8Z" fill="#f47230"/><title>CUDA: 1 stream, closed loop, Tokens per second: llama-server 60.2</title></g>
+<text x="361.1" y="162" font-size="11" font-weight="400" fill="#191919">60.2</text>
+<line x1="198.8" y1="195" x2="198.8" y2="229" stroke="#bbbbbb"/>
+<text x="16.0" y="190" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 4 streams, closed loop</text>
+<text x="190.8" y="208" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M198.8 197H378.0Q382.0 197 382.0 201.0V207.0Q382.0 211 378.0 211H198.8Z" fill="#257de0"/><title>CUDA: 4 streams, closed loop, Tokens per second: Sharplight 183</title></g>
+<text x="387.0" y="208" font-size="11" font-weight="700" fill="#191919">183<tspan dx="8" font-weight="700" fill="#191919">1.07×</tspan></text>
+<text x="190.8" y="224" text-anchor="end" fill="#191919">llama-server, --cache-ram 0</text>
+<g><path d="M198.8 213H366.0Q370.0 213 370.0 217.0V223.0Q370.0 227 366.0 227H198.8Z" fill="#f47230"/><title>CUDA: 4 streams, closed loop, Tokens per second: llama-server, --cache-ram 0 171</title></g>
+<text x="375.0" y="224" font-size="11" font-weight="400" fill="#191919">171</text>
+<line x1="198.8" y1="257" x2="198.8" y2="291" stroke="#bbbbbb"/>
+<text x="16.0" y="252" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 16 streams, closed loop</text>
+<text x="190.8" y="270" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M198.8 259H378.0Q382.0 259 382.0 263.0V269.0Q382.0 273 378.0 273H198.8Z" fill="#257de0"/><title>CUDA: 16 streams, closed loop, Tokens per second: Sharplight 419</title></g>
+<text x="387.0" y="270" font-size="11" font-weight="700" fill="#191919">419<tspan dx="8" font-weight="700" fill="#191919">1.49×</tspan></text>
+<text x="190.8" y="286" text-anchor="end" fill="#191919">llama-server, --cache-ram 0</text>
+<g><path d="M198.8 275H317.7Q321.7 275 321.7 279.0V285.0Q321.7 289 317.7 289H198.8Z" fill="#f47230"/><title>CUDA: 16 streams, closed loop, Tokens per second: llama-server, --cache-ram 0 281</title></g>
+<text x="326.7" y="286" font-size="11" font-weight="400" fill="#191919">281</text>
+<line x1="198.8" y1="319" x2="198.8" y2="353" stroke="#bbbbbb"/>
+<text x="16.0" y="314" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 64 streams, closed loop</text>
+<text x="190.8" y="332" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M198.8 321H378.0Q382.0 321 382.0 325.0V331.0Q382.0 335 378.0 335H198.8Z" fill="#257de0"/><title>CUDA: 64 streams, closed loop, Tokens per second: Sharplight 587</title></g>
+<text x="387.0" y="332" font-size="11" font-weight="700" fill="#191919">587<tspan dx="8" font-weight="700" fill="#191919">1.72×</tspan></text>
+<text x="190.8" y="348" text-anchor="end" fill="#191919">llama-server, --cache-ram 0</text>
+<g><path d="M198.8 337H301.2Q305.2 337 305.2 341.0V347.0Q305.2 351 301.2 351H198.8Z" fill="#f47230"/><title>CUDA: 64 streams, closed loop, Tokens per second: llama-server, --cache-ram 0 341</title></g>
+<text x="310.2" y="348" font-size="11" font-weight="400" fill="#191919">341</text>
+<line x1="198.8" y1="381" x2="198.8" y2="415" stroke="#bbbbbb"/>
+<text x="16.0" y="376" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">Vulkan: 1 stream, closed loop</text>
+<text x="190.8" y="394" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M198.8 383H378.0Q382.0 383 382.0 387.0V393.0Q382.0 397 378.0 397H198.8Z" fill="#257de0"/><title>Vulkan: 1 stream, closed loop, Tokens per second: Sharplight 68.7</title></g>
+<text x="387.0" y="394" font-size="11" font-weight="700" fill="#191919">68.7<tspan dx="8" font-weight="700" fill="#191919">1.36×</tspan></text>
+<text x="190.8" y="410" text-anchor="end" fill="#191919">llama-server</text>
+<g><path d="M198.8 399H330.0Q334.0 399 334.0 403.0V409.0Q334.0 413 330.0 413H198.8Z" fill="#f47230"/><title>Vulkan: 1 stream, closed loop, Tokens per second: llama-server 50.7</title></g>
+<text x="339.0" y="410" font-size="11" font-weight="400" fill="#191919">50.7</text>
+<line x1="198.8" y1="443" x2="198.8" y2="477" stroke="#bbbbbb"/>
+<text x="16.0" y="438" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">Vulkan: 4 streams, closed loop</text>
+<text x="190.8" y="456" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M198.8 445H378.0Q382.0 445 382.0 449.0V455.0Q382.0 459 378.0 459H198.8Z" fill="#257de0"/><title>Vulkan: 4 streams, closed loop, Tokens per second: Sharplight 170</title></g>
+<text x="387.0" y="456" font-size="11" font-weight="700" fill="#191919">170<tspan dx="8" font-weight="700" fill="#191919">1.57×</tspan></text>
+<text x="190.8" y="472" text-anchor="end" fill="#191919">llama-server</text>
+<g><path d="M198.8 461H311.2Q315.2 461 315.2 465.0V471.0Q315.2 475 311.2 475H198.8Z" fill="#f47230"/><title>Vulkan: 4 streams, closed loop, Tokens per second: llama-server 108</title></g>
+<text x="320.2" y="472" font-size="11" font-weight="400" fill="#191919">108</text>
+<line x1="198.8" y1="505" x2="198.8" y2="539" stroke="#bbbbbb"/>
+<text x="16.0" y="500" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">Vulkan: 16 streams, closed loop</text>
+<text x="190.8" y="518" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M198.8 507H378.0Q382.0 507 382.0 511.0V517.0Q382.0 521 378.0 521H198.8Z" fill="#257de0"/><title>Vulkan: 16 streams, closed loop, Tokens per second: Sharplight 358</title></g>
+<text x="387.0" y="518" font-size="11" font-weight="700" fill="#191919">358<tspan dx="8" font-weight="700" fill="#191919">1.98×</tspan></text>
+<text x="190.8" y="534" text-anchor="end" fill="#191919">llama-server</text>
+<g><path d="M198.8 523H287.4Q291.4 523 291.4 527.0V533.0Q291.4 537 287.4 537H198.8Z" fill="#f47230"/><title>Vulkan: 16 streams, closed loop, Tokens per second: llama-server 181</title></g>
+<text x="296.4" y="534" font-size="11" font-weight="400" fill="#191919">181</text>
+<line x1="198.8" y1="567" x2="198.8" y2="601" stroke="#bbbbbb"/>
+<text x="16.0" y="562" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">Vulkan: 64 streams, closed loop</text>
+<text x="190.8" y="580" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M198.8 569H378.0Q382.0 569 382.0 573.0V579.0Q382.0 583 378.0 583H198.8Z" fill="#257de0"/><title>Vulkan: 64 streams, closed loop, Tokens per second: Sharplight 486</title></g>
+<text x="387.0" y="580" font-size="11" font-weight="700" fill="#191919">486<tspan dx="8" font-weight="700" fill="#191919">2.06×</tspan></text>
+<text x="190.8" y="596" text-anchor="end" fill="#191919">llama-server</text>
+<g><path d="M198.8 585H283.8Q287.8 585 287.8 589.0V595.0Q287.8 599 283.8 599H198.8Z" fill="#f47230"/><title>Vulkan: 64 streams, closed loop, Tokens per second: llama-server 236</title></g>
+<text x="292.8" y="596" font-size="11" font-weight="400" fill="#191919">236</text>
+<line x1="198.8" y1="629" x2="198.8" y2="663" stroke="#bbbbbb"/>
+<text x="16.0" y="624" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 16 streams, 8K-token prompts</text>
+<text x="190.8" y="642" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M198.8 631H378.0Q382.0 631 382.0 635.0V641.0Q382.0 645 378.0 645H198.8Z" fill="#257de0"/><title>CUDA: 16 streams, 8K-token prompts, Tokens per second: Sharplight 89.1</title></g>
+<text x="387.0" y="642" font-size="11" font-weight="700" fill="#191919">89.1<tspan dx="8" font-weight="700" fill="#191919">1.18×</tspan></text>
+<text x="190.8" y="658" text-anchor="end" fill="#191919">llama-server, --cache-ram 0</text>
+<g><path d="M198.8 647H350.0Q354.0 647 354.0 651.0V657.0Q354.0 661 350.0 661H198.8Z" fill="#f47230"/><title>CUDA: 16 streams, 8K-token prompts, Tokens per second: llama-server, --cache-ram 0 75.5</title></g>
+<text x="359.0" y="658" font-size="11" font-weight="400" fill="#191919">75.5</text>
+<line x1="198.8" y1="691" x2="198.8" y2="725" stroke="#bbbbbb"/>
+<text x="16.0" y="686" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">Vulkan: 16 streams, 8K-token prompts</text>
+<text x="190.8" y="704" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M198.8 693H378.0Q382.0 693 382.0 697.0V703.0Q382.0 707 378.0 707H198.8Z" fill="#257de0"/><title>Vulkan: 16 streams, 8K-token prompts, Tokens per second: Sharplight 82.8</title></g>
+<text x="387.0" y="704" font-size="11" font-weight="700" fill="#191919">82.8<tspan dx="8" font-weight="700" fill="#191919">1.39×</tspan></text>
+<text x="190.8" y="720" text-anchor="end" fill="#191919">llama-server</text>
+<g><path d="M198.8 709H326.4Q330.4 709 330.4 713.0V719.0Q330.4 723 326.4 723H198.8Z" fill="#f47230"/><title>Vulkan: 16 streams, 8K-token prompts, Tokens per second: llama-server 59.5</title></g>
+<text x="335.4" y="720" font-size="11" font-weight="400" fill="#191919">59.5</text>
+<text x="510.0" y="102" font-size="13" font-weight="700" fill="#191919">First token, p50 (ms)<tspan font-size="11" font-weight="400" fill="#666666">  shorter bar = better</tspan></text>
+<line x1="692.8" y1="133" x2="692.8" y2="167" stroke="#bbbbbb"/>
+<text x="510.0" y="128" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 1 stream, closed loop</text>
+<text x="684.8" y="146" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M692.8 135H816.4Q820.4 135 820.4 139.0V145.0Q820.4 149 816.4 149H692.8Z" fill="#257de0"/><title>CUDA: 1 stream, closed loop, First token, p50 (ms): Sharplight 278</title></g>
+<text x="825.4" y="146" font-size="11" font-weight="700" fill="#191919">278<tspan dx="8" font-weight="700" fill="#191919">1.44×</tspan></text>
+<text x="684.8" y="162" text-anchor="end" fill="#191919">llama-server, --cache-ram 0</text>
+<g><path d="M692.8 151H872.0Q876.0 151 876.0 155.0V161.0Q876.0 165 872.0 165H692.8Z" fill="#f47230"/><title>CUDA: 1 stream, closed loop, First token, p50 (ms): llama-server, --cache-ram 0 399</title></g>
+<text x="881.0" y="162" font-size="11" font-weight="400" fill="#191919">399</text>
+<line x1="692.8" y1="195" x2="692.8" y2="229" stroke="#bbbbbb"/>
+<text x="510.0" y="190" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 4 streams, closed loop</text>
+<text x="684.8" y="208" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M692.8 197H787.2Q791.2 197 791.2 201.0V207.0Q791.2 211 787.2 211H692.8Z" fill="#257de0"/><title>CUDA: 4 streams, closed loop, First token, p50 (ms): Sharplight 865</title></g>
+<text x="796.2" y="208" font-size="11" font-weight="700" fill="#191919">865<tspan dx="8" font-weight="700" fill="#191919">1.86×</tspan></text>
+<text x="684.8" y="224" text-anchor="end" fill="#191919">llama-server, --cache-ram 0</text>
+<g><path d="M692.8 213H872.0Q876.0 213 876.0 217.0V223.0Q876.0 227 872.0 227H692.8Z" fill="#f47230"/><title>CUDA: 4 streams, closed loop, First token, p50 (ms): llama-server, --cache-ram 0 1,611</title></g>
+<text x="881.0" y="224" font-size="11" font-weight="400" fill="#191919">1,611</text>
+<line x1="692.8" y1="257" x2="692.8" y2="291" stroke="#bbbbbb"/>
+<text x="510.0" y="252" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 16 streams, closed loop</text>
+<text x="684.8" y="270" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M692.8 259H750.9Q754.9 259 754.9 263.0V269.0Q754.9 273 750.9 273H692.8Z" fill="#257de0"/><title>CUDA: 16 streams, closed loop, First token, p50 (ms): Sharplight 1,126</title></g>
+<text x="759.9" y="270" font-size="11" font-weight="700" fill="#191919">1,126<tspan dx="8" font-weight="700" fill="#191919">2.95×</tspan></text>
+<text x="684.8" y="286" text-anchor="end" fill="#191919">llama-server, --cache-ram 0</text>
+<g><path d="M692.8 275H872.0Q876.0 275 876.0 279.0V285.0Q876.0 289 872.0 289H692.8Z" fill="#f47230"/><title>CUDA: 16 streams, closed loop, First token, p50 (ms): llama-server, --cache-ram 0 3,321</title></g>
+<text x="881.0" y="286" font-size="11" font-weight="400" fill="#191919">3,321</text>
+<line x1="692.8" y1="319" x2="692.8" y2="353" stroke="#bbbbbb"/>
+<text x="510.0" y="314" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 64 streams, closed loop</text>
+<text x="684.8" y="332" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M692.8 321H765.0Q769.0 321 769.0 325.0V331.0Q769.0 335 765.0 335H692.8Z" fill="#257de0"/><title>CUDA: 64 streams, closed loop, First token, p50 (ms): Sharplight 1,603</title></g>
+<text x="774.0" y="332" font-size="11" font-weight="700" fill="#191919">1,603<tspan dx="8" font-weight="700" fill="#191919">2.41×</tspan></text>
+<text x="684.8" y="348" text-anchor="end" fill="#191919">llama-server, --cache-ram 0</text>
+<g><path d="M692.8 337H872.0Q876.0 337 876.0 341.0V347.0Q876.0 351 872.0 351H692.8Z" fill="#f47230"/><title>CUDA: 64 streams, closed loop, First token, p50 (ms): llama-server, --cache-ram 0 3,856</title></g>
+<text x="881.0" y="348" font-size="11" font-weight="400" fill="#191919">3,856</text>
+<line x1="692.8" y1="381" x2="692.8" y2="415" stroke="#bbbbbb"/>
+<text x="510.0" y="376" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 1 stream, random arrivals</text>
+<text x="684.8" y="394" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M692.8 383H839.8Q843.8 383 843.8 387.0V393.0Q843.8 397 839.8 397H692.8Z" fill="#257de0"/><title>CUDA: 1 stream, random arrivals, First token, p50 (ms): Sharplight 3,698</title></g>
+<text x="848.8" y="394" font-size="11" font-weight="700" fill="#191919">3,698<tspan dx="8" font-weight="700" fill="#191919">1.21×</tspan></text>
+<text x="684.8" y="410" text-anchor="end" fill="#191919">llama-server, --cache-ram 0</text>
+<g><path d="M692.8 399H872.0Q876.0 399 876.0 403.0V409.0Q876.0 413 872.0 413H692.8Z" fill="#f47230"/><title>CUDA: 1 stream, random arrivals, First token, p50 (ms): llama-server, --cache-ram 0 4,488</title></g>
+<text x="881.0" y="410" font-size="11" font-weight="400" fill="#191919">4,488</text>
+<line x1="692.8" y1="443" x2="692.8" y2="477" stroke="#bbbbbb"/>
+<text x="510.0" y="438" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 4 streams, random arrivals</text>
+<text x="684.8" y="456" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M692.8 445H786.6Q790.6 445 790.6 449.0V455.0Q790.6 459 786.6 459H692.8Z" fill="#257de0"/><title>CUDA: 4 streams, random arrivals, First token, p50 (ms): Sharplight 278</title></g>
+<text x="795.6" y="456" font-size="11" font-weight="700" fill="#191919">278<tspan dx="8" font-weight="700" fill="#191919">1.87×</tspan></text>
+<text x="684.8" y="472" text-anchor="end" fill="#191919">llama-server, --cache-ram 0</text>
+<g><path d="M692.8 461H872.0Q876.0 461 876.0 465.0V471.0Q876.0 475 872.0 475H692.8Z" fill="#f47230"/><title>CUDA: 4 streams, random arrivals, First token, p50 (ms): llama-server, --cache-ram 0 521</title></g>
+<text x="881.0" y="472" font-size="11" font-weight="400" fill="#191919">521</text>
+<line x1="692.8" y1="505" x2="692.8" y2="539" stroke="#bbbbbb"/>
+<text x="510.0" y="500" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 16 streams, random arrivals</text>
+<text x="684.8" y="518" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M692.8 507H766.8Q770.8 507 770.8 511.0V517.0Q770.8 521 766.8 521H692.8Z" fill="#257de0"/><title>CUDA: 16 streams, random arrivals, First token, p50 (ms): Sharplight 289</title></g>
+<text x="775.8" y="518" font-size="11" font-weight="700" fill="#191919">289<tspan dx="8" font-weight="700" fill="#191919">2.35×</tspan></text>
+<text x="684.8" y="534" text-anchor="end" fill="#191919">llama-server, --cache-ram 0</text>
+<g><path d="M692.8 523H872.0Q876.0 523 876.0 527.0V533.0Q876.0 537 872.0 537H692.8Z" fill="#f47230"/><title>CUDA: 16 streams, random arrivals, First token, p50 (ms): llama-server, --cache-ram 0 679</title></g>
+<text x="881.0" y="534" font-size="11" font-weight="400" fill="#191919">679</text>
+<line x1="692.8" y1="567" x2="692.8" y2="601" stroke="#bbbbbb"/>
+<text x="510.0" y="562" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 64 streams, random arrivals</text>
+<text x="684.8" y="580" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M692.8 569H775.3Q779.3 569 779.3 573.0V579.0Q779.3 583 775.3 583H692.8Z" fill="#257de0"/><title>CUDA: 64 streams, random arrivals, First token, p50 (ms): Sharplight 305</title></g>
+<text x="784.3" y="580" font-size="11" font-weight="700" fill="#191919">305<tspan dx="8" font-weight="700" fill="#191919">2.12×</tspan></text>
+<text x="684.8" y="596" text-anchor="end" fill="#191919">llama-server, --cache-ram 0</text>
+<g><path d="M692.8 585H872.0Q876.0 585 876.0 589.0V595.0Q876.0 599 872.0 599H692.8Z" fill="#f47230"/><title>CUDA: 64 streams, random arrivals, First token, p50 (ms): llama-server, --cache-ram 0 646</title></g>
+<text x="881.0" y="596" font-size="11" font-weight="400" fill="#191919">646</text>
+<line x1="692.8" y1="629" x2="692.8" y2="663" stroke="#bbbbbb"/>
+<text x="510.0" y="624" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">Vulkan: 1 stream, closed loop</text>
+<text x="684.8" y="642" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M692.8 631H785.8Q789.8 631 789.8 635.0V641.0Q789.8 645 785.8 645H692.8Z" fill="#257de0"/><title>Vulkan: 1 stream, closed loop, First token, p50 (ms): Sharplight 342</title></g>
+<text x="794.8" y="642" font-size="11" font-weight="700" fill="#191919">342<tspan dx="8" font-weight="700" fill="#191919">1.89×</tspan></text>
+<text x="684.8" y="658" text-anchor="end" fill="#191919">llama-server</text>
+<g><path d="M692.8 647H872.0Q876.0 647 876.0 651.0V657.0Q876.0 661 872.0 661H692.8Z" fill="#f47230"/><title>Vulkan: 1 stream, closed loop, First token, p50 (ms): llama-server 646</title></g>
+<text x="881.0" y="658" font-size="11" font-weight="400" fill="#191919">646</text>
+<line x1="692.8" y1="691" x2="692.8" y2="725" stroke="#bbbbbb"/>
+<text x="510.0" y="686" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">Vulkan: 4 streams, closed loop</text>
+<text x="684.8" y="704" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M692.8 693H762.5Q766.5 693 766.5 697.0V703.0Q766.5 707 762.5 707H692.8Z" fill="#257de0"/><title>Vulkan: 4 streams, closed loop, First token, p50 (ms): Sharplight 1,014</title></g>
+<text x="771.5" y="704" font-size="11" font-weight="700" fill="#191919">1,014<tspan dx="8" font-weight="700" fill="#191919">2.49×</tspan></text>
+<text x="684.8" y="720" text-anchor="end" fill="#191919">llama-server</text>
+<g><path d="M692.8 709H872.0Q876.0 709 876.0 713.0V719.0Q876.0 723 872.0 723H692.8Z" fill="#f47230"/><title>Vulkan: 4 streams, closed loop, First token, p50 (ms): llama-server 2,521</title></g>
+<text x="881.0" y="720" font-size="11" font-weight="400" fill="#191919">2,521</text>
+<line x1="692.8" y1="753" x2="692.8" y2="787" stroke="#bbbbbb"/>
+<text x="510.0" y="748" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">Vulkan: 16 streams, closed loop</text>
+<text x="684.8" y="766" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M692.8 755H744.7Q748.7 755 748.7 759.0V765.0Q748.7 769 744.7 769H692.8Z" fill="#257de0"/><title>Vulkan: 16 streams, closed loop, First token, p50 (ms): Sharplight 1,190</title></g>
+<text x="753.7" y="766" font-size="11" font-weight="700" fill="#191919">1,190<tspan dx="8" font-weight="700" fill="#191919">3.28×</tspan></text>
+<text x="684.8" y="782" text-anchor="end" fill="#191919">llama-server</text>
+<g><path d="M692.8 771H872.0Q876.0 771 876.0 775.0V781.0Q876.0 785 872.0 785H692.8Z" fill="#f47230"/><title>Vulkan: 16 streams, closed loop, First token, p50 (ms): llama-server 3,903</title></g>
+<text x="881.0" y="782" font-size="11" font-weight="400" fill="#191919">3,903</text>
+<line x1="692.8" y1="815" x2="692.8" y2="849" stroke="#bbbbbb"/>
+<text x="510.0" y="810" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">Vulkan: 64 streams, closed loop</text>
+<text x="684.8" y="828" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M692.8 817H754.2Q758.2 817 758.2 821.0V827.0Q758.2 831 754.2 831H692.8Z" fill="#257de0"/><title>Vulkan: 64 streams, closed loop, First token, p50 (ms): Sharplight 1,948</title></g>
+<text x="763.2" y="828" font-size="11" font-weight="700" fill="#191919">1,948<tspan dx="8" font-weight="700" fill="#191919">2.80×</tspan></text>
+<text x="684.8" y="844" text-anchor="end" fill="#191919">llama-server</text>
+<g><path d="M692.8 833H872.0Q876.0 833 876.0 837.0V843.0Q876.0 847 872.0 847H692.8Z" fill="#f47230"/><title>Vulkan: 64 streams, closed loop, First token, p50 (ms): llama-server 5,457</title></g>
+<text x="881.0" y="844" font-size="11" font-weight="400" fill="#191919">5,457</text>
+<line x1="692.8" y1="877" x2="692.8" y2="911" stroke="#bbbbbb"/>
+<text x="510.0" y="872" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">Vulkan: 1 stream, random arrivals</text>
+<text x="684.8" y="890" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M692.8 879H863.2Q867.2 879 867.2 883.0V889.0Q867.2 893 863.2 893H692.8Z" fill="#257de0"/><title>Vulkan: 1 stream, random arrivals, First token, p50 (ms): Sharplight 4,162</title></g>
+<text x="872.2" y="890" font-size="11" font-weight="700" fill="#191919">4,162<tspan dx="8" font-weight="400" fill="#666666">1.05×</tspan></text>
+<text x="684.8" y="906" text-anchor="end" fill="#191919">llama-server</text>
+<g><path d="M692.8 895H872.0Q876.0 895 876.0 899.0V905.0Q876.0 909 872.0 909H692.8Z" fill="#f47230"/><title>Vulkan: 1 stream, random arrivals, First token, p50 (ms): llama-server 4,373</title></g>
+<text x="881.0" y="906" font-size="11" font-weight="400" fill="#191919">4,373</text>
+<line x1="692.8" y1="939" x2="692.8" y2="973" stroke="#bbbbbb"/>
+<text x="510.0" y="934" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">Vulkan: 4 streams, random arrivals</text>
+<text x="684.8" y="952" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M692.8 941H773.6Q777.6 941 777.6 945.0V951.0Q777.6 955 773.6 955H692.8Z" fill="#257de0"/><title>Vulkan: 4 streams, random arrivals, First token, p50 (ms): Sharplight 341</title></g>
+<text x="782.6" y="952" font-size="11" font-weight="700" fill="#191919">341<tspan dx="8" font-weight="700" fill="#191919">2.16×</tspan></text>
+<text x="684.8" y="968" text-anchor="end" fill="#191919">llama-server</text>
+<g><path d="M692.8 957H872.0Q876.0 957 876.0 961.0V967.0Q876.0 971 872.0 971H692.8Z" fill="#f47230"/><title>Vulkan: 4 streams, random arrivals, First token, p50 (ms): llama-server 737</title></g>
+<text x="881.0" y="968" font-size="11" font-weight="400" fill="#191919">737</text>
+<line x1="692.8" y1="1001" x2="692.8" y2="1035" stroke="#bbbbbb"/>
+<text x="510.0" y="996" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">Vulkan: 16 streams, random arrivals</text>
+<text x="684.8" y="1014" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M692.8 1003H762.2Q766.2 1003 766.2 1007.0V1013.0Q766.2 1017 762.2 1017H692.8Z" fill="#257de0"/><title>Vulkan: 16 streams, random arrivals, First token, p50 (ms): Sharplight 375</title></g>
+<text x="771.2" y="1014" font-size="11" font-weight="700" fill="#191919">375<tspan dx="8" font-weight="700" fill="#191919">2.50×</tspan></text>
+<text x="684.8" y="1030" text-anchor="end" fill="#191919">llama-server</text>
+<g><path d="M692.8 1019H872.0Q876.0 1019 876.0 1023.0V1029.0Q876.0 1033 872.0 1033H692.8Z" fill="#f47230"/><title>Vulkan: 16 streams, random arrivals, First token, p50 (ms): llama-server 936</title></g>
+<text x="881.0" y="1030" font-size="11" font-weight="400" fill="#191919">936</text>
+<line x1="692.8" y1="1063" x2="692.8" y2="1097" stroke="#bbbbbb"/>
+<text x="510.0" y="1058" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">Vulkan: 64 streams, random arrivals</text>
+<text x="684.8" y="1076" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M692.8 1065H748.7Q752.7 1065 752.7 1069.0V1075.0Q752.7 1079 748.7 1079H692.8Z" fill="#257de0"/><title>Vulkan: 64 streams, random arrivals, First token, p50 (ms): Sharplight 359</title></g>
+<text x="757.7" y="1076" font-size="11" font-weight="700" fill="#191919">359<tspan dx="8" font-weight="700" fill="#191919">3.06×</tspan></text>
+<text x="684.8" y="1092" text-anchor="end" fill="#191919">llama-server</text>
+<g><path d="M692.8 1081H872.0Q876.0 1081 876.0 1085.0V1091.0Q876.0 1095 872.0 1095H692.8Z" fill="#f47230"/><title>Vulkan: 64 streams, random arrivals, First token, p50 (ms): llama-server 1,098</title></g>
+<text x="881.0" y="1092" font-size="11" font-weight="400" fill="#191919">1,098</text>
+<line x1="692.8" y1="1125" x2="692.8" y2="1159" stroke="#bbbbbb"/>
+<text x="510.0" y="1120" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 16 streams, 8K-token prompts</text>
+<text x="684.8" y="1138" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M692.8 1127H783.4Q787.4 1127 787.4 1131.0V1137.0Q787.4 1141 783.4 1141H692.8Z" fill="#257de0"/><title>CUDA: 16 streams, 8K-token prompts, First token, p50 (ms): Sharplight 3,390</title></g>
+<text x="792.4" y="1138" font-size="11" font-weight="700" fill="#191919">3,390<tspan dx="8" font-weight="700" fill="#191919">1.94×</tspan></text>
+<text x="684.8" y="1154" text-anchor="end" fill="#191919">llama-server, --cache-ram 0</text>
+<g><path d="M692.8 1143H872.0Q876.0 1143 876.0 1147.0V1153.0Q876.0 1157 872.0 1157H692.8Z" fill="#f47230"/><title>CUDA: 16 streams, 8K-token prompts, First token, p50 (ms): llama-server, --cache-ram 0 6,568</title></g>
+<text x="881.0" y="1154" font-size="11" font-weight="400" fill="#191919">6,568</text>
+<line x1="692.8" y1="1187" x2="692.8" y2="1221" stroke="#bbbbbb"/>
+<text x="510.0" y="1182" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">Vulkan: 16 streams, 8K-token prompts</text>
+<text x="684.8" y="1200" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M692.8 1189H762.0Q766.0 1189 766.0 1193.0V1199.0Q766.0 1203 762.0 1203H692.8Z" fill="#257de0"/><title>Vulkan: 16 streams, 8K-token prompts, First token, p50 (ms): Sharplight 3,421</title></g>
+<text x="771.0" y="1200" font-size="11" font-weight="700" fill="#191919">3,421<tspan dx="8" font-weight="700" fill="#191919">2.50×</tspan></text>
+<text x="684.8" y="1216" text-anchor="end" fill="#191919">llama-server</text>
+<g><path d="M692.8 1205H872.0Q876.0 1205 876.0 1209.0V1215.0Q876.0 1219 872.0 1219H692.8Z" fill="#f47230"/><title>Vulkan: 16 streams, 8K-token prompts, First token, p50 (ms): llama-server 8,560</title></g>
+<text x="881.0" y="1216" font-size="11" font-weight="400" fill="#191919">8,560</text>
+<text x="16.0" y="1256" font-size="13" font-weight="700" fill="#191919">Longest pause, p99 (ms)<tspan font-size="11" font-weight="400" fill="#666666">  shorter bar = better</tspan></text>
+<line x1="198.8" y1="1287" x2="198.8" y2="1321" stroke="#bbbbbb"/>
+<text x="16.0" y="1282" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 1 stream, closed loop</text>
+<text x="190.8" y="1300" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M198.8 1289H352.3Q356.3 1289 356.3 1293.0V1299.0Q356.3 1303 352.3 1303H198.8Z" fill="#257de0"/><title>CUDA: 1 stream, closed loop, Longest pause, p99 (ms): Sharplight 13.5</title></g>
+<text x="361.3" y="1300" font-size="11" font-weight="700" fill="#191919">13.5<tspan dx="8" font-weight="700" fill="#191919">1.16×</tspan></text>
+<text x="190.8" y="1316" text-anchor="end" fill="#191919">llama-server</text>
+<g><path d="M198.8 1305H378.0Q382.0 1305 382.0 1309.0V1315.0Q382.0 1319 378.0 1319H198.8Z" fill="#f47230"/><title>CUDA: 1 stream, closed loop, Longest pause, p99 (ms): llama-server 15.7</title></g>
+<text x="387.0" y="1316" font-size="11" font-weight="400" fill="#191919">15.7</text>
+<line x1="198.8" y1="1349" x2="198.8" y2="1383" stroke="#bbbbbb"/>
+<text x="16.0" y="1344" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 4 streams, closed loop</text>
+<text x="190.8" y="1362" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M198.8 1351H378.0Q382.0 1351 382.0 1355.0V1361.0Q382.0 1365 378.0 1365H198.8Z" fill="#257de0"/><title>CUDA: 4 streams, closed loop, Longest pause, p99 (ms): Sharplight 18.1</title></g>
+<text x="387.0" y="1362" font-size="11" font-weight="700" fill="#191919">18.1<tspan dx="8" font-weight="400" fill="#666666">0.96×</tspan></text>
+<text x="190.8" y="1378" text-anchor="end" fill="#191919">llama-server</text>
+<g><path d="M198.8 1367H370.9Q374.9 1367 374.9 1371.0V1377.0Q374.9 1381 370.9 1381H198.8Z" fill="#f47230"/><title>CUDA: 4 streams, closed loop, Longest pause, p99 (ms): llama-server 17.4</title></g>
+<text x="379.9" y="1378" font-size="11" font-weight="400" fill="#191919">17.4</text>
+<line x1="198.8" y1="1411" x2="198.8" y2="1445" stroke="#bbbbbb"/>
+<text x="16.0" y="1406" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 16 streams, closed loop</text>
+<text x="190.8" y="1424" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M198.8 1413H262.9Q266.9 1413 266.9 1417.0V1423.0Q266.9 1427 262.9 1427H198.8Z" fill="#257de0"/><title>CUDA: 16 streams, closed loop, Longest pause, p99 (ms): Sharplight 277</title></g>
+<text x="271.9" y="1424" font-size="11" font-weight="700" fill="#191919">277<tspan dx="8" font-weight="700" fill="#191919">2.69×</tspan></text>
+<text x="190.8" y="1440" text-anchor="end" fill="#191919">llama-server, --cache-ram 0</text>
+<g><path d="M198.8 1429H378.0Q382.0 1429 382.0 1433.0V1439.0Q382.0 1443 378.0 1443H198.8Z" fill="#f47230"/><title>CUDA: 16 streams, closed loop, Longest pause, p99 (ms): llama-server, --cache-ram 0 745</title></g>
+<text x="387.0" y="1440" font-size="11" font-weight="400" fill="#191919">745</text>
+<line x1="198.8" y1="1473" x2="198.8" y2="1507" stroke="#bbbbbb"/>
+<text x="16.0" y="1468" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 64 streams, closed loop</text>
+<text x="190.8" y="1486" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M198.8 1475H292.1Q296.1 1475 296.1 1479.0V1485.0Q296.1 1489 292.1 1489H198.8Z" fill="#257de0"/><title>CUDA: 64 streams, closed loop, Longest pause, p99 (ms): Sharplight 540</title></g>
+<text x="301.1" y="1486" font-size="11" font-weight="700" fill="#191919">540<tspan dx="8" font-weight="700" fill="#191919">1.88×</tspan></text>
+<text x="190.8" y="1502" text-anchor="end" fill="#191919">llama-server, --cache-ram 0</text>
+<g><path d="M198.8 1491H378.0Q382.0 1491 382.0 1495.0V1501.0Q382.0 1505 378.0 1505H198.8Z" fill="#f47230"/><title>CUDA: 64 streams, closed loop, Longest pause, p99 (ms): llama-server, --cache-ram 0 1,017</title></g>
+<text x="387.0" y="1502" font-size="11" font-weight="400" fill="#191919">1,017</text>
+<line x1="198.8" y1="1535" x2="198.8" y2="1569" stroke="#bbbbbb"/>
+<text x="16.0" y="1530" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 1 stream, random arrivals</text>
+<text x="190.8" y="1548" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M198.8 1537H354.8Q358.8 1537 358.8 1541.0V1547.0Q358.8 1551 354.8 1551H198.8Z" fill="#257de0"/><title>CUDA: 1 stream, random arrivals, Longest pause, p99 (ms): Sharplight 13.8</title></g>
+<text x="363.8" y="1548" font-size="11" font-weight="700" fill="#191919">13.8<tspan dx="8" font-weight="700" fill="#191919">1.14×</tspan></text>
+<text x="190.8" y="1564" text-anchor="end" fill="#191919">llama-server</text>
+<g><path d="M198.8 1553H378.0Q382.0 1553 382.0 1557.0V1563.0Q382.0 1567 378.0 1567H198.8Z" fill="#f47230"/><title>CUDA: 1 stream, random arrivals, Longest pause, p99 (ms): llama-server 15.8</title></g>
+<text x="387.0" y="1564" font-size="11" font-weight="400" fill="#191919">15.8</text>
+<line x1="198.8" y1="1597" x2="198.8" y2="1631" stroke="#bbbbbb"/>
+<text x="16.0" y="1592" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">Vulkan: 1 stream, closed loop</text>
+<text x="190.8" y="1610" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M198.8 1599H294.3Q298.3 1599 298.3 1603.0V1609.0Q298.3 1613 294.3 1613H198.8Z" fill="#257de0"/><title>Vulkan: 1 stream, closed loop, Longest pause, p99 (ms): Sharplight 15.1</title></g>
+<text x="303.3" y="1610" font-size="11" font-weight="700" fill="#191919">15.1<tspan dx="8" font-weight="700" fill="#191919">1.84×</tspan></text>
+<text x="190.8" y="1626" text-anchor="end" fill="#191919">llama-server</text>
+<g><path d="M198.8 1615H378.0Q382.0 1615 382.0 1619.0V1625.0Q382.0 1629 378.0 1629H198.8Z" fill="#f47230"/><title>Vulkan: 1 stream, closed loop, Longest pause, p99 (ms): llama-server 27.8</title></g>
+<text x="387.0" y="1626" font-size="11" font-weight="400" fill="#191919">27.8</text>
+<line x1="198.8" y1="1659" x2="198.8" y2="1693" stroke="#bbbbbb"/>
+<text x="16.0" y="1654" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">Vulkan: 4 streams, closed loop</text>
+<text x="190.8" y="1672" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M198.8 1661H297.7Q301.7 1661 301.7 1665.0V1671.0Q301.7 1675 297.7 1675H198.8Z" fill="#257de0"/><title>Vulkan: 4 streams, closed loop, Longest pause, p99 (ms): Sharplight 21.0</title></g>
+<text x="306.7" y="1672" font-size="11" font-weight="700" fill="#191919">21.0<tspan dx="8" font-weight="700" fill="#191919">1.78×</tspan></text>
+<text x="190.8" y="1688" text-anchor="end" fill="#191919">llama-server</text>
+<g><path d="M198.8 1677H378.0Q382.0 1677 382.0 1681.0V1687.0Q382.0 1691 378.0 1691H198.8Z" fill="#f47230"/><title>Vulkan: 4 streams, closed loop, Longest pause, p99 (ms): llama-server 37.4</title></g>
+<text x="387.0" y="1688" font-size="11" font-weight="400" fill="#191919">37.4</text>
+<line x1="198.8" y1="1721" x2="198.8" y2="1755" stroke="#bbbbbb"/>
+<text x="16.0" y="1716" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">Vulkan: 16 streams, closed loop</text>
+<text x="190.8" y="1734" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M198.8 1723H253.2Q257.2 1723 257.2 1727.0V1733.0Q257.2 1737 253.2 1737H198.8Z" fill="#257de0"/><title>Vulkan: 16 streams, closed loop, Longest pause, p99 (ms): Sharplight 334</title></g>
+<text x="262.2" y="1734" font-size="11" font-weight="700" fill="#191919">334<tspan dx="8" font-weight="700" fill="#191919">3.13×</tspan></text>
+<text x="190.8" y="1750" text-anchor="end" fill="#191919">llama-server</text>
+<g><path d="M198.8 1739H378.0Q382.0 1739 382.0 1743.0V1749.0Q382.0 1753 378.0 1753H198.8Z" fill="#f47230"/><title>Vulkan: 16 streams, closed loop, Longest pause, p99 (ms): llama-server 1,047</title></g>
+<text x="387.0" y="1750" font-size="11" font-weight="400" fill="#191919">1,047</text>
+<line x1="198.8" y1="1783" x2="198.8" y2="1817" stroke="#bbbbbb"/>
+<text x="16.0" y="1778" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">Vulkan: 64 streams, closed loop</text>
+<text x="190.8" y="1796" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M198.8 1785H272.4Q276.4 1785 276.4 1789.0V1795.0Q276.4 1799 272.4 1799H198.8Z" fill="#257de0"/><title>Vulkan: 64 streams, closed loop, Longest pause, p99 (ms): Sharplight 653</title></g>
+<text x="281.4" y="1796" font-size="11" font-weight="700" fill="#191919">653<tspan dx="8" font-weight="700" fill="#191919">2.36×</tspan></text>
+<text x="190.8" y="1812" text-anchor="end" fill="#191919">llama-server</text>
+<g><path d="M198.8 1801H378.0Q382.0 1801 382.0 1805.0V1811.0Q382.0 1815 378.0 1815H198.8Z" fill="#f47230"/><title>Vulkan: 64 streams, closed loop, Longest pause, p99 (ms): llama-server 1,542</title></g>
+<text x="387.0" y="1812" font-size="11" font-weight="400" fill="#191919">1,542</text>
+<line x1="198.8" y1="1845" x2="198.8" y2="1879" stroke="#bbbbbb"/>
+<text x="16.0" y="1840" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">Vulkan: 1 stream, random arrivals</text>
+<text x="190.8" y="1858" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M198.8 1847H345.1Q349.1 1847 349.1 1851.0V1857.0Q349.1 1861 345.1 1861H198.8Z" fill="#257de0"/><title>Vulkan: 1 stream, random arrivals, Longest pause, p99 (ms): Sharplight 17.8</title></g>
+<text x="354.1" y="1858" font-size="11" font-weight="700" fill="#191919">17.8<tspan dx="8" font-weight="700" fill="#191919">1.22×</tspan></text>
+<text x="190.8" y="1874" text-anchor="end" fill="#191919">llama-server</text>
+<g><path d="M198.8 1863H378.0Q382.0 1863 382.0 1867.0V1873.0Q382.0 1877 378.0 1877H198.8Z" fill="#f47230"/><title>Vulkan: 1 stream, random arrivals, Longest pause, p99 (ms): llama-server 21.7</title></g>
+<text x="387.0" y="1874" font-size="11" font-weight="400" fill="#191919">21.7</text>
+<line x1="198.8" y1="1907" x2="198.8" y2="1941" stroke="#bbbbbb"/>
+<text x="16.0" y="1902" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">Vulkan: 4 streams, random arrivals</text>
+<text x="190.8" y="1920" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M198.8 1909H213.5Q217.5 1909 217.5 1913.0V1919.0Q217.5 1923 213.5 1923H198.8Z" fill="#257de0"/><title>Vulkan: 4 streams, random arrivals, Longest pause, p99 (ms): Sharplight 22.9</title></g>
+<text x="222.5" y="1920" font-size="11" font-weight="700" fill="#191919">22.9<tspan dx="8" font-weight="700" fill="#191919">9.78×</tspan></text>
+<text x="190.8" y="1936" text-anchor="end" fill="#191919">llama-server</text>
+<g><path d="M198.8 1925H378.0Q382.0 1925 382.0 1929.0V1935.0Q382.0 1939 378.0 1939H198.8Z" fill="#f47230"/><title>Vulkan: 4 streams, random arrivals, Longest pause, p99 (ms): llama-server 224</title></g>
+<text x="387.0" y="1936" font-size="11" font-weight="400" fill="#191919">224</text>
+<line x1="198.8" y1="1969" x2="198.8" y2="2003" stroke="#bbbbbb"/>
+<text x="16.0" y="1964" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">Vulkan: 16 streams, random arrivals</text>
+<text x="190.8" y="1982" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M198.8 1971H373.7Q377.7 1971 377.7 1975.0V1981.0Q377.7 1985 373.7 1985H198.8Z" fill="#257de0"/><title>Vulkan: 16 streams, random arrivals, Longest pause, p99 (ms): Sharplight 336</title></g>
+<text x="382.7" y="1982" font-size="11" font-weight="700" fill="#191919">336<tspan dx="8" font-weight="400" fill="#666666">1.02×</tspan></text>
+<text x="190.8" y="1998" text-anchor="end" fill="#191919">llama-server</text>
+<g><path d="M198.8 1987H378.0Q382.0 1987 382.0 1991.0V1997.0Q382.0 2001 378.0 2001H198.8Z" fill="#f47230"/><title>Vulkan: 16 streams, random arrivals, Longest pause, p99 (ms): llama-server 344</title></g>
+<text x="387.0" y="1998" font-size="11" font-weight="400" fill="#191919">344</text>
+<line x1="198.8" y1="2031" x2="198.8" y2="2065" stroke="#bbbbbb"/>
+<text x="16.0" y="2026" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">Vulkan: 64 streams, random arrivals</text>
+<text x="190.8" y="2044" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M198.8 2033H312.7Q316.7 2033 316.7 2037.0V2043.0Q316.7 2047 312.7 2047H198.8Z" fill="#257de0"/><title>Vulkan: 64 streams, random arrivals, Longest pause, p99 (ms): Sharplight 338</title></g>
+<text x="321.7" y="2044" font-size="11" font-weight="700" fill="#191919">338<tspan dx="8" font-weight="700" fill="#191919">1.55×</tspan></text>
+<text x="190.8" y="2060" text-anchor="end" fill="#191919">llama-server</text>
+<g><path d="M198.8 2049H378.0Q382.0 2049 382.0 2053.0V2059.0Q382.0 2063 378.0 2063H198.8Z" fill="#f47230"/><title>Vulkan: 64 streams, random arrivals, Longest pause, p99 (ms): llama-server 525</title></g>
+<text x="387.0" y="2060" font-size="11" font-weight="400" fill="#191919">525</text>
+<line x1="198.8" y1="2093" x2="198.8" y2="2127" stroke="#bbbbbb"/>
+<text x="16.0" y="2088" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 16 streams, 8K-token prompts</text>
+<text x="190.8" y="2106" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M198.8 2095H361.9Q365.9 2095 365.9 2099.0V2105.0Q365.9 2109 361.9 2109H198.8Z" fill="#257de0"/><title>CUDA: 16 streams, 8K-token prompts, Longest pause, p99 (ms): Sharplight 694</title></g>
+<text x="370.9" y="2106" font-size="11" font-weight="700" fill="#191919">694<tspan dx="8" font-weight="700" fill="#191919">1.10×</tspan></text>
+<text x="190.8" y="2122" text-anchor="end" fill="#191919">llama-server, --cache-ram 0</text>
+<g><path d="M198.8 2111H378.0Q382.0 2111 382.0 2115.0V2121.0Q382.0 2125 378.0 2125H198.8Z" fill="#f47230"/><title>CUDA: 16 streams, 8K-token prompts, Longest pause, p99 (ms): llama-server, --cache-ram 0 761</title></g>
+<text x="387.0" y="2122" font-size="11" font-weight="400" fill="#191919">761</text>
+<line x1="198.8" y1="2155" x2="198.8" y2="2189" stroke="#bbbbbb"/>
+<text x="16.0" y="2150" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">Vulkan: 16 streams, 8K-token prompts</text>
+<text x="190.8" y="2168" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M198.8 2157H306.9Q310.9 2157 310.9 2161.0V2167.0Q310.9 2171 306.9 2171H198.8Z" fill="#257de0"/><title>Vulkan: 16 streams, 8K-token prompts, Longest pause, p99 (ms): Sharplight 706</title></g>
+<text x="315.9" y="2168" font-size="11" font-weight="700" fill="#191919">706<tspan dx="8" font-weight="700" fill="#191919">1.63×</tspan></text>
+<text x="190.8" y="2184" text-anchor="end" fill="#191919">llama-server</text>
+<g><path d="M198.8 2173H378.0Q382.0 2173 382.0 2177.0V2183.0Q382.0 2187 378.0 2187H198.8Z" fill="#f47230"/><title>Vulkan: 16 streams, 8K-token prompts, Longest pause, p99 (ms): llama-server 1,154</title></g>
+<text x="387.0" y="2184" font-size="11" font-weight="400" fill="#191919">1,154</text>
+</svg>

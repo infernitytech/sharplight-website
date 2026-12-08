@@ -18,8 +18,8 @@
       {
        "title": "More ONNX models",
        "label": "More ONNX models",
-       "file": null,
-       "src": null,
+       "file": "onnx-models.svg",
+       "src": "/assets/benchmarks/onnx/onnx-models.svg",
        "id": "onnx-models",
        "phase": null,
        "summary": null,
@@ -37,7 +37,7 @@
            {
             "ours": "0.59",
             "other": "1.07",
-            "by": "ONNX Runtime TensorRT EP",
+            "by": "ORT TensorRT EP",
             "x": "1.81×",
             "cls": "ahead"
            }
@@ -49,7 +49,7 @@
            {
             "ours": "0.57",
             "other": "0.70",
-            "by": "ONNX Runtime TensorRT EP",
+            "by": "ORT TensorRT EP",
             "x": "1.23×",
             "cls": "ahead"
            }
@@ -61,7 +61,7 @@
            {
             "ours": "0.29",
             "other": "0.29",
-            "by": "ONNX Runtime TensorRT EP",
+            "by": "ORT TensorRT EP",
             "x": "1.00×",
             "cls": "level"
            }
@@ -73,7 +73,7 @@
            {
             "ours": "0.59",
             "other": "0.57",
-            "by": "ONNX Runtime TensorRT EP",
+            "by": "ORT TensorRT EP",
             "x": "0.97×",
             "cls": "level"
            }
@@ -85,7 +85,7 @@
            {
             "ours": "0.95",
             "other": "0.99",
-            "by": "ONNX Runtime TensorRT EP",
+            "by": "ORT TensorRT EP",
             "x": "1.04×",
             "cls": "level"
            }
@@ -97,7 +97,7 @@
            {
             "ours": "0.78",
             "other": "1.16",
-            "by": "ONNX Runtime TensorRT EP",
+            "by": "ORT TensorRT EP",
             "x": "1.49×",
             "cls": "ahead"
            }
@@ -109,7 +109,7 @@
            {
             "ours": "1.84",
             "other": "3.00",
-            "by": "ONNX Runtime TensorRT EP",
+            "by": "ORT TensorRT EP",
             "x": "1.63×",
             "cls": "ahead"
            }
@@ -121,7 +121,7 @@
            {
             "ours": "1.06",
             "other": "1.29",
-            "by": "ONNX Runtime TensorRT EP",
+            "by": "ORT TensorRT EP",
             "x": "1.22×",
             "cls": "ahead"
            }
@@ -133,7 +133,7 @@
            {
             "ours": "4.40",
             "other": "5.25",
-            "by": "ONNX Runtime TensorRT EP",
+            "by": "ORT TensorRT EP",
             "x": "1.19×",
             "cls": "ahead"
            }
@@ -145,7 +145,7 @@
            {
             "ours": "1.15",
             "other": "1.61",
-            "by": "ONNX Runtime TensorRT EP",
+            "by": "ORT TensorRT EP",
             "x": "1.40×",
             "cls": "ahead"
            }
@@ -157,7 +157,7 @@
            {
             "ours": "19.18",
             "other": "27.37",
-            "by": "ONNX Runtime TensorRT EP",
+            "by": "ORT TensorRT EP",
             "x": "1.43×",
             "cls": "ahead"
            }
@@ -169,7 +169,7 @@
            {
             "ours": "35.25",
             "other": "45.99",
-            "by": "ONNX Runtime TensorRT EP",
+            "by": "ORT TensorRT EP",
             "x": "1.30×",
             "cls": "ahead"
            }
@@ -181,7 +181,7 @@
            {
             "ours": "2.39",
             "other": "6.12",
-            "by": "ONNX Runtime CUDA EP",
+            "by": "ORT CUDA EP",
             "x": "2.56×",
             "cls": "ahead"
            }
@@ -193,7 +193,7 @@
            {
             "ours": "4.02",
             "other": "4.61",
-            "by": "ONNX Runtime CUDA EP",
+            "by": "ORT CUDA EP",
             "x": "1.15×",
             "cls": "ahead"
            }
@@ -205,7 +205,7 @@
            {
             "ours": "8.96",
             "other": "11.11",
-            "by": "ONNX Runtime CUDA EP",
+            "by": "ORT CUDA EP",
             "x": "1.24×",
             "cls": "ahead"
            }
@@ -217,7 +217,7 @@
            {
             "ours": "9.01",
             "other": "11.19",
-            "by": "ONNX Runtime CUDA EP",
+            "by": "ORT CUDA EP",
             "x": "1.24×",
             "cls": "ahead"
            }
@@ -232,8 +232,9 @@
        },
        "caption": null,
        "complete": false,
-       "width": null,
-       "height": null
+       "generated": true,
+       "width": 996,
+       "height": 626
       }
      ],
      "cells": {

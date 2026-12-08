@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Copy the benchmark charts and their numbers from the engine repository into the site (standard library only).
 
-    python3 scripts/sync-benchmarks.py [--engine ../sharplight] [--report llm=1392] [--report serving=1945] [--only serving] ...
+    python3 scripts/sync-benchmarks.py [--engine ../sharplight] [--report llm_bars=1444] [--report serving=1945] [--only serving] ...
 
-For every report key (default: llm=1392, llm_bars=1444, serving=1945, vit=1493, onnx=2439) it reads <engine>/docs/benchmarks/<issue>.md, the
+For every report key (default: llm_bars=1444, serving=1945, vit=1493, onnx=2439) it reads <engine>/docs/benchmarks/<issue>.md, the
 report written by the engine's bench scripts (bench/s1292/simple_report.py for the LLM matrix), and its chart folder
 <engine>/docs/benchmarks/<issue>/*.svg. It writes, relative to the website root:
 
@@ -25,10 +25,9 @@ import argparse, json, pathlib, re, shutil, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GITHUB = "https://github.com/infernitytech/sharplight"
-# llm: same-file line charts (the claim, tiles and same-file tallies + per-file tables);
-# llm_bars: the same numbers as bar charts (every chart on the site: benchmarks pages and the home page teaser).
-DEFAULT_REPORTS = {"llm": "1392", "llm_bars": "1444", "serving": "1945", "vit": "1493", "onnx": "2439"}
-# How a report's comparisons become grid cells (see the grid functions below). llm supplies only the claim and its tallies.
+# llm_bars: the engine's bar charts of the LLM matrix (benchmarks page and the home page teaser).
+DEFAULT_REPORTS = {"llm_bars": "1444", "serving": "1945", "vit": "1493", "onnx": "2439"}
+# How a report's comparisons become grid cells (see the grid functions below).
 GRIDS = {"llm_bars": "contexts", "serving": "serving", "vit": "batches", "onnx": "onnx"}
 BAND = 0.05  # the engine reports' band (bench/s1945/tally.py, "Below 0.95x of the fastest engine"): behind = 5 % or more worse
 PHASES = {"tg": "decode", "pp": "prefill"}
@@ -393,9 +392,6 @@ VIT_DEVICES = [  # (Sharplight row, row label, the other engines on that device)
     ("Sharplight Metal", "Metal (Apple M6)", ["ORT CoreML EP"]),
     ("Sharplight CPU (M6)", "CPU (Apple M6)", ["ORT CPU EP (M6)"]),
 ]
-VIT_NAMES = {"ORT CUDA EP": "ONNX Runtime CUDA EP", "ORT TensorRT EP": "ONNX Runtime TensorRT EP", "ORT CPU EP": "ONNX Runtime CPU EP",
-             "ORT CoreML EP": "ONNX Runtime CoreML EP", "ORT CPU EP (M6)": "ONNX Runtime CPU EP"}
-
 
 def batches_grid(chart):
     """#1491 / #1493 ONNX vision transformers: rows = Sharplight backend, columns = batch size; every Sharplight backend
@@ -417,7 +413,7 @@ def batches_grid(chart):
         cells = []
         for i in cols:
             t, v = val(by[ours], i)
-            cells.append((t, v, [(VIT_NAMES.get(o, o),) + val(by[o], i) for o in others if o in by]) if v else None)
+            cells.append((t, v, [(o,) + val(by[o], i) for o in others if o in by]) if v else None)
         out.append((label, cells))
     return dict(make_grid([{"label": header[i].capitalize(), "better": "higher"} for i in cols], out), unit="images per second")
 
@@ -480,7 +476,7 @@ def onnx_report(text, title, date):
         if "Sharplight fast" not in h or not t["h3"]:
             continue
         m = re.match(r"^(\S+): (.*?), (.*?), (\d{4}-\d{2}-\d{2}) \((.*)\)$", t["h3"])
-        others = [(i, re.sub(r"\s*\(.*\)$", "", c).replace("ORT", "ONNX Runtime")) for i, c in enumerate(h) if c.startswith("ORT ")]
+        others = [(i, re.sub(r"\s*\(.*\)$", "", c)) for i, c in enumerate(h) if c.startswith("ORT ")]
         io = h.index("Sharplight fast")
         rows = []
         for r in t["rows"]:
@@ -523,6 +519,96 @@ def add_grids(report, kind, text):
             g["cells"] = count(g["charts"])
         mdl["cells"] = count([c for g in mdl["groups"] for c in g["charts"]])
     report["cells"] = count([c for m in report["models"] for g in m["groups"] for c in g["charts"]])
+    return report["cells"]
+
+
+def strip_counts(report):
+    """The site states no counts of shown / measured comparisons (owner decision, #2458): the data keeps only `shown`."""
+    nodes = [report] + report["models"] + [g for m in report["models"] for g in m["groups"]]
+    for n in nodes:
+        n["cells"] = {"shown": n["cells"]["shown"]}
+    for c in (c for m in report["models"] for g in m["groups"] for c in g["charts"]):
+        c.pop("complete", None)
+        if c.get("grid"):
+            c["grid"] = {k: v for k, v in c["grid"].items() if k in ("cols", "rows", "unit", "shown")}
+
+
+# ---- Bar charts of the grids (#2458): the site draws every comparison as a pair of bars, in the engine charts' look ----
+
+FAMILIES = [  # (label prefix, legend name, colour): bench/s1292/simple_report.py's and bench/s1491/report.py's engine colours
+    ("Sharplight", "Sharplight", "#257de0"), ("llama", "llama.cpp", "#f47230"), ("vLLM", "vLLM", "#00b894"),
+    ("ORT", "ONNX Runtime (ORT)", "#ec4647"), ("TensorRT", "TensorRT", "#008a17"),
+]
+
+
+def family(label):
+    return next((f for f in FAMILIES if label.startswith(f[0])), ("", label, "#8a8a8a"))
+
+
+def esc(text):
+    return str(text).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def grid_chart(title, subtitle, grid):
+    """One SVG for a grid: a panel per column, in it one pair of bars per shown cell (Sharplight above the fastest other
+    engine), each bar with its engine and value, Sharplight's with its advantage. Bars are scaled within their pair: the
+    pairs of one panel span 1 to 64 streams or different models, and the comparison is the pair."""
+    width, pad, gap, char = 996, 16, 24, 6.4
+    panels = [(col, [(row["label"], row["cells"][i]) for row in grid["rows"] if row["cells"][i]]) for i, col in enumerate(grid["cols"])]
+    panels = [p for p in panels if p[1]]
+    if len(panels) == 1 and len(panels[0][1]) > 6:  # one long column of pairs flows into two
+        col, cells = panels[0]
+        half = (len(cells) + 1) // 2
+        panels = [(col, cells[:half]), (col, cells[half:])]
+    gutter = max(len(n) for _, cells in panels for _, c in cells for n in ("Sharplight", c["by"])) * char + 10
+    room = 104  # value and advantage right of a bar
+    ncols = next(n for n in (3, 2, 1) if n <= max(len(panels), 1) and ((width - 2 * pad - gap * (n - 1)) / n - gutter - room >= 90 or n == 1))
+    pw = (width - 2 * pad - gap * (ncols - 1)) / ncols
+    bar_max = pw - gutter - room
+    head, pair = 30, 62  # panel title; one pair = row label + two bars + space
+    used = list(dict.fromkeys(family(n)[0] for _, cells in panels for _, c in cells for n in ("Sharplight", c["by"])))
+    out, y_top = [], 88
+    lx = pad
+    for prefix, name, colour in FAMILIES:
+        if prefix in used:
+            out.append(f'<rect x="{lx}" y="58" width="14" height="10" rx="2" fill="{colour}"/><text x="{lx + 20}" y="67" fill="#191919">{esc(name)}</text>')
+            lx += 20 + len(name) * char + 22
+    out.append(f'<text x="{lx + 8}" y="67" font-size="11" fill="#666666">Each pair: Sharplight and the fastest other engine, bars scaled within the pair. '
+               f'N× = Sharplight\'s advantage.</text>')
+    y = y_top
+    for start in range(0, len(panels), ncols):
+        line = panels[start:start + ncols]
+        for k, (col, cells) in enumerate(line):
+            x0 = pad + k * (pw + gap)
+            bx = x0 + gutter
+            better = "shorter bar = better" if col["better"] == "lower" else "longer bar = better"
+            out.append(f'<text x="{x0:.1f}" y="{y + 14}" font-size="13" font-weight="700" fill="#191919">{esc(col["label"])}'
+                       f'<tspan font-size="11" font-weight="400" fill="#666666">  {better}</tspan></text>')
+            for j, (label, c) in enumerate(cells):
+                ry = y + head + j * pair
+                ours, other = number(c["ours"]), number(c["other"])
+                top = max(ours, other)
+                out.append(f'<line x1="{bx:.1f}" y1="{ry + 15}" x2="{bx:.1f}" y2="{ry + 49}" stroke="#bbbbbb"/>')
+                out.append(f'<text x="{x0:.1f}" y="{ry + 10}" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">{esc(label)}</text>')
+                for n, (name, text, value, bold) in enumerate((("Sharplight", c["ours"], ours, True), (c["by"], c["other"], other, False))):
+                    by = ry + 17 + n * 16
+                    w = max(2.0, bar_max * value / top)
+                    r = min(4.0, w / 2)
+                    out.append(f'<text x="{bx - 8:.1f}" y="{by + 11}" text-anchor="end" fill="#191919">{esc(name)}</text>')
+                    out.append(f'<g><path d="M{bx:.1f} {by}H{bx + w - r:.1f}Q{bx + w:.1f} {by} {bx + w:.1f} {by + r}V{by + 14 - r}Q{bx + w:.1f} {by + 14} {bx + w - r:.1f} {by + 14}H{bx:.1f}Z" '
+                               f'fill="{family(name)[2]}"/><title>{esc(label)}, {esc(col["label"])}: {esc(name)} {esc(text)}</title></g>')
+                    adv = (f'<tspan dx="8" font-weight="{"700" if c["cls"] == "ahead" else "400"}" fill="{"#191919" if c["cls"] == "ahead" else "#666666"}">{esc(c["x"])}</tspan>'
+                           if bold else "")
+                    out.append(f'<text x="{bx + w + 5:.1f}" y="{by + 11}" font-size="11" font-weight="{"700" if bold else "400"}" fill="#191919">{esc(text)}{adv}</text>')
+        y += head + max(len(cells) for _, cells in line) * pair + 8
+    height = int(y + 4)
+    return "\n".join([
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" '
+        f'font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12">',
+        f'<title>{esc(title)}</title>',
+        f'<rect width="{width}" height="{height}" rx="8" fill="#ffffff" stroke="#d8d8d8"/>',
+        f'<text x="16" y="24" font-size="15" font-weight="700" fill="#191919">{esc(title)}</text>',
+        f'<text x="16" y="43" fill="#666666">{esc(subtitle)}</text>'] + out + ["</svg>", ""])
 
 
 def check_against_report(report):
@@ -560,39 +646,57 @@ def sync(engine, key, issue):
         if not report:
             sys.exit(f"{key}: no table with a 'Sharplight fast' column in {md.relative_to(engine)}")
     check_against_report(report)
-    if kind:
-        add_grids(report, kind, text)
+    cells = add_grids(report, kind, text) if kind else None
     charts = [c for m in report["models"] for g in m["groups"] for c in g["charts"]]
-    for c in charts:
-        c.pop("table", None)  # the full numbers stay in the engine report; the pages render the grid
-        if kind and not c.get("complete"):
-            c["file"] = c["src"] = None  # a chart also draws the points behind: not copied, the page shows its grid instead
-
     out = ROOT / "assets" / "benchmarks" / key
     if out.exists():
         shutil.rmtree(out)
-    used = {c["file"] for c in charts if c["file"]}
-    if used:
-        out.mkdir(parents=True)
-    for f in sorted(used):
-        src = svg_dir / f
-        if not src.exists():
-            sys.exit(f"{key}: chart {f} is linked from the report but missing in {svg_dir.relative_to(engine)}")
-        shutil.copyfile(src, out / f)
-    for c in charts:
-        c["width"], c["height"] = None, None
-        if c["file"]:
-            head = (out / c["file"]).read_text(encoding="utf-8", errors="replace")[:2000]
-            wh = re.search(r'<svg\b[^>]*?\bwidth="(\d+)"[^>]*?\bheight="(\d+)"', head)
-            c["width"], c["height"] = (int(wh.group(1)), int(wh.group(2))) if wh else (None, None)
+    out.mkdir(parents=True)
+    copied = drawn = 0
+    for mdl in report["models"]:
+        for g in mdl["groups"]:
+            for c in g["charts"]:
+                c.pop("table", None)  # the full numbers stay in the engine report
+                grid = c.get("grid")
+                # The engine's own chart only where it is a bar chart of comparisons that are all shown (the #1444 bars);
+                # everything else is drawn here from the shown cells (the reports' line charts also draw the points behind).
+                if not kind or (kind == "contexts" and c.get("complete")):
+                    src = svg_dir / c["file"]
+                    if not src.exists():
+                        sys.exit(f"{key}: chart {c['file']} is linked from the report but missing in {svg_dir.relative_to(engine)}")
+                    shutil.copyfile(src, out / c["file"])
+                    c["generated"] = False
+                    copied += 1
+                elif grid and grid["shown"]:
+                    heading = g["name"] or mdl["name"]
+                    title = heading + (", " + c["caption"] if c.get("caption") else "") if kind != "contexts" else c["title"]
+                    unit = (grid["unit"] or "").capitalize()
+                    subtitle = (unit + ". " if unit else "") + "Comparisons where Sharplight is ahead of or level with (within 5 %) the fastest other engine."
+                    c["file"] = slug(c["id"]) + ".svg"
+                    (out / c["file"]).write_text(grid_chart(title, subtitle, grid), encoding="utf-8")
+                    c["generated"] = True
+                    c["title"] = title
+                    drawn += 1
+                else:
+                    c["file"] = None
+                c["src"] = f"/assets/benchmarks/{key}/{c['file']}" if c["file"] else None
+                c["width"], c["height"] = None, None
+                if c["file"]:
+                    head = (out / c["file"]).read_text(encoding="utf-8", errors="replace")[:2000]
+                    wh = re.search(r'<svg\b[^>]*?\bwidth="(\d+)"[^>]*?\bheight="(\d+)"', head)
+                    c["width"], c["height"] = (int(wh.group(1)), int(wh.group(2))) if wh else (None, None)
+    used = [c for c in charts if c["file"]]
+    if not used:
+        out.rmdir()
     report["key"] = key
     report["source"] = {"issue": issue, "commit": commit, "short": ref, "committed": committed, "url": report_url,
                         "path": f"docs/benchmarks/{issue}.md"}
     data = ROOT / "_data" / "bench"
     data.mkdir(parents=True, exist_ok=True)
     (data / f"{key}.json").write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    cells = report.get("cells")
-    print(f"{key}: #{issue} at {ref} ({committed}): {len(used)} charts, {len(report['models'])} models, "
+    if kind:
+        strip_counts(report)
+    print(f"{key}: #{issue} at {ref} ({committed}): {copied} charts copied, {drawn} drawn, {len(report['models'])} models, "
           + (f"{cells['shown']} of {cells['total']} comparisons ahead or level ({cells['ahead']} / {cells['level']}), " if cells else "")
           + f"source {report_url}")
     return True

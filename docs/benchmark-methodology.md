@@ -5,27 +5,21 @@ description: Method, hardware, versions and limits of the Sharplight benchmarks 
 permalink: /docs/benchmark-methodology/
 ---
 {%- assign gh = "https://github.com/infernitytech/sharplight/blob/main" %}
-{%- assign r = site.data.bench.llm %}
 
 The [benchmark page]({{ '/benchmarks/' | relative_url }}) shows numbers from the engine's benchmark reports, copied
-from the engine repository by a script: the language-model report ([#{{ r.source.issue }}]({{ r.source.url }}),
-{{ r.date }}), the serving report and the ONNX reports, each linked from its section. Before / after numbers,
-profiles, dropped experiments and open gaps are in the engine's [benchmark log]({{ gh }}/docs/benchmarks.md) and its
-[reports]({{ gh }}/docs/benchmarks/).
+from the engine repository by a script.
 
 ## What the page shows
 
-The page shows the comparisons in which Sharplight is ahead of or level with the fastest other engine, and leaves out
-those where another engine is more than 5 % ahead.
+The page shows the comparisons in which Sharplight is ahead of or level with the fastest other engine.
 
 - A **comparison** is one model file (or bit width), backend or device, and workload: Sharplight's number against the
   best number of any other engine measured there.
 - **Ahead** is at least 5 % better, **level** is within 5 % either way, the band the engine reports use for run-to-run
   variation. For speeds (tokens or images per second) the ratio is Sharplight's number divided by the other engine's;
   for times (time to first token, pauses between tokens, milliseconds per inference) it is the other way round.
-- A chart is shown only when every comparison in it is shown. Otherwise the shown comparisons appear as a table.
-- Each section states how many of the measured comparisons it shows and links the engine report, which has every
-  number, including those where another engine is faster.
+- Every comparison is drawn as bars: the language-model charts show every engine per backend and context size; the
+  other charts show one pair per comparison, Sharplight and the fastest other engine, scaled within the pair.
 
 ## Principles
 
@@ -36,9 +30,8 @@ those where another engine is more than 5 % ahead.
    decoding, no prompt cache, the same context sizes and the same number of runs on every engine.
 3. **Official builds.** llama.cpp official release builds; vLLM with its default kernels and CUDA graphs.
 4. **Same GPU, one engine at a time.** Backends ran on different machines, so compare engines within one backend.
-5. **Every point is published.** The engine's reports include every model, bit width, backend and context size
-   measured, including the points where another engine is faster. The benchmark page shows the level-or-ahead part
-   of them (above) and links the reports.
+5. **Selected comparisons.** The benchmark page shows the comparisons where Sharplight is level or ahead (above),
+   not every point measured.
 6. **Output is checked.** A number counts only when the quality gate passes: perplexity on wikitext-2 against
    llama.cpp's on the same GGUF, and a greedy chat answer for every Sharplight row.
 7. **Traceable.** Every Sharplight row names the engine commit it was measured at; the site records the commit of the
@@ -93,7 +86,7 @@ execution providers.
 
 - **Many requests at once in the open-source engine.** Its charts are one request at a time. Serving many people on
   one GPU uses Sharplight Server's continuous batching and is a separate section, labelled Sharplight Server.
-- **Where another engine is faster.** Those comparisons are in the engine reports, not on the benchmark page.
+- **Where another engine is faster.** Those comparisons are not on the benchmark page.
 - **Other hardware.** One NVIDIA GPU and one Apple Mac. AMD and Intel GPUs pass our tests through Vulkan but are not
   benchmarked yet.
 - **Variance.** Differences under about 3-5 % are within normal run-to-run variation; read them as a tie.

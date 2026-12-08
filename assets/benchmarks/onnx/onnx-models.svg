@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="996" height="626" viewBox="0 0 996 626" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12">
+<title>More ONNX models</title>
+<rect width="996" height="626" rx="8" fill="#ffffff" stroke="#d8d8d8"/>
+<text x="16" y="24" font-size="15" font-weight="700" fill="#191919">More ONNX models</text>
+<text x="16" y="43" fill="#666666">Comparisons where Sharplight is ahead of or level with (within 5 %) the fastest other engine.</text>
+<rect x="16" y="58" width="14" height="10" rx="2" fill="#257de0"/><text x="36" y="67" fill="#191919">Sharplight</text>
+<rect x="122.0" y="58" width="14" height="10" rx="2" fill="#ec4647"/><text x="142.0" y="67" fill="#191919">ONNX Runtime (ORT)</text>
+<text x="287.2" y="67" font-size="11" fill="#666666">Each pair: Sharplight and the fastest other engine, bars scaled within the pair. N× = Sharplight's advantage.</text>
+<text x="16.0" y="102" font-size="13" font-weight="700" fill="#191919">Time per inference (ms)<tspan font-size="11" font-weight="400" fill="#666666">  shorter bar = better</tspan></text>
+<line x1="122.0" y1="133" x2="122.0" y2="167" stroke="#bbbbbb"/>
+<text x="16.0" y="128" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">resnet50</text>
+<text x="114.0" y="146" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M122.0 135H261.4Q265.4 135 265.4 139.0V145.0Q265.4 149 261.4 149H122.0Z" fill="#257de0"/><title>resnet50, Time per inference (ms): Sharplight 0.59</title></g>
+<text x="270.4" y="146" font-size="11" font-weight="700" fill="#191919">0.59<tspan dx="8" font-weight="700" fill="#191919">1.81×</tspan></text>
+<text x="114.0" y="162" text-anchor="end" fill="#191919">ORT TensorRT EP</text>
+<g><path d="M122.0 151H378.0Q382.0 151 382.0 155.0V161.0Q382.0 165 378.0 165H122.0Z" fill="#ec4647"/><title>resnet50, Time per inference (ms): ORT TensorRT EP 1.07</title></g>
+<text x="387.0" y="162" font-size="11" font-weight="400" fill="#191919">1.07</text>
+<line x1="122.0" y1="195" x2="122.0" y2="229" stroke="#bbbbbb"/>
+<text x="16.0" y="190" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">efficientnet-lite4</text>
+<text x="114.0" y="208" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M122.0 197H329.7Q333.7 197 333.7 201.0V207.0Q333.7 211 329.7 211H122.0Z" fill="#257de0"/><title>efficientnet-lite4, Time per inference (ms): Sharplight 0.57</title></g>
+<text x="338.7" y="208" font-size="11" font-weight="700" fill="#191919">0.57<tspan dx="8" font-weight="700" fill="#191919">1.23×</tspan></text>
+<text x="114.0" y="224" text-anchor="end" fill="#191919">ORT TensorRT EP</text>
+<g><path d="M122.0 213H378.0Q382.0 213 382.0 217.0V223.0Q382.0 227 378.0 227H122.0Z" fill="#ec4647"/><title>efficientnet-lite4, Time per inference (ms): ORT TensorRT EP 0.70</title></g>
+<text x="387.0" y="224" font-size="11" font-weight="400" fill="#191919">0.70</text>
+<line x1="122.0" y1="257" x2="122.0" y2="291" stroke="#bbbbbb"/>
+<text x="16.0" y="252" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">mobilenetv2</text>
+<text x="114.0" y="270" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M122.0 259H378.0Q382.0 259 382.0 263.0V269.0Q382.0 273 378.0 273H122.0Z" fill="#257de0"/><title>mobilenetv2, Time per inference (ms): Sharplight 0.29</title></g>
+<text x="387.0" y="270" font-size="11" font-weight="700" fill="#191919">0.29<tspan dx="8" font-weight="400" fill="#666666">1.00×</tspan></text>
+<text x="114.0" y="286" text-anchor="end" fill="#191919">ORT TensorRT EP</text>
+<g><path d="M122.0 275H378.0Q382.0 275 382.0 279.0V285.0Q382.0 289 378.0 289H122.0Z" fill="#ec4647"/><title>mobilenetv2, Time per inference (ms): ORT TensorRT EP 0.29</title></g>
+<text x="387.0" y="286" font-size="11" font-weight="400" fill="#191919">0.29</text>
+<line x1="122.0" y1="319" x2="122.0" y2="353" stroke="#bbbbbb"/>
+<text x="16.0" y="314" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">mobilenetv2, batch 8</text>
+<text x="114.0" y="332" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M122.0 321H378.0Q382.0 321 382.0 325.0V331.0Q382.0 335 378.0 335H122.0Z" fill="#257de0"/><title>mobilenetv2, batch 8, Time per inference (ms): Sharplight 0.59</title></g>
+<text x="387.0" y="332" font-size="11" font-weight="700" fill="#191919">0.59<tspan dx="8" font-weight="400" fill="#666666">0.97×</tspan></text>
+<text x="114.0" y="348" text-anchor="end" fill="#191919">ORT TensorRT EP</text>
+<g><path d="M122.0 337H369.2Q373.2 337 373.2 341.0V347.0Q373.2 351 369.2 351H122.0Z" fill="#ec4647"/><title>mobilenetv2, batch 8, Time per inference (ms): ORT TensorRT EP 0.57</title></g>
+<text x="378.2" y="348" font-size="11" font-weight="400" fill="#191919">0.57</text>
+<line x1="122.0" y1="381" x2="122.0" y2="415" stroke="#bbbbbb"/>
+<text x="16.0" y="376" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">yolov8n</text>
+<text x="114.0" y="394" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M122.0 383H367.5Q371.5 383 371.5 387.0V393.0Q371.5 397 367.5 397H122.0Z" fill="#257de0"/><title>yolov8n, Time per inference (ms): Sharplight 0.95</title></g>
+<text x="376.5" y="394" font-size="11" font-weight="700" fill="#191919">0.95<tspan dx="8" font-weight="400" fill="#666666">1.04×</tspan></text>
+<text x="114.0" y="410" text-anchor="end" fill="#191919">ORT TensorRT EP</text>
+<g><path d="M122.0 399H378.0Q382.0 399 382.0 403.0V409.0Q382.0 413 378.0 413H122.0Z" fill="#ec4647"/><title>yolov8n, Time per inference (ms): ORT TensorRT EP 0.99</title></g>
+<text x="387.0" y="410" font-size="11" font-weight="400" fill="#191919">0.99</text>
+<line x1="122.0" y1="443" x2="122.0" y2="477" stroke="#bbbbbb"/>
+<text x="16.0" y="438" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">bert-base (16 tokens)</text>
+<text x="114.0" y="456" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M122.0 445H292.8Q296.8 445 296.8 449.0V455.0Q296.8 459 292.8 459H122.0Z" fill="#257de0"/><title>bert-base (16 tokens), Time per inference (ms): Sharplight 0.78</title></g>
+<text x="301.8" y="456" font-size="11" font-weight="700" fill="#191919">0.78<tspan dx="8" font-weight="700" fill="#191919">1.49×</tspan></text>
+<text x="114.0" y="472" text-anchor="end" fill="#191919">ORT TensorRT EP</text>
+<g><path d="M122.0 461H378.0Q382.0 461 382.0 465.0V471.0Q382.0 475 378.0 475H122.0Z" fill="#ec4647"/><title>bert-base (16 tokens), Time per inference (ms): ORT TensorRT EP 1.16</title></g>
+<text x="387.0" y="472" font-size="11" font-weight="400" fill="#191919">1.16</text>
+<line x1="122.0" y1="505" x2="122.0" y2="539" stroke="#bbbbbb"/>
+<text x="16.0" y="500" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">bert-base (16 tokens), batch 8</text>
+<text x="114.0" y="518" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M122.0 507H277.5Q281.5 507 281.5 511.0V517.0Q281.5 521 277.5 521H122.0Z" fill="#257de0"/><title>bert-base (16 tokens), batch 8, Time per inference (ms): Sharplight 1.84</title></g>
+<text x="286.5" y="518" font-size="11" font-weight="700" fill="#191919">1.84<tspan dx="8" font-weight="700" fill="#191919">1.63×</tspan></text>
+<text x="114.0" y="534" text-anchor="end" fill="#191919">ORT TensorRT EP</text>
+<g><path d="M122.0 523H378.0Q382.0 523 382.0 527.0V533.0Q382.0 537 378.0 537H122.0Z" fill="#ec4647"/><title>bert-base (16 tokens), batch 8, Time per inference (ms): ORT TensorRT EP 3.00</title></g>
+<text x="387.0" y="534" font-size="11" font-weight="400" fill="#191919">3.00</text>
+<line x1="122.0" y1="567" x2="122.0" y2="601" stroke="#bbbbbb"/>
+<text x="16.0" y="562" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">vit-base</text>
+<text x="114.0" y="580" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M122.0 569H331.6Q335.6 569 335.6 573.0V579.0Q335.6 583 331.6 583H122.0Z" fill="#257de0"/><title>vit-base, Time per inference (ms): Sharplight 1.06</title></g>
+<text x="340.6" y="580" font-size="11" font-weight="700" fill="#191919">1.06<tspan dx="8" font-weight="700" fill="#191919">1.22×</tspan></text>
+<text x="114.0" y="596" text-anchor="end" fill="#191919">ORT TensorRT EP</text>
+<g><path d="M122.0 585H378.0Q382.0 585 382.0 589.0V595.0Q382.0 599 378.0 599H122.0Z" fill="#ec4647"/><title>vit-base, Time per inference (ms): ORT TensorRT EP 1.29</title></g>
+<text x="387.0" y="596" font-size="11" font-weight="400" fill="#191919">1.29</text>
+<text x="510.0" y="102" font-size="13" font-weight="700" fill="#191919">Time per inference (ms)<tspan font-size="11" font-weight="400" fill="#666666">  shorter bar = better</tspan></text>
+<line x1="616.0" y1="133" x2="616.0" y2="167" stroke="#bbbbbb"/>
+<text x="510.0" y="128" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">vit-base, batch 8</text>
+<text x="608.0" y="146" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M616.0 135H829.9Q833.9 135 833.9 139.0V145.0Q833.9 149 829.9 149H616.0Z" fill="#257de0"/><title>vit-base, batch 8, Time per inference (ms): Sharplight 4.40</title></g>
+<text x="838.9" y="146" font-size="11" font-weight="700" fill="#191919">4.40<tspan dx="8" font-weight="700" fill="#191919">1.19×</tspan></text>
+<text x="608.0" y="162" text-anchor="end" fill="#191919">ORT TensorRT EP</text>
+<g><path d="M616.0 151H872.0Q876.0 151 876.0 155.0V161.0Q876.0 165 872.0 165H616.0Z" fill="#ec4647"/><title>vit-base, batch 8, Time per inference (ms): ORT TensorRT EP 5.25</title></g>
+<text x="881.0" y="162" font-size="11" font-weight="400" fill="#191919">5.25</text>
+<line x1="616.0" y1="195" x2="616.0" y2="229" stroke="#bbbbbb"/>
+<text x="510.0" y="190" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">whisper-tiny encoder</text>
+<text x="608.0" y="208" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M616.0 197H797.7Q801.7 197 801.7 201.0V207.0Q801.7 211 797.7 211H616.0Z" fill="#257de0"/><title>whisper-tiny encoder, Time per inference (ms): Sharplight 1.15</title></g>
+<text x="806.7" y="208" font-size="11" font-weight="700" fill="#191919">1.15<tspan dx="8" font-weight="700" fill="#191919">1.40×</tspan></text>
+<text x="608.0" y="224" text-anchor="end" fill="#191919">ORT TensorRT EP</text>
+<g><path d="M616.0 213H872.0Q876.0 213 876.0 217.0V223.0Q876.0 227 872.0 227H616.0Z" fill="#ec4647"/><title>whisper-tiny encoder, Time per inference (ms): ORT TensorRT EP 1.61</title></g>
+<text x="881.0" y="224" font-size="11" font-weight="400" fill="#191919">1.61</text>
+<line x1="616.0" y1="257" x2="616.0" y2="291" stroke="#bbbbbb"/>
+<text x="510.0" y="252" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">segformer-b0, batch 8</text>
+<text x="608.0" y="270" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M616.0 259H794.2Q798.2 259 798.2 263.0V269.0Q798.2 273 794.2 273H616.0Z" fill="#257de0"/><title>segformer-b0, batch 8, Time per inference (ms): Sharplight 19.18</title></g>
+<text x="803.2" y="270" font-size="11" font-weight="700" fill="#191919">19.18<tspan dx="8" font-weight="700" fill="#191919">1.43×</tspan></text>
+<text x="608.0" y="286" text-anchor="end" fill="#191919">ORT TensorRT EP</text>
+<g><path d="M616.0 275H872.0Q876.0 275 876.0 279.0V285.0Q876.0 289 872.0 289H616.0Z" fill="#ec4647"/><title>segformer-b0, batch 8, Time per inference (ms): ORT TensorRT EP 27.37</title></g>
+<text x="881.0" y="286" font-size="11" font-weight="400" fill="#191919">27.37</text>
+<line x1="616.0" y1="319" x2="616.0" y2="353" stroke="#bbbbbb"/>
+<text x="510.0" y="314" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">raft-large</text>
+<text x="608.0" y="332" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M616.0 321H811.3Q815.3 321 815.3 325.0V331.0Q815.3 335 811.3 335H616.0Z" fill="#257de0"/><title>raft-large, Time per inference (ms): Sharplight 35.25</title></g>
+<text x="820.3" y="332" font-size="11" font-weight="700" fill="#191919">35.25<tspan dx="8" font-weight="700" fill="#191919">1.30×</tspan></text>
+<text x="608.0" y="348" text-anchor="end" fill="#191919">ORT TensorRT EP</text>
+<g><path d="M616.0 337H872.0Q876.0 337 876.0 341.0V347.0Q876.0 351 872.0 351H616.0Z" fill="#ec4647"/><title>raft-large, Time per inference (ms): ORT TensorRT EP 45.99</title></g>
+<text x="881.0" y="348" font-size="11" font-weight="400" fill="#191919">45.99</text>
+<line x1="616.0" y1="381" x2="616.0" y2="415" stroke="#bbbbbb"/>
+<text x="510.0" y="376" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">qwen2.5-0.5b q4 (MatMulNBits)</text>
+<text x="608.0" y="394" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M616.0 383H713.5Q717.5 383 717.5 387.0V393.0Q717.5 397 713.5 397H616.0Z" fill="#257de0"/><title>qwen2.5-0.5b q4 (MatMulNBits), Time per inference (ms): Sharplight 2.39</title></g>
+<text x="722.5" y="394" font-size="11" font-weight="700" fill="#191919">2.39<tspan dx="8" font-weight="700" fill="#191919">2.56×</tspan></text>
+<text x="608.0" y="410" text-anchor="end" fill="#191919">ORT CUDA EP</text>
+<g><path d="M616.0 399H872.0Q876.0 399 876.0 403.0V409.0Q876.0 413 872.0 413H616.0Z" fill="#ec4647"/><title>qwen2.5-0.5b q4 (MatMulNBits), Time per inference (ms): ORT CUDA EP 6.12</title></g>
+<text x="881.0" y="410" font-size="11" font-weight="400" fill="#191919">6.12</text>
+<line x1="616.0" y1="443" x2="616.0" y2="477" stroke="#bbbbbb"/>
+<text x="510.0" y="438" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">phi-3.5-mini q4f16 (GQA)</text>
+<text x="608.0" y="456" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M616.0 445H838.7Q842.7 445 842.7 449.0V455.0Q842.7 459 838.7 459H616.0Z" fill="#257de0"/><title>phi-3.5-mini q4f16 (GQA), Time per inference (ms): Sharplight 4.02</title></g>
+<text x="847.7" y="456" font-size="11" font-weight="700" fill="#191919">4.02<tspan dx="8" font-weight="700" fill="#191919">1.15×</tspan></text>
+<text x="608.0" y="472" text-anchor="end" fill="#191919">ORT CUDA EP</text>
+<g><path d="M616.0 461H872.0Q876.0 461 876.0 465.0V471.0Q876.0 475 872.0 475H616.0Z" fill="#ec4647"/><title>phi-3.5-mini q4f16 (GQA), Time per inference (ms): ORT CUDA EP 4.61</title></g>
+<text x="881.0" y="472" font-size="11" font-weight="400" fill="#191919">4.61</text>
+<line x1="616.0" y1="505" x2="616.0" y2="539" stroke="#bbbbbb"/>
+<text x="510.0" y="500" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">fasterrcnn-12</text>
+<text x="608.0" y="518" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M616.0 507H821.7Q825.7 507 825.7 511.0V517.0Q825.7 521 821.7 521H616.0Z" fill="#257de0"/><title>fasterrcnn-12, Time per inference (ms): Sharplight 8.96</title></g>
+<text x="830.7" y="518" font-size="11" font-weight="700" fill="#191919">8.96<tspan dx="8" font-weight="700" fill="#191919">1.24×</tspan></text>
+<text x="608.0" y="534" text-anchor="end" fill="#191919">ORT CUDA EP</text>
+<g><path d="M616.0 523H872.0Q876.0 523 876.0 527.0V533.0Q876.0 537 872.0 537H616.0Z" fill="#ec4647"/><title>fasterrcnn-12, Time per inference (ms): ORT CUDA EP 11.11</title></g>
+<text x="881.0" y="534" font-size="11" font-weight="400" fill="#191919">11.11</text>
+<line x1="616.0" y1="567" x2="616.0" y2="601" stroke="#bbbbbb"/>
+<text x="510.0" y="562" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">maskrcnn-12</text>
+<text x="608.0" y="580" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M616.0 569H821.3Q825.3 569 825.3 573.0V579.0Q825.3 583 821.3 583H616.0Z" fill="#257de0"/><title>maskrcnn-12, Time per inference (ms): Sharplight 9.01</title></g>
+<text x="830.3" y="580" font-size="11" font-weight="700" fill="#191919">9.01<tspan dx="8" font-weight="700" fill="#191919">1.24×</tspan></text>
+<text x="608.0" y="596" text-anchor="end" fill="#191919">ORT CUDA EP</text>
+<g><path d="M616.0 585H872.0Q876.0 585 876.0 589.0V595.0Q876.0 599 872.0 599H616.0Z" fill="#ec4647"/><title>maskrcnn-12, Time per inference (ms): ORT CUDA EP 11.19</title></g>
+<text x="881.0" y="596" font-size="11" font-weight="400" fill="#191919">11.19</text>
+</svg>

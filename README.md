@@ -28,24 +28,24 @@ changes. Report keys:
 
 | key | engine report | shown |
 |---|---|---|
-| `llm` | #1392 same-file report (Gemma 4 E4B, Qwen3.8-27B; CUDA / Vulkan / Metal); its line charts are not shown | the claim sentence and the teaser's tiles |
-| `llm_bars` | #1444, the same numbers as bar charts | section "Language models, one request at a time", the teaser's chart |
+| `llm_bars` | #1444 bar charts of the LLM matrix (Gemma 4 E4B, Qwen3.8-27B; CUDA / Vulkan / Metal) | section "Language models, one request at a time", the teaser's chart |
 | `serving` | #1945 many requests at once (with the cells re-run in #2288) | section "Many requests at once" |
 | `vit` | #1493 ONNX vision transformers against ONNX Runtime / TensorRT (#1491's matrix plus the Mac mini) | section "ONNX models", "Vision transformers" |
 | `onnx` | #2439 summary: its table of the broad ONNX set (§99.5) against ONNX Runtime's CUDA / TensorRT EPs | section "ONNX models", "More ONNX models" |
 
-**Only level-or-ahead comparisons are shown (#2458).** For every chart the script builds a `grid`: one cell per comparison
-(Sharplight against the fastest other engine of the same file / bit width and backend or device), classed with the engine
-reports' ±5 % band (`BAND`; ahead / level / behind, same rule as sharplight-server `bench/s1945/tally.py`). Cells that are
-behind are not written to `_data/bench`. A chart is copied and drawn only when all of its cells are shown (`complete`);
-otherwise the page renders the shown cells as a table (`_includes/benchmark-grid.html`). The reports' full numbers tables
-are not copied; every section prints "Shown: N of M comparisons" and links the engine report. `/benchmarks/technical/`
-redirects to `/benchmarks/` (`benchmarks-technical.html`). A new report layout needs its own grid function (`GRIDS`).
+**Only level-or-ahead comparisons, as bar charts only (#2458, owner decisions).** For every chart the script builds a `grid`:
+one cell per comparison (Sharplight against the fastest other engine of the same file / bit width and backend or device),
+classed with the engine reports' ±5 % band (`BAND`; ahead / level / behind, same rule as sharplight-server
+`bench/s1945/tally.py`). Cells that are behind are not written to `_data/bench`. The engine's own chart is copied only where
+it is a bar chart whose comparisons are all shown (the #1444 bars); every other chart is drawn by the script from the grid
+(`grid_chart`: one pair of bars per shown cell, scaled within the pair, in the engine charts' look and colours). The pages
+have no numbers tables, no counts of shown / measured comparisons and no links to the engine reports; the script prints the
+counts when it runs. `/benchmarks/technical/` redirects to `/benchmarks/` (`benchmarks-technical.html`). A new report layout
+needs its own grid function (`GRIDS`).
 
-A newer report of the same kind gets a new issue number: sync it with e.g. `--report llm=1520` and change the default in
+A newer report of the same kind gets a new issue number: sync it with e.g. `--report llm_bars=1520` and change the default in
 `DEFAULT_REPORTS` of the script. Reports that don't exist yet are skipped and their sections stay hidden. `--only KEY` (repeatable) syncs
-some keys only, e.g. to refresh `llm` / `llm_bars` / `serving` without publishing a report nobody has reviewed for the site yet.
+some keys only, e.g. to refresh `llm_bars` / `serving` without publishing a report nobody has reviewed for the site yet.
 
-Local build: `bundle exec jekyll build` (Ruby ≥ 3). The claim sentence ("one of the fastest ...") lives in
-`_includes/benchmark-claim.html`; it must always name the engines, models and hardware and link the charts, and never say
-"the fastest" without a qualifier.
+Local build: `bundle exec jekyll build` (Ruby ≥ 3). The claim (`_includes/benchmark-claim.html`) is the owner's wording
+"Ultra fast inference" (#2458), without counts; never "the fastest".

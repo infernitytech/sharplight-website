@@ -1,8 +1,5 @@
-{%- comment -%}The "one of the fastest" sentence: always names the engines, models and hardware and links the charts.
-Numbers from _data/bench/llm.json. Parameter: link (charts URL, default /benchmarks/#charts).{%- endcomment -%}
-{%- assign r = site.data.bench.llm -%}
-{%- assign href = include.link | default: "/benchmarks/#charts" -%}
+{%- comment -%}The benchmark claim (owner wording, #2458): "Ultra fast inference", linking the charts. No counts.
+Parameter: link (charts URL, default /benchmarks/).{%- endcomment -%}
+{%- assign href = include.link | default: "/benchmarks/" -%}
 {%- assign first = href | slice: 0 -%}{%- if first != "#" -%}{%- assign href = href | relative_url -%}{%- endif -%}
-{%- if r and r.scenarios -%}
-<p class="bench-claim"><strong>One of the fastest inference engines we have measured.</strong> On the same model files, Sharplight was the fastest engine in {{ r.scenarios.fastest }} of {{ r.scenarios.total }} tests against {{ r.engines | join: " and " }}: {{ r.models | map: "name" | join: " and " }} on {{ r.hardware_short }}, one request at a time ({{ r.date }}). <a href="{{ href }}">See the charts</a>.</p>
-{%- endif -%}
+<p class="bench-claim"><strong>Ultra fast inference.</strong> <a href="{{ href }}">See the benchmarks</a>.</p>

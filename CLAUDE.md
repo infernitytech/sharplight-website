@@ -11,12 +11,11 @@ Jekyll 4 site, published with GitHub Pages; the repository is public, so only pu
 - Benchmarks: `python3 scripts/sync-benchmarks.py` (engine checkout at `../sharplight`) copies the engine's benchmark
   reports (numbers + source commit, charts) into `_data/bench/<key>.json` and `assets/benchmarks/<key>/`; the pages
   (`benchmarks.md`, `_includes/benchmark-*.html`) render only that data. Keys and refresh steps: README.md.
-- The benchmark page shows only comparisons where Sharplight is ahead of or level with (±5 %) the fastest other engine
-  (owner request #2458). The script filters: per chart a `grid` of the shown cells, a chart only when all its cells are shown,
-  nothing that is behind in `_data/bench`. Keep the page honest about it: the "What this page shows" rule, "Shown: N of M
-  comparisons" per section and the link to the full engine report stay. One page: `/benchmarks/technical/` only redirects.
-- Charts are the engine's bar charts (`llm_bars`, #1444 style), never the #1392 line charts; `llm` supplies only
-  the same-file claim / tiles.
+- The benchmark page (owner decisions on #2458): only comparisons where Sharplight is ahead of or level with (±5 %) the
+  fastest other engine; comparisons as bar charts only (no numbers tables, no line charts); no counts of shown / measured
+  comparisons and no links to the engine reports. The script filters and draws: the engine's #1444 bar charts where all their
+  comparisons are shown, its own pair-bar charts (`grid_chart`) everywhere else; nothing that is behind in `_data/bench`.
+  The page keeps its one-paragraph statement of what it shows. One page: `/benchmarks/technical/` only redirects.
 - Data: `scripts/sync-data.py` (catalog, Studio releases), `scripts/sync-icons.py` (icon set from the engine's
   `design/icons.json` into `_data/icons.json`; draw with `{% include icon.html name="bolt" %}`).
 - Design tokens: `scripts/sync-tokens.py` copies the engine's generated `src/Sharplight.DesignTokens/wwwroot/sharplight-tokens.css`
@@ -59,11 +58,11 @@ Jekyll 4 site, published with GitHub Pages; the repository is public, so only pu
 - Models page (`models.md`): `_includes/models-browser.html` renders every catalog entry as a table row at build time;
   `assets/js/models.js` adds the per-task tabs (one per `_data/kinds.yml` kind with entries; the hidden task `<select>`
   stays the no-JS fallback and the state), the word-AND search over each row's `data-q`, and keeps `?kind=&q=…` in the URL.
-- Benchmark numbers are never typed into pages. `_includes/benchmark-proof.html` shows the teaser (`benchmark-teaser.html`,
-  data synced from the engine repo) and falls back to a sentence without numbers when `_data/bench/llm.json` is missing.
-- Claims: "one of the fastest inference engines we measured", always naming the comparison and linking /benchmarks/;
-  never "the fastest". Enterprise copy only promises what sharplight-server's README and docs/ describe; no customer
-  names, internal hostnames or dates, and no prices except the approved list in `_data/licensing.yml`.
+- Benchmark numbers are never typed into pages. `_includes/benchmark-proof.html` (home, enterprise) shows the teaser
+  (`benchmark-teaser.html`: claim, the first #1444 chart, link to /benchmarks/).
+- Claim (owner wording, #2458): "Ultra fast inference" (`benchmark-claim.html`, the home page's speed title), without counts
+  such as "fastest in N of M tests"; never "the fastest". Enterprise copy only promises what sharplight-server's README and
+  docs/ describe; no customer names, internal hostnames or dates, and no prices except the approved list in `_data/licensing.yml`.
 - Server licensing and prices (#1727, #1701): `_includes/licensing.html` (four sections on enterprise.md: meters + the
   per-device table with CU and € per GPU per month, editions with the price row, `#prices` with the price table and the
   calculator `#sizing`, license types) renders from `_data/licensing.yml`; `assets/js/licensing.js` turns hardware rows +

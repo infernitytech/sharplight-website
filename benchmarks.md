@@ -13,42 +13,23 @@ permalink: /benchmarks/
 {%- assign b = site.data.bench %}
 {%- assign gh = "https://github.com/infernitytech/sharplight/blob/main" %}
 
-{% include benchmark-claim.html link="#charts" %}
-
 ## What this page shows
 
-This page lists the comparisons in which Sharplight is **ahead of or level with the fastest other engine**. One
+This page shows the comparisons in which Sharplight is **ahead of or level with the fastest other engine**. One
 comparison is one model file, backend and workload, for example Gemma 4 E4B at 4 bits on CUDA, writing an answer with
 16,000 tokens of context. Sharplight's number is set against the best number any other engine reached there. Ahead means
 at least 5 % better, level means within 5 %, which is the run-to-run variation of these measurements.
 
-Comparisons where another engine is more than 5 % ahead are not on this page. The table says how many of the measured
-comparisons each section shows, and every section links the engine's report with all of its numbers.
+<ul class="toc-inline" aria-label="Sections">
+  {%- if b.llm_bars %}<li><a href="#charts">Language models, one request at a time</a></li>{% endif %}
+  {%- if b.serving %}<li><a href="#many-requests">Many requests at once (Sharplight Server)</a></li>{% endif %}
+  {%- if b.vit %}<li><a href="#vision-transformers">ONNX vision transformers</a></li>{% endif %}
+  {%- if b.onnx %}<li><a href="#onnx-models">More ONNX models</a></li>{% endif %}
+</ul>
 
-<div class="table-scroll" tabindex="0" role="region" aria-label="Sections of this page">
-<table class="table bench-summary">
-<thead><tr><th scope="col">Section</th><th scope="col">Compared with</th><th scope="col">Shown</th><th scope="col">Ahead</th><th scope="col">Level</th></tr></thead>
-<tbody>
-{%- if b.llm_bars.cells %}
-<tr><th scope="row"><a href="#charts">Language models, one request at a time</a></th><td>llama.cpp, vLLM</td><td class="num">{{ b.llm_bars.cells.shown }} of {{ b.llm_bars.cells.total }}</td><td class="num">{{ b.llm_bars.cells.ahead }}</td><td class="num">{{ b.llm_bars.cells.level }}</td></tr>
-{%- endif %}
-{%- if b.serving.cells %}
-<tr><th scope="row"><a href="#many-requests">Many requests at once (Sharplight Server)</a></th><td>vLLM, llama-server</td><td class="num">{{ b.serving.cells.shown }} of {{ b.serving.cells.total }}</td><td class="num">{{ b.serving.cells.ahead }}</td><td class="num">{{ b.serving.cells.level }}</td></tr>
-{%- endif %}
-{%- if b.vit.cells %}
-<tr><th scope="row"><a href="#vision-transformers">ONNX vision transformers</a></th><td>ONNX Runtime, TensorRT</td><td class="num">{{ b.vit.cells.shown }} of {{ b.vit.cells.total }}</td><td class="num">{{ b.vit.cells.ahead }}</td><td class="num">{{ b.vit.cells.level }}</td></tr>
-{%- endif %}
-{%- if b.onnx.cells %}
-<tr><th scope="row"><a href="#onnx-models">More ONNX models</a></th><td>ONNX Runtime, TensorRT</td><td class="num">{{ b.onnx.cells.shown }} of {{ b.onnx.cells.total }}</td><td class="num">{{ b.onnx.cells.ahead }}</td><td class="num">{{ b.onnx.cells.level }}</td></tr>
-{%- endif %}
-</tbody>
-</table>
-</div>
-
-**Reading the tables.** A cell reads <strong>285</strong> <span class="x">1.22×</span> <span class="vs">vs 234 llama.cpp</span>:
-Sharplight's number, Sharplight's advantage, and the fastest other engine's number and name. The advantage is above 1
-when Sharplight is better, for speeds and for times alike. An empty cell is a comparison this page does not show, or a
-value that is not compared.
+**Reading the charts.** Every comparison is a pair of bars with the numbers written next to them. In the charts with one
+pair per comparison, the pair is Sharplight and the fastest other engine, the bars are scaled within the pair, and the
+factor after Sharplight's number is its advantage: above 1 when Sharplight is better, for speeds and for times alike.
 
 {% if b.llm_bars %}
 <h2 id="charts">Language models, one request at a time</h2>
@@ -62,13 +43,13 @@ vLLM on every backend, each engine at its fastest file of the bit width (GGUF fo
 either for Sharplight). Compare engines within one backend; backends ran on different hardware. vLLM has no Vulkan
 backend.
 
-{% include benchmark-report.html report=b.llm_bars collapse=true notes=true h=3 %}
+{% include benchmark-report.html report=b.llm_bars collapse=true h=3 %}
 {% endif %}
 
 {% if b.serving %}
 <h2 id="many-requests">Many requests at once: Sharplight Server</h2>
 
-<p class="bench-note">These numbers are measured with <a href="{{ '/enterprise/' | relative_url }}">Sharplight Server</a>,
+<p class="bench-note">These charts are measured with <a href="{{ '/enterprise/' | relative_url }}">Sharplight Server</a>,
 whose continuous batching runs many requests in every step on the GPU. The open-source engine serves one request at a
 time per model; the charts above are its numbers. <a href="{{ '/open-source/#open-source-and-sharplight-server' | relative_url }}">Open source and Server</a></p>
 
@@ -92,7 +73,7 @@ Sharplight reads ONNX files directly. Every engine in this section runs the same
 with its CUDA, TensorRT, CoreML and CPU execution providers (EP), and TensorRT itself. TensorRT builds one engine per
 model, precision and batch size before it can run; Sharplight and ONNX Runtime load the file as it is. TensorRT cannot
 build some of these files (dynamically quantized int8 files, quantized language models, the R-CNN detectors); the
-comparison is with ONNX Runtime there.
+comparison is with ONNX Runtime (ORT in the charts) there.
 
 {% if b.vit %}
 <h3 id="vision-transformers">Vision transformers</h3>
@@ -111,6 +92,7 @@ EP, on the CPUs with ONNX Runtime's CPU EP.
 Convolutional networks, detectors, encoders and small language models as fp32 ONNX files on Sharplight's CUDA backend,
 against ONNX Runtime's CUDA EP and its TensorRT EP, in milliseconds per inference (the TensorRT engine build is not
 counted). These were measured before the vision transformers above, on a different GPU and with an earlier build.
+Each model is its own pair of bars; a row without a batch size is batch 1.
 
 {% include benchmark-report.html report=b.onnx h=4 prefix="onnx-" %}
 {% endif %}
@@ -121,8 +103,7 @@ counted). These were measured before the vision transformers above, on a differe
 Every comparison runs the engines one at a time on the same hardware with the same model file. Other engines run their
 official builds with their default kernels. Language models run with all layers on the GPU, flash attention and no
 prompt cache; a quality check (perplexity and a greedy answer) has to pass before a speed counts. ONNX outputs are
-checked against ONNX Runtime's fp32 CPU result for every measured cell. Each report names the Sharplight commit it was
-measured at. These are our own measurements; the scripts to re-run them on your hardware are in the engine repository.
+checked against ONNX Runtime's fp32 CPU result for every measured cell. These are our own measurements; the scripts to re-run them on your hardware are in the engine repository.
 
 <div class="next-link">
   <p><strong>Method, hardware, versions and reproduction commands</strong><br><span class="muted">for engineers and evaluators</span></p>
