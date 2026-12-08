@@ -30,6 +30,9 @@
 - title: Other languages
   items:
     - { title: Python, url: /docs/python/ }
+    - { title: "Node.js, Bun and Deno", url: /docs/nodejs/ }
+    - { title: Rust, url: /docs/rust/ }
+    - { title: C and C++, url: /docs/cpp/ }
 - title: Studio
   items:
     - { title: Studio basics, url: /docs/studio/ }

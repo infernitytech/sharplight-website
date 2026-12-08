@@ -1,7 +1,7 @@
 ---
 title: Hardware and providers
 lead: Execution providers, tested devices and device selection.
-description: Sharplight execution providers, covering Vulkan and CUDA GPUs, CPU, macOS, device features and fallbacks.
+description: Sharplight execution providers, covering Vulkan, CUDA, Metal and WebGPU, AMD GPUs, the CPU, the browser, device features and fallbacks.
 permalink: /docs/hardware/
 ---
 
@@ -12,10 +12,11 @@ permalink: /docs/hardware/
 | Architectures | x64, ARM64 | x64, ARM64 | ARM64 |
 | GPU | Vulkan; CUDA on NVIDIA (x64) | Vulkan; CUDA on NVIDIA | Metal (new); Vulkan through MoltenVK, opt-in |
 | CPU | yes | yes | yes |
+| Experimental | WebGPU (x64) | WebGPU (x64, ARM64) | WebGPU |
 
 Intel Macs are not supported. On NVIDIA GPUs both GPU providers are available: Vulkan is the default, CUDA is chosen
 per GPU (see [choosing between CUDA and Vulkan](#choosing-between-cuda-and-vulkan)). Windows on ARM64 has no NVIDIA
-driver and uses Vulkan.
+driver and uses Vulkan. AMD and Intel GPUs run on Vulkan.
 
 ## The Vulkan provider
 
@@ -67,18 +68,48 @@ in registration order, CUDA registers after Vulkan, and the first available GPU 
 
 The [benchmarks]({{ '/benchmarks/' | relative_url }}) name the provider of every Sharplight row.
 
+## AMD GPUs and the HIP provider
+
+AMD GPUs run models on the Vulkan provider. A native provider over AMD's HIP runtime (`Sharplight.Hip`) is in
+development: it lists the AMD GPUs ROCm sees and compiles kernels for RDNA (Radeon RX 6000 / 7000 / 9000) and Instinct
+GPUs (MI200, MI300, MI350), but it does not run models yet and is not published as a package.
+
+## The WebGPU provider (experimental)
+
+`Sharplight.WebGpu` runs the Vulkan provider's kernels through the WebGPU API: on the desktop over wgpu-native, which the
+`Sharplight.WebGpu.Runtime` package carries for Linux x64 / ARM64, Windows x64 and macOS. It is not part of
+`AddSharplight()` and runs at roughly half of Vulkan's speed, so it is meant for testing, not as the default.
+
+- **Studio:** Settings > Engine > *Experimental: WebGPU provider* (off by default, from the next start) adds a *WebGPU*
+  entry to each GPU's provider picker. *Automatic* stays on Vulkan.
+- **Command-line tool:** `--provider webgpu`.
+- **C API and language bindings:** name `webgpu` in the engine's providers and put the wgpu-native library next to the
+  Sharplight library (or set `SHARPLIGHT_WEBGPU_LIBRARY`).
+
+## In the browser
+
+The engine also runs inside a web page, compiled to WebAssembly: a chat model on the CPU provider in a web worker,
+downloaded once and kept in the browser's storage, nothing sent anywhere after the download. The
+[browser sample](https://github.com/infernitytech/sharplight/blob/main/docs/web.md) shows how to build and serve it. The
+WebGPU provider runs in Chrome and Edge 137 or later as well, with kernels precompiled for the browser's GPU; this is a
+technology preview, not a package yet.
+
 ## The CPU provider
 
 Vectorized kernels for x64 (AVX2, AVX-512 where present) and ARM64 (NEON). It runs every model the GPU provider runs
 and is the reference the GPU kernels are tested against. Kernels are compiled
 fully optimized on first use, independent of the application's JIT settings.
 
+- **Apple M4 and later:** int8 products of quantized ONNX models use the SME matrix unit, and batched products and
+  convolutions call Accelerate, which runs them on SME too.
+- **Intel Xeon 4th generation and later (Linux):** int8 products of quantized ONNX models use the AMX tile unit.
+
 ## macOS
 
 Discovery order is Metal, Vulkan (when MoltenVK is added), CPU. The command-line tool's `--provider metal|vulkan` picks one.
 
-- **Metal** (new, November 2026). The same kernel library as the Vulkan provider, compiled for Metal. In preview
-  builds only, and so far tested and measured on a virtualized machine only.
+- **Metal**. The same kernel library as the Vulkan provider, compiled for Metal, plus Metal 4 tensor operations for
+  matrix products on M5 / M6 GPUs. In preview builds; tested and measured on an Apple M6 Mac mini.
 - **Vulkan through MoltenVK**, an opt-in: add the `Sharplight.Vulkan.MoltenVK` package. The command-line tool and Studio
   ship Metal and CPU only. MoltenVK does not expose cooperative matrices, so the fallback kernels run.
 - **CPU**.
@@ -134,4 +165,6 @@ Source: [README](https://github.com/infernitytech/sharplight/blob/main/README.md
 [cuda.md](https://github.com/infernitytech/sharplight/blob/main/docs/cuda.md),
 [hardware.md](https://github.com/infernitytech/sharplight/blob/main/docs/hardware.md),
 [macos.md](https://github.com/infernitytech/sharplight/blob/main/docs/macos.md),
+[hip.md](https://github.com/infernitytech/sharplight/blob/main/docs/hip.md),
+[web.md](https://github.com/infernitytech/sharplight/blob/main/docs/web.md),
 [benchmarks.md](https://github.com/infernitytech/sharplight/blob/main/docs/benchmarks.md).

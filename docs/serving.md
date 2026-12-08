@@ -92,13 +92,12 @@ Each session of a chat model serves one request at a time:
 - `slots` (`--slots`, default 4 in the command; `ChatModelOptions.MaxConcurrentRequests`, default 1) above 1 runs that many independent sessions side by side, each with its
   own KV cache; they are not merged into one forward pass.
 - A session keeps its context, so the next turn of a conversation reads only the new part of the prompt.
-- Speculative decoding (draft heads, n-gram drafts) and structured output work per request.
+- Structured output works per request.
 - A full queue answers 429 with `Retry-After`. `/health/ready` answers 503 while a model loads or the server drains.
 
-`/metrics` exposes queue depth, running requests, time-to-first-token and inter-token histograms and speculation
-acceptance.
+`/metrics` exposes queue depth, running requests and time-to-first-token and inter-token histograms.
 
-Continuous batching (many requests in every forward pass), a prefix cache shared across requests, priorities and fair
+Continuous batching (many requests in every forward pass), a prefix cache shared across requests, speculative decoding, priorities and fair
 sharing between tenants are [Sharplight Server]({{ '/enterprise/' | relative_url }}) features; the many-requests
 [benchmarks]({{ '/benchmarks/' | relative_url }}) are measured with it.
 
