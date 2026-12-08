@@ -97,16 +97,9 @@ share between tenants are features of [Sharplight Server]({{ '/enterprise/' | re
 
 ## Speculative decoding
 
-The engine can draft several tokens and verify them in one pass. Greedy output stays token-identical; sampled output
-keeps the same distribution.
-
-Turn it on with `ChatModelOptions`:
-
-| Option | Source of drafts |
-|---|---|
-| `NgramDraftTokens` | prompt lookup; pays off for edits, code and quoting |
-| `MtpDraftTokens` | the model's multi-token-prediction head, where the checkpoint has one; takes precedence over `NgramDraftTokens` |
-
-The value is the number of draft tokens per step.
+The open engine decodes one token per step. Speculative decoding (drafts from the model's multi-token-prediction head,
+EAGLE-3 or DFlash drafters, or n-gram prompt lookup, verified in one pass) is a feature of
+[Sharplight Server]({{ '/enterprise/' | relative_url }}). The 0.6 alphas before it moved there had the options
+`ChatModelOptions.NgramDraftTokens` / `MtpDraftTokens`; they are gone.
 
 Source: [api-overview.md, sections 3 and 6](https://github.com/infernitytech/sharplight/blob/main/docs/api-overview.md).

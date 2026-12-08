@@ -114,14 +114,20 @@ var answer = await chat.GetResponseAsync("Why is the sky blue?");
 
 - **Formats**: GGUF, safetensors (including FP8, NVFP4, MXFP4, GPTQ, AWQ), ONNX, diffusers folders and single-file
   checkpoints, whisper.cpp. [Model formats]({{ '/docs/model-formats/' | relative_url }})
-- **Providers**: CUDA, Vulkan, Metal and CPU, with fallback kernels for features a device lacks.
+- **Providers**: CUDA, Vulkan, Metal and CPU (WebGPU experimental), with fallback kernels for features a device lacks.
   [Hardware]({{ '/docs/hardware/' | relative_url }})
 - **`.slm` packages**: one file with optimized graphs, weights and optional precompiled GPU code.
-- **Serving**: one request at a time per model with a bounded queue, multi-turn context reuse, speculative decoding,
+- **Serving**: one request at a time per model with a bounded queue, multi-turn context reuse,
   several models per process with load on demand and eviction. Continuous batching, a prefix cache shared across
-  requests and multi-node inference are [Sharplight Server]({{ '/enterprise/' | relative_url }}) features.
+  requests, speculative decoding and multi-node inference are [Sharplight Server]({{ '/enterprise/' | relative_url }}) features.
   [Open source and Server]({{ '/open-source/#open-source-and-sharplight-server' | relative_url }})
 - **Hub client**: search, download, verify and convert Hugging Face models from code or the command line.
+
+## Other languages
+
+The same engine is a native library with a C API (`Sharplight.Native`, no .NET runtime needed), with bindings for
+[Python]({{ '/docs/python/' | relative_url }}), [Node.js, Bun and Deno]({{ '/docs/nodejs/' | relative_url }}),
+[Rust]({{ '/docs/rust/' | relative_url }}) and [C and C++]({{ '/docs/cpp/' | relative_url }}).
 
 ## Packages
 
@@ -131,6 +137,7 @@ var answer = await chat.GetResponseAsync("Why is the sky blue?");
 | `Sharplight.Core` | Engine and task layer, tokenizers, chat templates, architectures, `.slm` |
 | `Sharplight.Cpu`, `Sharplight.Vulkan`, `Sharplight.Metal` | Execution providers |
 | `Sharplight.Cuda` | CUDA provider for NVIDIA GPUs (not part of `Sharplight`: add it and call `AddCudaProvider()`) |
+| `Sharplight.WebGpu` | Experimental WebGPU provider (not part of `Sharplight`; wgpu-native in `Sharplight.WebGpu.Runtime`) |
 | `Sharplight.Import.Gguf`, `.HuggingFace`, `.Onnx` | One importer per source format |
 | `Sharplight.AspNetCore` | OpenAI- and Anthropic-compatible HTTP endpoints |
 | `Sharplight.Extensions.AI` | `Microsoft.Extensions.AI` adapters |

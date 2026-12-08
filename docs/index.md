@@ -44,6 +44,9 @@ These pages describe the current development line. Long-form reference documents
 ## Other languages
 
 - [Python]({{ '/docs/python/' | relative_url }})
+- [Node.js, Bun and Deno]({{ '/docs/nodejs/' | relative_url }})
+- [Rust]({{ '/docs/rust/' | relative_url }})
+- [C and C++]({{ '/docs/cpp/' | relative_url }})
 
 ## Reference
 

@@ -78,8 +78,9 @@ Jekyll 4 site, published with GitHub Pages; the repository is public, so only pu
   Owner decisions P13 / P14 (#2028): Community is 2 GPUs **and** `community.cu` (4) capacity units (the calculator's Community fit
   checks both); the "Users" card says people using a chat assistant of their own on the server count like users of ours.
 - Open core (#1949, engine #1946-#1948): the open engine serves one request at a time per model (FIFO queue, optional
-  side-by-side sessions, per-request speculation, multi-turn context reuse); continuous batching, the cross-request
-  prefix cache, priorities / tenant fair share and multi-node (distributed) inference are Sharplight Server features.
+  side-by-side sessions, multi-turn context reuse); continuous batching, the cross-request prefix cache, speculative
+  decoding (engine #1947, since 2026-12-06), priorities / tenant fair share and multi-node (distributed) inference are
+  Sharplight Server features.
   Never claim them for the open packages. The comparison table is `_includes/editions-compare.html` (enterprise.md
   `#compare`, open-source.md); serving benchmark charts are labelled Sharplight Server (`server=true` of
   `benchmark-report.html`), single-stream charts are the open engine's. Keep in step with the engine README / docs.
@@ -87,6 +88,14 @@ Jekyll 4 site, published with GitHub Pages; the repository is public, so only pu
   `bindings/python/README.md` and `bindings/python/sharplight` (check names / keyword arguments against the code), `slots`
   wording per docs/c-api.md (one session by default, the rest queue; open-core rule above). Install says "not on PyPI yet"
   (GitHub release wheels or `SHARPLIGHT_LIBRARY`); switch it to `pip install sharplight` once engine #2047 publishes to PyPI.
+- Other language guides (#2457): `docs/nodejs.md` (Node.js / Bun / Deno), `docs/rust.md`, `docs/cpp.md` (C++ and plain C), same
+  shape as python.md, sidebar group "Other languages". Sources: the engine's `bindings/<lang>/README.md` and sources, `docs/c-api.md`.
+  npm / crates.io publish only from engine release branches: say "not on npm / crates.io yet" until a 0.6 release is out.
+  The bindings' READMEs / `sharplight.h` still say requests are "batched over the slots"; on the site write "runs them on its `slots`
+  sessions and queues the rest" (open-core rule).
+- Hardware page (`docs/hardware.md`): providers Vulkan, CUDA, Metal, CPU; WebGPU experimental (desktop over wgpu-native, Studio
+  opt-in, browser preview); AMD runs on Vulkan, the HIP provider is in development (engine docs/hip.md) — don't call it usable
+  until that doc says it runs models.
 - GDPR page (#1733): `enterprise-gdpr.md` (`/enterprise/gdpr/`, layout `page`), linked from enterprise.md's "Your data
   stays with you" benefit and the FAQ. Its only source is sharplight-server `docs/gdpr.md`; it lists only what that doc
   says is built (not the gaps of its §9). When a gap closes there (per-user export, MFA requirement, cluster chat
