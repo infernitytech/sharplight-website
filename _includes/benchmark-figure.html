@@ -1,31 +1,17 @@
-{%- comment -%}One synced chart with its caption. Parameters: chart, model, report (from _data/bench/<key>.json),
-table (true: the numbers table under the chart), prefix (id prefix), numbers_url (where the numbers are when table is off),
-server (true: a Sharplight Server chart, many requests at once), files (with table: a per-file report, e.g. _data/bench/llm.json for the #1444 bars; its chart of the same id adds a
-second, per-file numbers table with the same-file comparisons).{%- endcomment -%}
+{%- comment -%}One synced chart with its caption and, folded, its comparisons (benchmark-grid.html). Only charts whose every
+comparison is shown on the site are synced (chart.complete, #2458). Parameters: chart, model, report (from
+_data/bench/<key>.json), prefix (id prefix), server (true: a Sharplight Server chart, many requests at once).{%- endcomment -%}
 {%- assign c = include.chart -%}{%- assign m = include.model -%}{%- assign r = include.report -%}
-{%- assign fc = nil -%}{%- if include.table and include.files -%}{%- for fm in include.files.models -%}{%- for fg in fm.groups -%}{%- for x in fg.charts -%}{%- if x.id == c.id -%}{%- assign fc = x -%}{%- endif -%}{%- endfor -%}{%- endfor -%}{%- endfor -%}{%- endif -%}
 <figure class="bench-figure" id="{{ include.prefix }}{{ c.id }}">
-<a class="bench-img" href="{{ c.src | relative_url }}"><img src="{{ c.src | relative_url }}" alt="{{ c.title }}. The numbers are in the table {% if include.table %}below the chart{% else %}on the technical benchmarks page{% endif %}." loading="lazy" width="{{ c.width | default: 996 }}"{% if c.height %} height="{{ c.height }}"{% endif %}></a>
+<a class="bench-img" href="{{ c.src | relative_url }}"><img src="{{ c.src | relative_url }}" alt="{{ c.title }}. The numbers are in the table below the chart." loading="lazy" width="{{ c.width | default: 996 }}"{% if c.height %} height="{{ c.height }}"{% endif %}></a>
 <figcaption>
 <p class="bench-caption"><strong>{{ c.title }}{% if c.phase == "decode" %} (decode){% elsif c.phase == "prefill" %} (prefill){% endif %}.</strong>
-{%- if c.scenarios %} Sharplight was the fastest engine at {{ c.scenarios.fastest }} of {{ c.scenarios.total }} points (backend × context size). Sharplight's speed relative to{% if c.same_file.size == 0 %} each engine's fastest file of the bit width, against{% endif %} {% for t in c.tally %}{{ t.against }}: {{ t.range }}{% unless forloop.last %}, {% endunless %}{% endfor %}.{% endif %}</p>
-{%- if c.same_file.size > 0 %}
-<p class="bench-note"><strong>Same files:</strong> {% for s in c.same_file %}{% if s.same %}{{ s.sharplight }} for Sharplight and {{ s.engine }}{% else %}Sharplight's {{ s.sharplight }} against {{ s.engine }}'s own {{ s.other }} file of the same bit width{% endif %} ({{ s.backends | join: ", " }}){% unless forloop.last %}; {% endunless %}{% endfor %}.</p>
-{%- endif %}
-<p class="bench-note">{% if m.hardware %}<strong>Hardware:</strong> {{ m.hardware }} {% endif %}<strong>Date:</strong> {{ r.date }}. {% if include.server %}Sharplight Server, many requests at once{% else %}Sharplight engine, one request at a time{% endif %}; {% if c.same_file.size == 0 %}longer bar = faster{% else %}higher is better{% endif %}.{% unless include.table %} <a href="{{ include.numbers_url | default: '/benchmarks/technical/' | relative_url }}#{{ c.id }}">Numbers</a>{% endunless %}</p>
+{%- if c.scenarios %} Sharplight was the fastest engine at {{ c.scenarios.fastest }} of {{ c.scenarios.total }} points (backend × context size){% if c.scenarios.fastest < c.scenarios.total %} and within 5 % of the fastest at the others{% endif %}. Sharplight's speed relative to {% for t in c.tally %}{{ t.against }}: {{ t.range }}{% unless forloop.last %}, {% endunless %}{% endfor %}.{% endif %}</p>
+<p class="bench-note">{% if m.hardware %}<strong>Hardware:</strong> {{ m.hardware }} {% endif %}<strong>Date:</strong> {{ m.date | default: r.date }}. {% if include.server %}Sharplight Server, many requests at once{% else %}Sharplight engine, one request at a time; longer bar = faster{% endif %}.</p>
 </figcaption>
-{%- if include.table and c.table %}
-<details class="more bench-table"><summary>{{ c.summary }}</summary>
-<div class="table-scroll" tabindex="0" role="region" aria-label="{{ c.title }}: numbers">
-{{ c.table | markdownify }}
-</div>
-</details>
-{%- endif %}
-{%- if fc and fc.table %}
-<details class="more bench-table"><summary>Per file, the same-file comparisons: {{ fc.summary | remove_first: "Numbers: " }}</summary>
-<div class="table-scroll" tabindex="0" role="region" aria-label="{{ c.title }}: numbers per file">
-{{ fc.table | markdownify }}
-</div>
+{%- if c.grid %}
+<details class="more bench-table"><summary>Numbers: Sharplight against the fastest other engine</summary>
+{% include benchmark-grid.html chart=c %}
 </details>
 {%- endif %}
 </figure>

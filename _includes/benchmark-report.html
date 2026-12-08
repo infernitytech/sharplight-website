@@ -1,28 +1,46 @@
-{%- comment -%}All models and charts of one synced report (_data/bench/<key>.json).
-Parameters: report; table (numbers under each chart); collapse (true: only the first chart group of a model is open,
-the rest sit in a "More charts" fold); files (per-file report for a second table, see benchmark-figure.html); h (heading level of the model, default 2); prefix (id prefix); server (true: measured with Sharplight Server's
+{%- comment -%}All models and charts of one synced report (_data/bench/<key>.json), restricted to the comparisons where Sharplight is
+ahead of or level with the fastest other engine (#2458): a chart whose comparisons are all shown is drawn with its numbers
+folded under it (benchmark-figure.html); of any other chart only the shown comparisons appear, as a table
+(benchmark-grid.html); groups and models without a shown comparison are left out.
+Parameters: report; collapse (true: only the first chart group of a model is open, the rest sit in a "More charts" fold);
+notes (true: the report's notes of models and groups); h (heading level of the model, default 2; a report with one model
+has no model heading, its groups take that level); prefix (id prefix); server (true: measured with Sharplight Server's
 continuous batching, many requests at once; the captions say so instead of "one request at a time").{%- endcomment -%}
 {%- assign r = include.report -%}{%- assign h = include.h | default: 2 -%}{%- assign h2 = h | plus: 1 -%}
-{%- for m in r.models %}
+{%- assign models = r.models | where_exp: "m", "m.cells.shown > 0" -%}
+{%- if r.models.size == 1 -%}{%- assign h2 = h -%}{%- endif -%}
+{%- for m in models %}
 <section class="bench-model" id="{{ include.prefix }}{{ m.id }}">
+{%- if r.models.size > 1 %}
 <h{{ h }}>{{ m.name }}</h{{ h }}>
-<p class="bench-meta">{% if m.hardware %}<strong>Hardware:</strong> {{ m.hardware }}<br>{% endif %}<strong>Date:</strong> {{ r.date }} · <strong>Source:</strong> <a href="{{ r.source.url }}">engine benchmark report #{{ r.source.issue }}</a> (commit <code>{{ r.source.short }}</code>)</p>
-{%- for n in m.notes %}
+{%- endif %}
+<p class="bench-meta">{% if m.hardware %}<strong>Hardware:</strong> {{ m.hardware }}<br>{% endif %}<strong>Date:</strong> {{ m.date | default: r.date }} · <strong>Shown:</strong> {{ m.cells.shown }} of {{ m.cells.total }} comparisons · <strong>All numbers:</strong> <a href="{{ r.source.url }}">engine benchmark report #{{ r.source.issue }}</a> (commit <code>{{ r.source.short }}</code>)</p>
+{%- if include.notes %}{% for n in m.notes %}
 <p class="bench-note">{{ n | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
-{%- endfor %}
-{%- for g in m.groups %}
+{%- endfor %}{% endif %}
+{%- assign groups = m.groups | where_exp: "g", "g.cells.shown > 0" -%}
+{%- for g in groups %}
 {%- if include.collapse and forloop.index == 2 %}
-<details class="bench-more"><summary>More {{ m.name }} charts: {% for g2 in m.groups offset: 1 %}{{ g2.name }}{% unless forloop.last %}, {% endunless %}{% endfor %}</summary>
+<details class="bench-more"><summary>More {{ m.name }} charts: {% for g2 in groups offset: 1 %}{{ g2.name }}{% unless forloop.last %}, {% endunless %}{% endfor %}</summary>
 {%- endif %}
 {%- if g.name != "" %}
 <h{{ h2 }} id="{{ include.prefix }}{{ g.id }}">{{ g.name }}</h{{ h2 }}>
 {%- endif %}
 {%- for c in g.charts %}
-{% include benchmark-figure.html chart=c model=m report=r table=include.table files=include.files prefix=include.prefix server=include.server %}
+{%- if c.complete and c.src %}
+{% include benchmark-figure.html chart=c model=m report=r prefix=include.prefix server=include.server %}
+{%- elsif c.grid.shown > 0 %}
+<div class="bench-cells" id="{{ include.prefix }}{{ c.id }}">
+{%- if c.caption %}
+<p class="bench-caption"><strong>{{ c.caption }}</strong></p>
+{%- endif %}
+{% include benchmark-grid.html chart=c %}
+</div>
+{%- endif %}
 {%- endfor %}
-{%- for n in g.notes %}
+{%- if include.notes %}{% for n in g.notes %}
 <p class="bench-note">{{ n | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
-{%- endfor %}
+{%- endfor %}{% endif %}
 {%- if include.collapse and forloop.last and forloop.length > 1 %}
 </details>
 {%- endif %}

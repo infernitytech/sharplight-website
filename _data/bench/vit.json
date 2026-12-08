@@ -1,0 +1,926 @@
+{
+ "title": "Vision transformers via ONNX on the Mac mini — Sharplight Metal / CPU vs ONNX Runtime CoreML EP / CPU EP, next to #1491's CUDA / Vulkan / CPU matrix (Apple M6, 16 GB)",
+ "date": "2026-12-05",
+ "intro": [],
+ "models": [
+  {
+   "name": "Results",
+   "id": "results",
+   "notes": [
+    "Sharplight is the fastest engine in **45 of 93** comparisons (model x precision x batch x device class: Sharplight's faster GPU backend against the fastest of ORT CUDA EP / ORT TensorRT EP / TensorRT, Sharplight CPU against ORT CPU EP, on the Mac mini Sharplight Metal against ORT CoreML EP, Sharplight CPU (arm64) against ORT CPU EP (arm64); a cell that failed the quality gate is never the fastest). Measured 2026-12-05."
+   ],
+   "hardware": null,
+   "groups": [
+    {
+     "name": "ViT-B/16 (google/vit-base-patch16-224)",
+     "id": "results-vit-b-16-google-vit-base-patch16-224",
+     "notes": [
+      "Sharplight fastest in 24 of 48."
+     ],
+     "charts": [
+      {
+       "title": "ViT-B/16 (google/vit-base-patch16-224), fp32: images/s",
+       "label": "images/s",
+       "file": null,
+       "src": null,
+       "id": "vit-b16-fp32",
+       "phase": null,
+       "summary": "Numbers: ViT-B/16 (google/vit-base-patch16-224), fp32 (images/s, median / p90 latency per batch)",
+       "grid": {
+        "cols": [
+         {
+          "label": "Batch 1",
+          "better": "higher"
+         },
+         {
+          "label": "Batch 8",
+          "better": "higher"
+         },
+         {
+          "label": "Batch 32",
+          "better": "higher"
+         }
+        ],
+        "rows": [
+         {
+          "label": "CUDA (RTX PRO 6000)",
+          "cells": [
+           {
+            "ours": "1,086",
+            "other": "1,024",
+            "by": "TensorRT",
+            "x": "1.06×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "2,487",
+            "other": "2,084",
+            "by": "TensorRT",
+            "x": "1.19×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "3,329",
+            "other": "2,392",
+            "by": "TensorRT",
+            "x": "1.39×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "Vulkan (RTX PRO 6000)",
+          "cells": [
+           null,
+           {
+            "ours": "2,341",
+            "other": "2,084",
+            "by": "TensorRT",
+            "x": "1.12×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "3,152",
+            "other": "2,392",
+            "by": "TensorRT",
+            "x": "1.32×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CPU (Ryzen 9 9950X)",
+          "cells": [
+           {
+            "ours": "43.1",
+            "other": "36.6",
+            "by": "ONNX Runtime CPU EP",
+            "x": "1.18×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "67.2",
+            "other": "42.3",
+            "by": "ONNX Runtime CPU EP",
+            "x": "1.59×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "63.4",
+            "other": "37.4",
+            "by": "ONNX Runtime CPU EP",
+            "x": "1.70×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "Metal (Apple M6)",
+          "cells": [
+           null,
+           null,
+           {
+            "ours": "105",
+            "other": "99.3",
+            "by": "ONNX Runtime CoreML EP",
+            "x": "1.06×",
+            "cls": "ahead"
+           }
+          ]
+         }
+        ],
+        "shown": 9,
+        "ahead": 9,
+        "level": 0,
+        "total": 15,
+        "unit": "images per second"
+       },
+       "caption": "fp32",
+       "complete": false,
+       "width": null,
+       "height": null
+      },
+      {
+       "title": "ViT-B/16 (google/vit-base-patch16-224), fp16: images/s",
+       "label": "images/s",
+       "file": null,
+       "src": null,
+       "id": "vit-b16-fp16",
+       "phase": null,
+       "summary": "Numbers: ViT-B/16 (google/vit-base-patch16-224), fp16 (images/s, median / p90 latency per batch)",
+       "grid": {
+        "cols": [
+         {
+          "label": "Batch 1",
+          "better": "higher"
+         },
+         {
+          "label": "Batch 8",
+          "better": "higher"
+         },
+         {
+          "label": "Batch 32",
+          "better": "higher"
+         }
+        ],
+        "rows": [
+         {
+          "label": "CPU (Ryzen 9 9950X)",
+          "cells": [
+           {
+            "ours": "48.6",
+            "other": "28.2",
+            "by": "ONNX Runtime CPU EP",
+            "x": "1.72×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "62.7",
+            "other": "34.7",
+            "by": "ONNX Runtime CPU EP",
+            "x": "1.81×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "48.4",
+            "other": "27.2",
+            "by": "ONNX Runtime CPU EP",
+            "x": "1.78×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "Metal (Apple M6)",
+          "cells": [
+           {
+            "ours": "189",
+            "other": "111",
+            "by": "ONNX Runtime CoreML EP",
+            "x": "1.70×",
+            "cls": "ahead"
+           },
+           null,
+           null
+          ]
+         }
+        ],
+        "shown": 4,
+        "ahead": 4,
+        "level": 0,
+        "total": 15,
+        "unit": "images per second"
+       },
+       "caption": "fp16",
+       "complete": false,
+       "width": null,
+       "height": null
+      },
+      {
+       "title": "ViT-B/16 (google/vit-base-patch16-224), int8, static QDQ (calibrated): images/s",
+       "label": "images/s",
+       "file": null,
+       "src": null,
+       "id": "vit-b16-int8-qdq",
+       "phase": null,
+       "summary": "Numbers: ViT-B/16 (google/vit-base-patch16-224), int8, static QDQ (calibrated) (images/s, median / p90 latency per batch)",
+       "grid": {
+        "cols": [
+         {
+          "label": "Batch 1",
+          "better": "higher"
+         },
+         {
+          "label": "Batch 8",
+          "better": "higher"
+         },
+         {
+          "label": "Batch 32",
+          "better": "higher"
+         }
+        ],
+        "rows": [
+         {
+          "label": "CPU (Ryzen 9 9950X)",
+          "cells": [
+           {
+            "ours": "36.6",
+            "other": "14.1",
+            "by": "ONNX Runtime CPU EP",
+            "x": "2.60×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "47.1",
+            "other": "32.0",
+            "by": "ONNX Runtime CPU EP",
+            "x": "1.47×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "32.3",
+            "other": "33.4",
+            "by": "ONNX Runtime CPU EP",
+            "x": "0.97×",
+            "cls": "level"
+           }
+          ]
+         },
+         {
+          "label": "Metal (Apple M6)",
+          "cells": [
+           {
+            "ours": "124",
+            "other": "7.8",
+            "by": "ONNX Runtime CoreML EP",
+            "x": "15.90×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "151",
+            "other": "19.9",
+            "by": "ONNX Runtime CoreML EP",
+            "x": "7.59×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "158",
+            "other": "34.5",
+            "by": "ONNX Runtime CoreML EP",
+            "x": "4.58×",
+            "cls": "ahead"
+           }
+          ]
+         }
+        ],
+        "shown": 6,
+        "ahead": 5,
+        "level": 1,
+        "total": 15,
+        "unit": "images per second"
+       },
+       "caption": "int8, static QDQ (calibrated)",
+       "complete": false,
+       "width": null,
+       "height": null
+      },
+      {
+       "title": "ViT-B/16 (google/vit-base-patch16-224), int8, dynamic (Hub file): images/s",
+       "label": "images/s",
+       "file": null,
+       "src": null,
+       "id": "vit-b16-int8-dyn",
+       "phase": null,
+       "summary": "Numbers: ViT-B/16 (google/vit-base-patch16-224), int8, dynamic (Hub file) (images/s, median / p90 latency per batch)",
+       "grid": {
+        "cols": [
+         {
+          "label": "Batch 1",
+          "better": "higher"
+         },
+         {
+          "label": "Batch 8",
+          "better": "higher"
+         },
+         {
+          "label": "Batch 32",
+          "better": "higher"
+         }
+        ],
+        "rows": [
+         {
+          "label": "CUDA (RTX PRO 6000)",
+          "cells": [
+           {
+            "ours": "484",
+            "other": "21.8",
+            "by": "ONNX Runtime CUDA EP",
+            "x": "22.20×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "772",
+            "other": "43.5",
+            "by": "ONNX Runtime CUDA EP",
+            "x": "17.75×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "842",
+            "other": "32.5",
+            "by": "ONNX Runtime CUDA EP",
+            "x": "25.91×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "Vulkan (RTX PRO 6000)",
+          "cells": [
+           {
+            "ours": "108",
+            "other": "21.8",
+            "by": "ONNX Runtime CUDA EP",
+            "x": "4.95×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "121",
+            "other": "43.5",
+            "by": "ONNX Runtime CUDA EP",
+            "x": "2.78×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "117",
+            "other": "32.5",
+            "by": "ONNX Runtime CUDA EP",
+            "x": "3.60×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "Metal (Apple M6)",
+          "cells": [
+           {
+            "ours": "167",
+            "other": "18.0",
+            "by": "ONNX Runtime CoreML EP",
+            "x": "9.28×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "196",
+            "other": "23.4",
+            "by": "ONNX Runtime CoreML EP",
+            "x": "8.38×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "193",
+            "other": "24.6",
+            "by": "ONNX Runtime CoreML EP",
+            "x": "7.85×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CPU (Apple M6)",
+          "cells": [
+           {
+            "ours": "31.7",
+            "other": "29.8",
+            "by": "ONNX Runtime CPU EP",
+            "x": "1.06×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "33.0",
+            "other": "28.9",
+            "by": "ONNX Runtime CPU EP",
+            "x": "1.14×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "28.6",
+            "other": "29.8",
+            "by": "ONNX Runtime CPU EP",
+            "x": "0.96×",
+            "cls": "level"
+           }
+          ]
+         }
+        ],
+        "shown": 12,
+        "ahead": 11,
+        "level": 1,
+        "total": 15,
+        "unit": "images per second"
+       },
+       "caption": "int8, dynamic (Hub file)",
+       "complete": false,
+       "width": null,
+       "height": null
+      }
+     ],
+     "cells": {
+      "shown": 31,
+      "ahead": 29,
+      "level": 2,
+      "total": 60
+     }
+    },
+    {
+     "name": "DINOv2 ViT-L/14 (facebook/dinov2-large)",
+     "id": "results-dinov2-vit-l-14-facebook-dinov2-large",
+     "notes": [],
+     "charts": [
+      {
+       "title": "DINOv2 ViT-L/14 (facebook/dinov2-large), fp32: images/s",
+       "label": "images/s",
+       "file": null,
+       "src": null,
+       "id": "dinov2-l14-fp32",
+       "phase": null,
+       "summary": "Numbers: DINOv2 ViT-L/14 (facebook/dinov2-large), fp32 (images/s, median / p90 latency per batch)",
+       "grid": {
+        "cols": [
+         {
+          "label": "Batch 1",
+          "better": "higher"
+         },
+         {
+          "label": "Batch 8",
+          "better": "higher"
+         },
+         {
+          "label": "Batch 32",
+          "better": "higher"
+         }
+        ],
+        "rows": [
+         {
+          "label": "CUDA (RTX PRO 6000)",
+          "cells": [
+           {
+            "ours": "317",
+            "other": "300",
+            "by": "TensorRT",
+            "x": "1.06×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "613",
+            "other": "499",
+            "by": "TensorRT",
+            "x": "1.23×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "771",
+            "other": "505",
+            "by": "TensorRT",
+            "x": "1.53×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "Vulkan (RTX PRO 6000)",
+          "cells": [
+           {
+            "ours": "290",
+            "other": "300",
+            "by": "TensorRT",
+            "x": "0.97×",
+            "cls": "level"
+           },
+           {
+            "ours": "591",
+            "other": "499",
+            "by": "TensorRT",
+            "x": "1.18×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "717",
+            "other": "505",
+            "by": "TensorRT",
+            "x": "1.42×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CPU (Ryzen 9 9950X)",
+          "cells": [
+           {
+            "ours": "10.9",
+            "other": "6.6",
+            "by": "ONNX Runtime CPU EP",
+            "x": "1.65×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "14.1",
+            "other": "8.2",
+            "by": "ONNX Runtime CPU EP",
+            "x": "1.72×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "13.2",
+            "other": "7.2",
+            "by": "ONNX Runtime CPU EP",
+            "x": "1.83×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "Metal (Apple M6)",
+          "cells": [
+           null,
+           null,
+           {
+            "ours": "24.8",
+            "other": "24.8",
+            "by": "ONNX Runtime CoreML EP",
+            "x": "1.00×",
+            "cls": "level"
+           }
+          ]
+         }
+        ],
+        "shown": 10,
+        "ahead": 8,
+        "level": 2,
+        "total": 14,
+        "unit": "images per second"
+       },
+       "caption": "fp32",
+       "complete": false,
+       "width": null,
+       "height": null
+      },
+      {
+       "title": "DINOv2 ViT-L/14 (facebook/dinov2-large), fp16: images/s",
+       "label": "images/s",
+       "file": null,
+       "src": null,
+       "id": "dinov2-l14-fp16",
+       "phase": null,
+       "summary": "Numbers: DINOv2 ViT-L/14 (facebook/dinov2-large), fp16 (images/s, median / p90 latency per batch)",
+       "grid": {
+        "cols": [
+         {
+          "label": "Batch 1",
+          "better": "higher"
+         },
+         {
+          "label": "Batch 8",
+          "better": "higher"
+         },
+         {
+          "label": "Batch 32",
+          "better": "higher"
+         }
+        ],
+        "rows": [
+         {
+          "label": "CPU (Ryzen 9 9950X)",
+          "cells": [
+           {
+            "ours": "11.2",
+            "other": "5.5",
+            "by": "ONNX Runtime CPU EP",
+            "x": "2.04×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "14.7",
+            "other": "6.5",
+            "by": "ONNX Runtime CPU EP",
+            "x": "2.26×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "10.7",
+            "other": "5.2",
+            "by": "ONNX Runtime CPU EP",
+            "x": "2.06×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "Metal (Apple M6)",
+          "cells": [
+           null,
+           null,
+           {
+            "ours": "36.4",
+            "other": "2.2",
+            "by": "ONNX Runtime CoreML EP",
+            "x": "16.55×",
+            "cls": "ahead"
+           }
+          ]
+         }
+        ],
+        "shown": 4,
+        "ahead": 4,
+        "level": 0,
+        "total": 15,
+        "unit": "images per second"
+       },
+       "caption": "fp16",
+       "complete": false,
+       "width": null,
+       "height": null
+      },
+      {
+       "title": "DINOv2 ViT-L/14 (facebook/dinov2-large), int8, static QDQ (calibrated): images/s",
+       "label": "images/s",
+       "file": null,
+       "src": null,
+       "id": "dinov2-l14-int8-qdq",
+       "phase": null,
+       "summary": "Numbers: DINOv2 ViT-L/14 (facebook/dinov2-large), int8, static QDQ (calibrated) (images/s, median / p90 latency per batch)",
+       "grid": {
+        "cols": [
+         {
+          "label": "Batch 1",
+          "better": "higher"
+         },
+         {
+          "label": "Batch 8",
+          "better": "higher"
+         },
+         {
+          "label": "Batch 32",
+          "better": "higher"
+         }
+        ],
+        "rows": [
+         {
+          "label": "CUDA (RTX PRO 6000)",
+          "cells": [
+           null,
+           null,
+           {
+            "ours": "738",
+            "other": "767",
+            "by": "TensorRT",
+            "x": "0.96×",
+            "cls": "level"
+           }
+          ]
+         },
+         {
+          "label": "CPU (Ryzen 9 9950X)",
+          "cells": [
+           {
+            "ours": "10.8",
+            "other": "3.4",
+            "by": "ONNX Runtime CPU EP",
+            "x": "3.18×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "10.8",
+            "other": "7.3",
+            "by": "ONNX Runtime CPU EP",
+            "x": "1.48×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "7.6",
+            "other": "7.3",
+            "by": "ONNX Runtime CPU EP",
+            "x": "1.04×",
+            "cls": "level"
+           }
+          ]
+         },
+         {
+          "label": "Metal (Apple M6)",
+          "cells": [
+           {
+            "ours": "30.1",
+            "other": "2.2",
+            "by": "ONNX Runtime CoreML EP",
+            "x": "13.68×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "37.1",
+            "other": "5.6",
+            "by": "ONNX Runtime CoreML EP",
+            "x": "6.63×",
+            "cls": "ahead"
+           },
+           null
+          ]
+         },
+         {
+          "label": "CPU (Apple M6)",
+          "cells": [
+           {
+            "ours": "5.1",
+            "other": "5.2",
+            "by": "ONNX Runtime CPU EP",
+            "x": "0.98×",
+            "cls": "level"
+           },
+           null,
+           null
+          ]
+         }
+        ],
+        "shown": 7,
+        "ahead": 4,
+        "level": 3,
+        "total": 14,
+        "unit": "images per second"
+       },
+       "caption": "int8, static QDQ (calibrated)",
+       "complete": false,
+       "width": null,
+       "height": null
+      },
+      {
+       "title": "DINOv2 ViT-L/14 (facebook/dinov2-large), int8, dynamic (Hub file): images/s",
+       "label": "images/s",
+       "file": null,
+       "src": null,
+       "id": "dinov2-l14-int8-dyn",
+       "phase": null,
+       "summary": "Numbers: DINOv2 ViT-L/14 (facebook/dinov2-large), int8, dynamic (Hub file) (images/s, median / p90 latency per batch)",
+       "grid": {
+        "cols": [
+         {
+          "label": "Batch 1",
+          "better": "higher"
+         },
+         {
+          "label": "Batch 8",
+          "better": "higher"
+         },
+         {
+          "label": "Batch 32",
+          "better": "higher"
+         }
+        ],
+        "rows": [
+         {
+          "label": "CUDA (RTX PRO 6000)",
+          "cells": [
+           {
+            "ours": "157",
+            "other": "7.2",
+            "by": "ONNX Runtime CUDA EP",
+            "x": "21.81×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "217",
+            "other": "13.3",
+            "by": "ONNX Runtime CUDA EP",
+            "x": "16.32×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "179",
+            "other": "11.3",
+            "by": "ONNX Runtime CUDA EP",
+            "x": "15.84×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "Vulkan (RTX PRO 6000)",
+          "cells": [
+           {
+            "ours": "32.2",
+            "other": "7.2",
+            "by": "ONNX Runtime CUDA EP",
+            "x": "4.47×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "34.9",
+            "other": "13.3",
+            "by": "ONNX Runtime CUDA EP",
+            "x": "2.62×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "21.6",
+            "other": "11.3",
+            "by": "ONNX Runtime CUDA EP",
+            "x": "1.91×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "Metal (Apple M6)",
+          "cells": [
+           {
+            "ours": "42.4",
+            "other": "4.6",
+            "by": "ONNX Runtime CoreML EP",
+            "x": "9.22×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "50.4",
+            "other": "5.6",
+            "by": "ONNX Runtime CoreML EP",
+            "x": "9.00×",
+            "cls": "ahead"
+           },
+           null
+          ]
+         }
+        ],
+        "shown": 8,
+        "ahead": 8,
+        "level": 0,
+        "total": 14,
+        "unit": "images per second"
+       },
+       "caption": "int8, dynamic (Hub file)",
+       "complete": false,
+       "width": null,
+       "height": null
+      }
+     ],
+     "cells": {
+      "shown": 29,
+      "ahead": 24,
+      "level": 5,
+      "total": 57
+     }
+    }
+   ],
+   "tally": [],
+   "scenarios": null,
+   "backends": [],
+   "engines": [],
+   "hardware_short": null,
+   "cells": {
+    "shown": 60,
+    "ahead": 53,
+    "level": 7,
+    "total": 117
+   }
+  }
+ ],
+ "footer": [
+  "Sharplight fastest in 21 of 45."
+ ],
+ "tally": [],
+ "scenarios": null,
+ "engines": [],
+ "hardware_short": null,
+ "cells": {
+  "shown": 60,
+  "ahead": 53,
+  "level": 7,
+  "total": 117
+ },
+ "key": "vit",
+ "source": {
+  "issue": "1493",
+  "commit": "d6821a537d92a6fde79a8da170afcad88e04066b",
+  "short": "d6821a537",
+  "committed": "2026-12-06",
+  "url": "https://github.com/infernitytech/sharplight/blob/d6821a537d92a6fde79a8da170afcad88e04066b/docs/benchmarks/1493.md",
+  "path": "docs/benchmarks/1493.md"
+ }
+}

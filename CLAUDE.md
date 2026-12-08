@@ -9,14 +9,20 @@ Jekyll 4 site, published with GitHub Pages; the repository is public, so only pu
   (`.vendor-podman/` is git-ignored).
 - Internal links: `python3 scripts/check-links.py _site /sharplight-website`.
 - Benchmarks: `python3 scripts/sync-benchmarks.py` (engine checkout at `../sharplight`) copies the engine's benchmark
-  reports (charts + numbers + source commit) into `assets/benchmarks/<key>/` and `_data/bench/<key>.json`; the pages
-  (`benchmarks*.md`, `_includes/benchmark-*.html`) render only that data. Keys and refresh steps: README.md.
-- Charts are always the engine's bar charts (`llm_bars`, #1444 style), never the #1392 line charts; `llm` supplies only
-  the same-file claim / tiles / summary and the per-file tables (`files=` of `benchmark-report.html`).
+  reports (numbers + source commit, charts) into `_data/bench/<key>.json` and `assets/benchmarks/<key>/`; the pages
+  (`benchmarks.md`, `_includes/benchmark-*.html`) render only that data. Keys and refresh steps: README.md.
+- The benchmark page shows only comparisons where Sharplight is ahead of or level with (±5 %) the fastest other engine
+  (owner request #2458). The script filters: per chart a `grid` of the shown cells, a chart only when all its cells are shown,
+  nothing that is behind in `_data/bench`. Keep the page honest about it: the "What this page shows" rule, "Shown: N of M
+  comparisons" per section and the link to the full engine report stay. One page: `/benchmarks/technical/` only redirects.
+- Charts are the engine's bar charts (`llm_bars`, #1444 style), never the #1392 line charts; `llm` supplies only
+  the same-file claim / tiles.
 - Data: `scripts/sync-data.py` (catalog, Studio releases), `scripts/sync-icons.py` (icon set from the engine's
   `design/icons.json` into `_data/icons.json`; draw with `{% include icon.html name="bolt" %}`).
 - Design tokens: `scripts/sync-tokens.py` copies the engine's generated `src/Sharplight.DesignTokens/wwwroot/sharplight-tokens.css`
   to `assets/css/tokens.css` (never edit it by hand; change `design/tokens.json` in the engine and re-sync).
+- Mac mini: Homebrew's Ruby, `PATH=/opt/homebrew/opt/ruby@3.3/bin:$PATH bundle install && bundle exec jekyll build`
+  (set `bundle config set --local path <dir outside the repo>` first; the system Ruby 2.6 is too old).
 - No Ruby/podman on a machine: `micromamba create -p <dir> -c conda-forge ruby=3.3 compilers make` works without root.
 
 ## Layout and components

@@ -3,7 +3,7 @@
 
     python3 scripts/sync-benchmarks.py [--engine ../sharplight] [--report llm=1392] [--report serving=1945] [--only serving] ...
 
-For every report key (default: llm=1392, llm_bars=1444, serving=1945, vit=1491) it reads <engine>/docs/benchmarks/<issue>.md, the
+For every report key (default: llm=1392, llm_bars=1444, serving=1945, vit=1493, onnx=2439) it reads <engine>/docs/benchmarks/<issue>.md, the
 report written by the engine's bench scripts (bench/s1292/simple_report.py for the LLM matrix), and its chart folder
 <engine>/docs/benchmarks/<issue>/*.svg. It writes, relative to the website root:
 
@@ -11,6 +11,11 @@ report written by the engine's bench scripts (bench/s1292/simple_report.py for t
 - _data/bench/<key>.json: the report's structure (models, chart groups, charts, numbers tables as Markdown), the tallies
   computed from the tables (Sharplight against each reference engine, same file, same backend; scenarios where
   Sharplight is the fastest engine) and the source: engine commit, date and URL of the report.
+  Per chart also a `grid` (#2458): every comparison of the chart as one cell, Sharplight against the fastest other engine
+  of the same file / bit width and backend or device, classed with the engine reports' +-5 % band (ahead / level / behind).
+  The site shows the cells that are ahead or level, so the grid holds only those (`shown` of `total`); a chart whose cells
+  are all shown is `complete`, and only complete charts are copied and drawn. The reports' full numbers tables are not
+  copied: they stay in the engine repository, which every section links.
 
 Reports that do not exist in the engine repository yet are skipped, and their data file stays as it is (or absent), so the
 pages show those sections only once the engine has the report. The site never contains typed-in numbers: re-run this
@@ -22,7 +27,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 GITHUB = "https://github.com/infernitytech/sharplight"
 # llm: same-file line charts (the claim, tiles and same-file tallies + per-file tables);
 # llm_bars: the same numbers as bar charts (every chart on the site: benchmarks pages and the home page teaser).
-DEFAULT_REPORTS = {"llm": "1392", "llm_bars": "1444", "serving": "1945", "vit": "1491"}
+DEFAULT_REPORTS = {"llm": "1392", "llm_bars": "1444", "serving": "1945", "vit": "1493", "onnx": "2439"}
+# How a report's comparisons become grid cells (see the grid functions below). llm supplies only the claim and its tallies.
+GRIDS = {"llm_bars": "contexts", "serving": "serving", "vit": "batches", "onnx": "onnx"}
+BAND = 0.05  # the engine reports' band (bench/s1945/tally.py, "Below 0.95x of the fastest engine"): behind = 5 % or more worse
 PHASES = {"tg": "decode", "pp": "prefill"}
 
 
@@ -282,6 +290,241 @@ def parse_report(md_path, report_url, report_dir_url, assets_url):
     return report
 
 
+# ---- Grids (#2458): one cell per comparison, Sharplight against the fastest other engine; only ahead / level cells are kept ----
+
+def compare(ours, other, better):
+    """(class, Sharplight's advantage) of one cell; advantage > 1 = Sharplight better, whatever the metric's direction.
+    The classes are bench/s1945/tally.py's: throughput is behind at ratio <= 1 - band, a latency at ratio >= 1 + band."""
+    raw = ours / other
+    if better == "higher":
+        cls = "behind" if raw <= 1 - BAND else "ahead" if raw >= 1 + BAND else "level"
+        return cls, raw
+    cls = "behind" if raw >= 1 + BAND else "ahead" if raw <= 1 - BAND else "level"
+    return cls, 1 / raw
+
+
+def best_of(entries, better):
+    """entries: [(label, text, value)]; the best one with a value."""
+    have = [e for e in entries if e[2] is not None and e[2] > 0]
+    if not have:
+        return None
+    return (max if better == "higher" else min)(have, key=lambda e: e[2])
+
+
+def make_grid(cols, rows):
+    """cols: [{label, better}]; rows: [(label, [per column: None (not compared) or (ours_text, ours_value, [(other label, text,
+    value)])])]. Keeps the cells where Sharplight is ahead or level; rows without one are left out."""
+    out, total, ahead, level = [], 0, 0, 0
+    for label, cells in rows:
+        kept = []
+        for col, cell in zip(cols, cells):
+            best = best_of(cell[2], col["better"]) if cell and cell[1] else None
+            if not best:
+                kept.append(None)
+                continue
+            total += 1
+            cls, adv = compare(cell[1], best[2], col["better"])
+            if cls == "behind":
+                kept.append(None)
+                continue
+            ahead += cls == "ahead"
+            level += cls == "level"
+            kept.append({"ours": cell[0], "other": best[1], "by": best[0], "x": f"{adv:.2f}×", "cls": cls})
+        if any(kept):
+            out.append({"label": label, "cells": kept})
+    return {"cols": cols, "rows": out, "shown": ahead + level, "ahead": ahead, "level": level, "total": total}
+
+
+def raw_tables(text):
+    """Every Markdown table of a report with the headings and <details> summary above it."""
+    h2 = h3 = summary = None
+    lines, i, out = text.splitlines(), 0, []
+    while i < len(lines):
+        l = lines[i]
+        if l.startswith("## "):
+            h2, h3, summary = l[3:].strip(), None, None
+        elif l.startswith("### "):
+            h3, summary = l[4:].strip(), None
+        elif "<summary>" in l:
+            summary = re.search(r"<summary>(.*?)</summary>", l).group(1)
+        elif l.strip().startswith("|"):
+            block = []
+            while i < len(lines) and lines[i].strip().startswith("|"):
+                block.append(lines[i])
+                i += 1
+            header, rows = parse_table(block)
+            if header:
+                out.append({"h2": h2, "h3": h3, "summary": summary, "header": header, "rows": rows})
+            continue
+        i += 1
+    return out
+
+
+def contexts_grid(chart):
+    """#1444 bars: rows = backend, columns = context size; Sharplight against the other engines' bars of that backend."""
+    header, rows = parse_table((chart.get("table") or "").splitlines())
+    if not header:
+        return None
+    h = [c.lower() for c in header]
+    ib, ie = h.index("backend"), h.index("engine")
+    ctx = [i for i, c in enumerate(header) if re.match(r"^\d+(\.\d+)?[KkMm]?$", c)]
+    better = "higher"
+    backends = {}
+    for r in rows:
+        backends.setdefault(r[ib], []).append(r)
+    out = []
+    for backend, rs in backends.items():
+        ours = [r for r in rs if r[ie].lower().startswith("sharplight")]
+        others = [r for r in rs if not r[ie].lower().startswith("sharplight")]
+        for o in ours:
+            cells = []
+            for i in ctx:
+                v = number(o[i]) if i < len(o) else None
+                cells.append((o[i], v, [(engine_name(r[ie])[0], r[i], number(r[i])) for r in others if i < len(r)]) if v else None)
+            out.append((backend, cells))
+    unit = "tokens per second"
+    return dict(make_grid([{"label": f"{header[i]} tokens of context", "better": better} for i in ctx], out), unit=unit)
+
+
+VIT_DEVICES = [  # (Sharplight row, row label, the other engines on that device)
+    ("Sharplight CUDA", "CUDA (RTX PRO 6000)", ["ORT CUDA EP", "ORT TensorRT EP", "TensorRT"]),
+    ("Sharplight Vulkan", "Vulkan (RTX PRO 6000)", ["ORT CUDA EP", "ORT TensorRT EP", "TensorRT"]),
+    ("Sharplight CPU", "CPU (Ryzen 9 9950X)", ["ORT CPU EP"]),
+    ("Sharplight Metal", "Metal (Apple M6)", ["ORT CoreML EP"]),
+    ("Sharplight CPU (M6)", "CPU (Apple M6)", ["ORT CPU EP (M6)"]),
+]
+VIT_NAMES = {"ORT CUDA EP": "ONNX Runtime CUDA EP", "ORT TensorRT EP": "ONNX Runtime TensorRT EP", "ORT CPU EP": "ONNX Runtime CPU EP",
+             "ORT CoreML EP": "ONNX Runtime CoreML EP", "ORT CPU EP (M6)": "ONNX Runtime CPU EP"}
+
+
+def batches_grid(chart):
+    """#1491 / #1493 ONNX vision transformers: rows = Sharplight backend, columns = batch size; every Sharplight backend
+    against the fastest of ONNX Runtime's execution providers and TensorRT on the same device."""
+    header, rows = parse_table((chart.get("table") or "").splitlines())
+    if not header:
+        return None
+    cols = [i for i, c in enumerate(header) if c.lower().startswith("batch")]
+    by = {r[0]: r for r in rows}
+
+    def val(r, i):
+        m = re.search(r"\*\*([\d,.]+)\*\*", r[i]) if i < len(r) else None
+        return (m.group(1), number(m.group(1))) if m else (None, None)
+
+    out = []
+    for ours, label, others in VIT_DEVICES:
+        if ours not in by:
+            continue
+        cells = []
+        for i in cols:
+            t, v = val(by[ours], i)
+            cells.append((t, v, [(VIT_NAMES.get(o, o),) + val(by[o], i) for o in others if o in by]) if v else None)
+        out.append((label, cells))
+    return dict(make_grid([{"label": header[i].capitalize(), "better": "higher"} for i in cols], out), unit="images per second")
+
+
+SERVING_COLS = [("Output tok/s", "Tokens per second", "higher", 0), ("TTFT p50 / p95 ms", "First token, p50 (ms)", "lower", 0),
+                ("ITL p50 / p99 ms", "Longest pause, p99 (ms)", "lower", 1)]
+
+
+def serving_grids(text):
+    """#1945 serving matrix: per file (chart id) a grid with rows = backend x traffic x streams and columns = throughput,
+    TTFT p50 and ITL p99, Sharplight against the best other engine of the same file and backend. Poisson throughput follows
+    the offered rate and is not compared (bench/s1945/tally.py)."""
+    files = {}  # chart id -> backend -> [(traffic label, compare throughput, engine label, row dict)]
+
+    def add(file_id, traffic, order, judge_tps, engine, values):
+        m = re.match(r"^(Sharplight|vLLM|llama-server) (\w+)(.*)$", engine)
+        if m:
+            files.setdefault(file_id, {}).setdefault(m.group(2), []).append(
+                {"traffic": traffic, "order": order, "tps": judge_tps, "ours": m.group(1) == "Sharplight",
+                 "name": m.group(1) + m.group(3), "v": values})
+
+    for t in raw_tables(text):
+        h = t["header"]
+        if h[:2] == ["Engine", "Streams"] and t["summary"]:
+            closed = "Closed loop" in t["summary"]
+            for r in t["rows"]:
+                n = int(r[1])
+                add(t["h3"], f"{n} {'streams' if n > 1 else 'stream'}, {'closed loop' if closed else 'random arrivals'}",
+                    (0 if closed else 1, n), closed, r[0], dict(zip(h, r)))
+        elif h[:2] == ["File", "Engine"]:
+            for r in t["rows"]:
+                add("id:" + slug(r[0]), "16 streams, 8K-token prompts", (2, 16), True, r[1], dict(zip(h, r)))
+    grids = {}
+    for key, backends in files.items():
+        rows = []
+        for backend, entries in backends.items():
+            for e in sorted((e for e in entries if e["ours"]), key=lambda e: e["order"]):
+                rivals = [o for o in entries if not o["ours"] and o["order"] == e["order"]]
+                cells = []
+                for col, _, better, part in SERVING_COLS:
+                    def pick(x):
+                        text = x["v"].get(col, "").split("/")[part].strip() if col in x["v"] else ""
+                        return text, number(text)
+                    t, v = pick(e)
+                    if not v or (better == "higher" and not e["tps"]):
+                        cells.append(None)
+                    else:
+                        cells.append((t, v, [(o["name"],) + pick(o) for o in rivals]))
+                rows.append((f"{backend}: {e['traffic']}", cells))
+        grids[key] = rows
+    cols = [{"label": label, "better": better} for _, label, better, _ in SERVING_COLS]
+    return grids, cols
+
+
+def onnx_report(text, title, date):
+    """#2439: the summary's table of the broad ONNX set (ms per inference, Sharplight against ONNX Runtime's CUDA EP and its
+    TensorRT EP). The report has no charts, so this builds the one-table report the pages render as a grid."""
+    for t in raw_tables(text):
+        h = t["header"]
+        if "Sharplight fast" not in h or not t["h3"]:
+            continue
+        m = re.match(r"^(\S+): (.*?), (.*?), (\d{4}-\d{2}-\d{2}) \((.*)\)$", t["h3"])
+        others = [(i, re.sub(r"\s*\(.*\)$", "", c).replace("ORT", "ONNX Runtime")) for i, c in enumerate(h) if c.startswith("ORT ")]
+        io = h.index("Sharplight fast")
+        rows = []
+        for r in t["rows"]:
+            v = number(r[io])
+            label = re.sub(r"`", "", r[0]) + (f", batch {r[1]}" if r[1] != "1" else "")
+            rows.append((label, [(r[io], v, [(n, r[i], number(r[i])) for i, n in others]) if v else None]))
+        grid = dict(make_grid([{"label": "Time per inference (ms)", "better": "lower"}], rows), unit="")
+        name = "More ONNX models"
+        chart = {"title": name, "label": name, "file": None, "src": None, "id": "onnx-models", "phase": None, "summary": None,
+                 "table": None, "grid": grid}
+        model = {"name": name, "id": "onnx-models", "notes": [], "hardware": "NVIDIA " + m.group(3) + ", CUDA." if m else None,
+                 "date": m.group(4) if m else None, "groups": [{"name": "", "id": "onnx-models-charts", "notes": [], "charts": [chart]}]}
+        return {"title": title, "date": date, "intro": [], "models": [model], "footer": []}
+    return None
+
+
+def add_grids(report, kind, text):
+    """Adds chart.grid / chart.complete and the shown / total counts of groups, models and the report."""
+    serving, serving_cols = serving_grids(text) if kind == "serving" else ({}, None)
+    for mdl in report["models"]:
+        for g in mdl["groups"]:
+            for c in g["charts"]:
+                if kind == "contexts":
+                    c["grid"] = contexts_grid(c)
+                elif kind == "batches":
+                    c["grid"] = batches_grid(c)
+                elif kind == "serving":
+                    rows = serving.get(g["name"], []) + serving.get("id:" + c["id"], [])
+                    c["grid"] = dict(make_grid(serving_cols, rows), unit="") if rows else None
+                grid = c.get("grid")
+                # What a grid without its chart is called under the group's heading: "fp32" of "<group>, fp32: images/s".
+                rest = c["title"][len(g["name"]):].lstrip(", ") if g["name"] and c["title"].startswith(g["name"]) else c["label"]
+                c["caption"] = None if kind in ("serving", "onnx") else (rest.rsplit(": ", 1)[0] if ": " in rest else rest) or None
+                c["complete"] = bool(grid and grid["total"] and grid["shown"] == grid["total"])
+    def count(charts):
+        grids = [c["grid"] for c in charts if c.get("grid")]
+        return {k: sum(g[k] for g in grids) for k in ("shown", "ahead", "level", "total")}
+    for mdl in report["models"]:
+        for g in mdl["groups"]:
+            g["cells"] = count(g["charts"])
+        mdl["cells"] = count([c for g in mdl["groups"] for c in g["charts"]])
+    report["cells"] = count([c for m in report["models"] for g in m["groups"] for c in g["charts"]])
+
+
 def check_against_report(report):
     """The report states its own tallies ('71 of 72 against llama.cpp'); warn when ours disagree."""
     for mdl in report["models"]:
@@ -300,39 +543,58 @@ def sync(engine, key, issue):
         print(f"{key}: {md.relative_to(engine)} not in the engine repository yet, skipped")
         return False
     svg_dir = engine / "docs" / "benchmarks" / issue
-    commit = git(engine, "log", "-1", "--format=%H", "--", str(md.relative_to(engine)), str(svg_dir.relative_to(engine)))
+    paths = [str(md.relative_to(engine))] + ([str(svg_dir.relative_to(engine))] if svg_dir.is_dir() else [])
+    commit = git(engine, "log", "-1", "--format=%H", "--", *paths)
     committed = git(engine, "log", "-1", "--format=%cs", commit) if commit else None
-    dirty = bool(git(engine, "status", "--porcelain", "--", str(md.relative_to(engine)), str(svg_dir.relative_to(engine))))
+    dirty = bool(git(engine, "status", "--porcelain", "--", *paths))
     if not commit or dirty:
         sys.exit(f"{key}: {md.relative_to(engine)} has uncommitted changes in the engine repository; sync committed reports only")
     ref = commit[:9]
     report_url = f"{GITHUB}/blob/{commit}/docs/benchmarks/{issue}.md"
     report_dir_url = f"{GITHUB}/blob/{commit}/docs/benchmarks"
+    text = md.read_text(encoding="utf-8")
+    kind = GRIDS.get(key)
     report = parse_report(md, report_url, report_dir_url, f"/assets/benchmarks/{key}")
+    if kind == "onnx":
+        report = onnx_report(text, report["title"], report["date"])
+        if not report:
+            sys.exit(f"{key}: no table with a 'Sharplight fast' column in {md.relative_to(engine)}")
     check_against_report(report)
+    if kind:
+        add_grids(report, kind, text)
+    charts = [c for m in report["models"] for g in m["groups"] for c in g["charts"]]
+    for c in charts:
+        c.pop("table", None)  # the full numbers stay in the engine report; the pages render the grid
+        if kind and not c.get("complete"):
+            c["file"] = c["src"] = None  # a chart also draws the points behind: not copied, the page shows its grid instead
 
     out = ROOT / "assets" / "benchmarks" / key
     if out.exists():
         shutil.rmtree(out)
-    out.mkdir(parents=True)
-    used = {c["file"] for m in report["models"] for g in m["groups"] for c in g["charts"]}
+    used = {c["file"] for c in charts if c["file"]}
+    if used:
+        out.mkdir(parents=True)
     for f in sorted(used):
         src = svg_dir / f
         if not src.exists():
             sys.exit(f"{key}: chart {f} is linked from the report but missing in {svg_dir.relative_to(engine)}")
         shutil.copyfile(src, out / f)
-    for c in (c for m in report["models"] for g in m["groups"] for c in g["charts"]):
-        head = (out / c["file"]).read_text(encoding="utf-8", errors="replace")[:2000]
-        wh = re.search(r'<svg\b[^>]*?\bwidth="(\d+)"[^>]*?\bheight="(\d+)"', head)
-        c["width"], c["height"] = (int(wh.group(1)), int(wh.group(2))) if wh else (None, None)
+    for c in charts:
+        c["width"], c["height"] = None, None
+        if c["file"]:
+            head = (out / c["file"]).read_text(encoding="utf-8", errors="replace")[:2000]
+            wh = re.search(r'<svg\b[^>]*?\bwidth="(\d+)"[^>]*?\bheight="(\d+)"', head)
+            c["width"], c["height"] = (int(wh.group(1)), int(wh.group(2))) if wh else (None, None)
     report["key"] = key
     report["source"] = {"issue": issue, "commit": commit, "short": ref, "committed": committed, "url": report_url,
                         "path": f"docs/benchmarks/{issue}.md"}
     data = ROOT / "_data" / "bench"
     data.mkdir(parents=True, exist_ok=True)
     (data / f"{key}.json").write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    cells = report.get("cells")
     print(f"{key}: #{issue} at {ref} ({committed}): {len(used)} charts, {len(report['models'])} models, "
-          f"source {report_url}")
+          + (f"{cells['shown']} of {cells['total']} comparisons ahead or level ({cells['ahead']} / {cells['level']}), " if cells else "")
+          + f"source {report_url}")
     return True
 
 

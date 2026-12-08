@@ -12,7 +12,7 @@ Do this only when the site is completely finished.
 
 ## Benchmarks (refresh after the engine publishes a report)
 
-The benchmark pages (`benchmarks.md`, `benchmarks-technical.md`, `docs/benchmark-methodology.md`) and the home / enterprise
+The benchmark pages (`benchmarks.md`, `docs/benchmark-methodology.md`) and the home / enterprise
 teaser (`_includes/benchmark-teaser.html`) render only synced data — never type numbers into them by hand.
 
 ```bash
@@ -28,10 +28,19 @@ changes. Report keys:
 
 | key | engine report | shown |
 |---|---|---|
-| `llm` | #1392 same-file report (Gemma 4 E4B, Qwen3.8-27B; CUDA / Vulkan / Metal); its line charts are not shown | claim, tiles, same-file summary and the per-file tables on /benchmarks/technical/ |
-| `llm_bars` | #1444, the same numbers as bar charts | every chart: /benchmarks/, /benchmarks/technical/ (with its numbers tables), the teaser |
-| `serving` | #1945 many requests at once (the #1452 matrix re-run after #1918 / #1942; #1452 itself was never published: its prefix-cache caveat) (cells re-run in #2288 merged in; their rows say "(#2288)") | section "Many requests at once" |
-| `vit` | #1491 vision transformers / ONNX (not published yet) | section "Vision models (ONNX)", once the file exists |
+| `llm` | #1392 same-file report (Gemma 4 E4B, Qwen3.8-27B; CUDA / Vulkan / Metal); its line charts are not shown | the claim sentence and the teaser's tiles |
+| `llm_bars` | #1444, the same numbers as bar charts | section "Language models, one request at a time", the teaser's chart |
+| `serving` | #1945 many requests at once (with the cells re-run in #2288) | section "Many requests at once" |
+| `vit` | #1493 ONNX vision transformers against ONNX Runtime / TensorRT (#1491's matrix plus the Mac mini) | section "ONNX models", "Vision transformers" |
+| `onnx` | #2439 summary: its table of the broad ONNX set (§99.5) against ONNX Runtime's CUDA / TensorRT EPs | section "ONNX models", "More ONNX models" |
+
+**Only level-or-ahead comparisons are shown (#2458).** For every chart the script builds a `grid`: one cell per comparison
+(Sharplight against the fastest other engine of the same file / bit width and backend or device), classed with the engine
+reports' ±5 % band (`BAND`; ahead / level / behind, same rule as sharplight-server `bench/s1945/tally.py`). Cells that are
+behind are not written to `_data/bench`. A chart is copied and drawn only when all of its cells are shown (`complete`);
+otherwise the page renders the shown cells as a table (`_includes/benchmark-grid.html`). The reports' full numbers tables
+are not copied; every section prints "Shown: N of M comparisons" and links the engine report. `/benchmarks/technical/`
+redirects to `/benchmarks/` (`benchmarks-technical.html`). A new report layout needs its own grid function (`GRIDS`).
 
 A newer report of the same kind gets a new issue number: sync it with e.g. `--report llm=1520` and change the default in
 `DEFAULT_REPORTS` of the script. Reports that don't exist yet are skipped and their sections stay hidden. `--only KEY` (repeatable) syncs

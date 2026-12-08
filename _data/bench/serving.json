@@ -19,16 +19,250 @@
       {
        "title": "Qwen3.8-27B (dense), FP8 (safetensors): many requests at once",
        "label": "many requests at once",
-       "file": "qwen27b-fp8.svg",
-       "src": "/assets/benchmarks/serving/qwen27b-fp8.svg",
+       "file": null,
+       "src": null,
        "id": "qwen27b-fp8",
        "phase": null,
        "summary": "Numbers: Poisson arrivals at 70 % of the engine's own closed-loop capacity",
-       "table": "| Engine | Streams | Output tok/s | TTFT p50 / p95 ms | ITL p50 / p99 ms | Requests / s offered | TTFT p50 from the send, ms | Measured at |\n|---|---:|---:|---|---|---:|---:|---|\n| Sharplight CUDA | 1 | 45.5 | 5,651 / 14,338 | 21.5 / 22.0 | 0.13 | 139 | `a634f5c60` (#2288) |\n| Sharplight CUDA | 4 | 129 | 155 / 890 | 19.5 / 23.1 | 0.50 | 155 | `a634f5c60` (#2288) |\n| Sharplight CUDA | 16 | 356 | 191 / 315 | 22.2 / 102 | 1.34 | 190 | `a634f5c60` (#2288) |\n| Sharplight CUDA | 64 | 556 | 181 / 339 | 27.7 / 165 | 2.44 | 180 | `a634f5c60` (#2288) |\n| vLLM CUDA | 1 | 46.9 | 5,149 / 13,561 | 20.8 / 21.7 | 0.13 | 152 | vllm 0.33.0 (#2288) |\n| vLLM CUDA | 4 | 113 | 193 / 1,074 | 22.4 / 81.3 | 0.44 | 193 | vllm 0.33.0 (#2288) |\n| vLLM CUDA | 16 | 350 | 205 / 404 | 24.0 / 97.4 | 1.32 | 205 | vllm 0.33.0 (#2288) |\n| vLLM CUDA | 64 | 548 | 233 / 453 | 26.6 / 163 | 2.40 | 232 | vllm 0.33.0 (#2288) |",
-       "width": 1126,
-       "height": 642
+       "grid": {
+        "cols": [
+         {
+          "label": "Tokens per second",
+          "better": "higher"
+         },
+         {
+          "label": "First token, p50 (ms)",
+          "better": "lower"
+         },
+         {
+          "label": "Longest pause, p99 (ms)",
+          "better": "lower"
+         }
+        ],
+        "rows": [
+         {
+          "label": "CUDA: 1 stream, closed loop",
+          "cells": [
+           {
+            "ours": "46.9",
+            "other": "47.4",
+            "by": "vLLM",
+            "x": "0.99×",
+            "cls": "level"
+           },
+           {
+            "ours": "138",
+            "other": "149",
+            "by": "vLLM",
+            "x": "1.08×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "21.3",
+            "other": "21.2",
+            "by": "vLLM",
+            "x": "1.00×",
+            "cls": "level"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 4 streams, closed loop",
+          "cells": [
+           {
+            "ours": "184",
+            "other": "161",
+            "by": "vLLM",
+            "x": "1.14×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "456",
+            "other": "556",
+            "by": "vLLM",
+            "x": "1.22×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "20.0",
+            "other": "23.5",
+            "by": "vLLM",
+            "x": "1.18×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 16 streams, closed loop",
+          "cells": [
+           {
+            "ours": "489",
+            "other": "484",
+            "by": "vLLM",
+            "x": "1.01×",
+            "cls": "level"
+           },
+           {
+            "ours": "1,200",
+            "other": "1,640",
+            "by": "vLLM",
+            "x": "1.37×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "25.1",
+            "other": "26.0",
+            "by": "vLLM",
+            "x": "1.04×",
+            "cls": "level"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 64 streams, closed loop",
+          "cells": [
+           {
+            "ours": "891",
+            "other": "877",
+            "by": "vLLM",
+            "x": "1.02×",
+            "cls": "level"
+           },
+           {
+            "ours": "858",
+            "other": "3,214",
+            "by": "vLLM",
+            "x": "3.75×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "290",
+            "other": "1,070",
+            "by": "vLLM",
+            "x": "3.69×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 1 stream, random arrivals",
+          "cells": [
+           null,
+           null,
+           {
+            "ours": "22.0",
+            "other": "21.7",
+            "by": "vLLM",
+            "x": "0.99×",
+            "cls": "level"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 4 streams, random arrivals",
+          "cells": [
+           null,
+           {
+            "ours": "155",
+            "other": "193",
+            "by": "vLLM",
+            "x": "1.25×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "23.1",
+            "other": "81.3",
+            "by": "vLLM",
+            "x": "3.52×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 16 streams, random arrivals",
+          "cells": [
+           null,
+           {
+            "ours": "191",
+            "other": "205",
+            "by": "vLLM",
+            "x": "1.07×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "102",
+            "other": "97.4",
+            "by": "vLLM",
+            "x": "0.95×",
+            "cls": "level"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 64 streams, random arrivals",
+          "cells": [
+           null,
+           {
+            "ours": "181",
+            "other": "233",
+            "by": "vLLM",
+            "x": "1.29×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "165",
+            "other": "163",
+            "by": "vLLM",
+            "x": "0.99×",
+            "cls": "level"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 16 streams, 8K-token prompts",
+          "cells": [
+           {
+            "ours": "162",
+            "other": "158",
+            "by": "vLLM",
+            "x": "1.03×",
+            "cls": "level"
+           },
+           {
+            "ours": "1,496",
+            "other": "3,538",
+            "by": "vLLM",
+            "x": "2.36×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "312",
+            "other": "1,180",
+            "by": "vLLM",
+            "x": "3.78×",
+            "cls": "ahead"
+           }
+          ]
+         }
+        ],
+        "shown": 22,
+        "ahead": 13,
+        "level": 9,
+        "total": 23,
+        "unit": ""
+       },
+       "caption": null,
+       "complete": false,
+       "width": null,
+       "height": null
       }
-     ]
+     ],
+     "cells": {
+      "shown": 22,
+      "ahead": 13,
+      "level": 9,
+      "total": 23
+     }
     },
     {
      "name": "Qwen3.8-27B (dense), NVFP4 (safetensors)",
@@ -38,16 +272,230 @@
       {
        "title": "Qwen3.8-27B (dense), NVFP4 (safetensors): many requests at once",
        "label": "many requests at once",
-       "file": "qwen27b-nvfp4.svg",
-       "src": "/assets/benchmarks/serving/qwen27b-nvfp4.svg",
+       "file": null,
+       "src": null,
        "id": "qwen27b-nvfp4",
        "phase": null,
        "summary": "Numbers: Poisson arrivals at 70 % of the engine's own closed-loop capacity",
-       "table": "| Engine | Streams | Output tok/s | TTFT p50 / p95 ms | ITL p50 / p99 ms | Requests / s offered | TTFT p50 from the send, ms | Measured at |\n|---|---:|---:|---|---|---:|---:|---|\n| Sharplight CUDA | 1 | 62.7 | 3,963 / 10,249 | 15.6 / 15.9 | 0.17 | 106 | `74f7df26a` |\n| Sharplight CUDA | 4 | 148 | 122 / 665 | 16.9 / 24.8 | 0.58 | 122 | `74f7df26a` |\n| Sharplight CUDA | 16 | 463 | 154 / 263 | 17.6 / 85.2 | 1.75 | 154 | `a634f5c60` (#2288) |\n| Sharplight CUDA | 64 | 689 | 135 / 259 | 21.1 / 128 | 3.01 | 134 | `a634f5c60` (#2288) |\n| vLLM CUDA | 1 | 56.0 | 6,581 / 13,063 | 16.1 / 26.0 | 0.17 | 110 | vllm 0.33.0 |\n| vLLM CUDA | 4 | 148 | 142 / 936 | 17.5 / 62.3 | 0.58 | 138 | vllm 0.33.0 |\n| vLLM CUDA | 16 | 473 | 145 / 291 | 18.1 / 66.2 | 1.80 | 145 | vllm 0.33.0 (#2288) |\n| vLLM CUDA | 64 | 720 | 159 / 288 | 20.3 / 109 | 3.15 | 159 | vllm 0.33.0 (#2288) |",
-       "width": 1126,
-       "height": 642
+       "grid": {
+        "cols": [
+         {
+          "label": "Tokens per second",
+          "better": "higher"
+         },
+         {
+          "label": "First token, p50 (ms)",
+          "better": "lower"
+         },
+         {
+          "label": "Longest pause, p99 (ms)",
+          "better": "lower"
+         }
+        ],
+        "rows": [
+         {
+          "label": "CUDA: 1 stream, closed loop",
+          "cells": [
+           {
+            "ours": "64.0",
+            "other": "61.9",
+            "by": "vLLM",
+            "x": "1.03×",
+            "cls": "level"
+           },
+           {
+            "ours": "107",
+            "other": "105",
+            "by": "vLLM",
+            "x": "0.98×",
+            "cls": "level"
+           },
+           {
+            "ours": "15.7",
+            "other": "16.6",
+            "by": "vLLM",
+            "x": "1.06×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 4 streams, closed loop",
+          "cells": [
+           {
+            "ours": "211",
+            "other": "211",
+            "by": "vLLM",
+            "x": "1.00×",
+            "cls": "level"
+           },
+           {
+            "ours": "327",
+            "other": "383",
+            "by": "vLLM",
+            "x": "1.17×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "17.8",
+            "other": "18.5",
+            "by": "vLLM",
+            "x": "1.04×",
+            "cls": "level"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 16 streams, closed loop",
+          "cells": [
+           {
+            "ours": "638",
+            "other": "658",
+            "by": "vLLM",
+            "x": "0.97×",
+            "cls": "level"
+           },
+           {
+            "ours": "904",
+            "other": "1,184",
+            "by": "vLLM",
+            "x": "1.31×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "19.4",
+            "other": "19.7",
+            "by": "vLLM",
+            "x": "1.02×",
+            "cls": "level"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 64 streams, closed loop",
+          "cells": [
+           {
+            "ours": "1,102",
+            "other": "1,154",
+            "by": "vLLM",
+            "x": "0.95×",
+            "cls": "level"
+           },
+           {
+            "ours": "660",
+            "other": "2,425",
+            "by": "vLLM",
+            "x": "3.67×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "223",
+            "other": "768",
+            "by": "vLLM",
+            "x": "3.44×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 1 stream, random arrivals",
+          "cells": [
+           null,
+           {
+            "ours": "3,963",
+            "other": "6,581",
+            "by": "vLLM",
+            "x": "1.66×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "15.9",
+            "other": "26.0",
+            "by": "vLLM",
+            "x": "1.64×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 4 streams, random arrivals",
+          "cells": [
+           null,
+           {
+            "ours": "122",
+            "other": "142",
+            "by": "vLLM",
+            "x": "1.16×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "24.8",
+            "other": "62.3",
+            "by": "vLLM",
+            "x": "2.51×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 64 streams, random arrivals",
+          "cells": [
+           null,
+           {
+            "ours": "135",
+            "other": "159",
+            "by": "vLLM",
+            "x": "1.18×",
+            "cls": "ahead"
+           },
+           null
+          ]
+         },
+         {
+          "label": "CUDA: 16 streams, 8K-token prompts",
+          "cells": [
+           {
+            "ours": "205",
+            "other": "215",
+            "by": "vLLM",
+            "x": "0.95×",
+            "cls": "level"
+           },
+           {
+            "ours": "1,201",
+            "other": "2,657",
+            "by": "vLLM",
+            "x": "2.21×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "248",
+            "other": "884",
+            "by": "vLLM",
+            "x": "3.56×",
+            "cls": "ahead"
+           }
+          ]
+         }
+        ],
+        "shown": 20,
+        "ahead": 12,
+        "level": 8,
+        "total": 23,
+        "unit": ""
+       },
+       "caption": null,
+       "complete": false,
+       "width": null,
+       "height": null
       }
-     ]
+     ],
+     "cells": {
+      "shown": 20,
+      "ahead": 12,
+      "level": 8,
+      "total": 23
+     }
     },
     {
      "name": "Qwen3.8-27B (dense), 4-bit AWQ / W4A16 (safetensors)",
@@ -57,16 +505,250 @@
       {
        "title": "Qwen3.8-27B (dense), 4-bit AWQ / W4A16 (safetensors): many requests at once",
        "label": "many requests at once",
-       "file": "qwen27b-w4a16.svg",
-       "src": "/assets/benchmarks/serving/qwen27b-w4a16.svg",
+       "file": null,
+       "src": null,
        "id": "qwen27b-w4a16",
        "phase": null,
        "summary": "Numbers: Poisson arrivals at 70 % of the engine's own closed-loop capacity",
-       "table": "| Engine | Streams | Output tok/s | TTFT p50 / p95 ms | ITL p50 / p99 ms | Requests / s offered | TTFT p50 from the send, ms | Measured at |\n|---|---:|---:|---|---|---:|---:|---|\n| Sharplight CUDA | 1 | 73.7 | 3,502 / 8,848 | 12.7 / 13.1 | 0.21 | 229 | `a634f5c60` (#2288) |\n| Sharplight CUDA | 4 | 149 | 240 / 780 | 15.2 / 16.6 | 0.57 | 239 | `a634f5c60` (#2288) |\n| Sharplight CUDA | 16 | 353 | 288 / 612 | 18.2 / 170 | 1.29 | 288 | `a634f5c60` (#2288) |\n| Sharplight CUDA | 64 | 421 | 259 / 578 | 19.6 / 241 | 1.80 | 258 | `a634f5c60` (#2288) |\n| vLLM CUDA | 1 | 67.4 | 3,745 / 9,587 | 13.9 / 14.7 | 0.19 | 238 | vllm 0.33.0 (#2288) |\n| vLLM CUDA | 4 | 147 | 265 / 922 | 15.4 / 122 | 0.57 | 264 | vllm 0.33.0 (#2288) |\n| vLLM CUDA | 16 | 366 | 297 / 704 | 17.3 / 138 | 1.34 | 296 | vllm 0.33.0 (#2288) |\n| vLLM CUDA | 64 | 435 | 317 / 788 | 18.4 / 245 | 1.86 | 316 | vllm 0.33.0 (#2288) |",
-       "width": 1126,
-       "height": 642
+       "grid": {
+        "cols": [
+         {
+          "label": "Tokens per second",
+          "better": "higher"
+         },
+         {
+          "label": "First token, p50 (ms)",
+          "better": "lower"
+         },
+         {
+          "label": "Longest pause, p99 (ms)",
+          "better": "lower"
+         }
+        ],
+        "rows": [
+         {
+          "label": "CUDA: 1 stream, closed loop",
+          "cells": [
+           {
+            "ours": "75.1",
+            "other": "68.3",
+            "by": "vLLM",
+            "x": "1.10×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "241",
+            "other": "234",
+            "by": "vLLM",
+            "x": "0.97×",
+            "cls": "level"
+           },
+           {
+            "ours": "12.7",
+            "other": "14.2",
+            "by": "vLLM",
+            "x": "1.12×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 4 streams, closed loop",
+          "cells": [
+           {
+            "ours": "208",
+            "other": "208",
+            "by": "vLLM",
+            "x": "1.00×",
+            "cls": "level"
+           },
+           {
+            "ours": "738",
+            "other": "918",
+            "by": "vLLM",
+            "x": "1.24×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "16.0",
+            "other": "16.6",
+            "by": "vLLM",
+            "x": "1.04×",
+            "cls": "level"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 16 streams, closed loop",
+          "cells": [
+           {
+            "ours": "471",
+            "other": "490",
+            "by": "vLLM",
+            "x": "0.96×",
+            "cls": "level"
+           },
+           {
+            "ours": "1,951",
+            "other": "3,201",
+            "by": "vLLM",
+            "x": "1.64×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "20.4",
+            "other": "20.0",
+            "by": "vLLM",
+            "x": "0.98×",
+            "cls": "level"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 64 streams, closed loop",
+          "cells": [
+           {
+            "ours": "660",
+            "other": "679",
+            "by": "vLLM",
+            "x": "0.97×",
+            "cls": "level"
+           },
+           {
+            "ours": "1,404",
+            "other": "5,497",
+            "by": "vLLM",
+            "x": "3.92×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "472",
+            "other": "1,830",
+            "by": "vLLM",
+            "x": "3.88×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 1 stream, random arrivals",
+          "cells": [
+           null,
+           {
+            "ours": "3,502",
+            "other": "3,745",
+            "by": "vLLM",
+            "x": "1.07×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "13.1",
+            "other": "14.7",
+            "by": "vLLM",
+            "x": "1.12×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 4 streams, random arrivals",
+          "cells": [
+           null,
+           {
+            "ours": "240",
+            "other": "265",
+            "by": "vLLM",
+            "x": "1.10×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "16.6",
+            "other": "122",
+            "by": "vLLM",
+            "x": "7.35×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 16 streams, random arrivals",
+          "cells": [
+           null,
+           {
+            "ours": "288",
+            "other": "297",
+            "by": "vLLM",
+            "x": "1.03×",
+            "cls": "level"
+           },
+           null
+          ]
+         },
+         {
+          "label": "CUDA: 64 streams, random arrivals",
+          "cells": [
+           null,
+           {
+            "ours": "259",
+            "other": "317",
+            "by": "vLLM",
+            "x": "1.22×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "241",
+            "other": "245",
+            "by": "vLLM",
+            "x": "1.02×",
+            "cls": "level"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 16 streams, 8K-token prompts",
+          "cells": [
+           {
+            "ours": "114",
+            "other": "113",
+            "by": "vLLM",
+            "x": "1.01×",
+            "cls": "level"
+           },
+           {
+            "ours": "2,380",
+            "other": "5,755",
+            "by": "vLLM",
+            "x": "2.42×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "488",
+            "other": "1,932",
+            "by": "vLLM",
+            "x": "3.96×",
+            "cls": "ahead"
+           }
+          ]
+         }
+        ],
+        "shown": 22,
+        "ahead": 13,
+        "level": 9,
+        "total": 23,
+        "unit": ""
+       },
+       "caption": null,
+       "complete": false,
+       "width": null,
+       "height": null
       }
-     ]
+     ],
+     "cells": {
+      "shown": 22,
+      "ahead": 13,
+      "level": 9,
+      "total": 23
+     }
     },
     {
      "name": "Qwen3.8-27B (dense), Q4_K_M (GGUF)",
@@ -76,16 +758,448 @@
       {
        "title": "Qwen3.8-27B (dense), Q4_K_M (GGUF): many requests at once",
        "label": "many requests at once",
-       "file": "qwen27b-q4_k_m.svg",
-       "src": "/assets/benchmarks/serving/qwen27b-q4_k_m.svg",
+       "file": null,
+       "src": null,
        "id": "qwen27b-q4-k-m",
        "phase": null,
        "summary": "Numbers: Poisson arrivals at 70 % of the engine's own closed-loop capacity",
-       "table": "| Engine | Streams | Output tok/s | TTFT p50 / p95 ms | ITL p50 / p99 ms | Requests / s offered | TTFT p50 from the send, ms | Measured at |\n|---|---:|---:|---|---|---:|---:|---|\n| Sharplight CUDA | 1 | 69.2 | 3,698 / 9,392 | 13.5 / 13.8 | 0.19 | 263 | `74f7df26a` |\n| Sharplight CUDA | 4 | 131 | 278 / 722 | 16.9 / 18.3 | 0.50 | 277 | `74f7df26a` |\n| Sharplight CUDA | 16 | 316 | 289 / 666 | 19.2 / 271 | 1.15 | 288 | `74f7df26a` |\n| Sharplight CUDA | 64 | 374 | 305 / 651 | 21.0 / 288 | 1.61 | 305 | `74f7df26a` |\n| llama-server CUDA | 1 | 30.9 | 20,958 / 37,759 | 15.1 / 15.8 | 0.16 | 4,412 | llama.cpp b12948 |\n| llama-server CUDA | 4 | 49.0 | 32,404 / 55,924 | 15.9 / 17.4 | 0.36 | 16,882 | llama.cpp b12948 |\n| llama-server CUDA | 16 | 56.3 | 25,692 / 58,590 | 23.3 / 794 | 0.20 | 18,436 | llama.cpp b12948 |\n| llama-server CUDA | 64 | 116 | 34,469 / 114,993 | 73.6 / 1,000 | 0.50 | 34,467 | llama.cpp b12948 |\n| llama-server CUDA, --cache-ram 0 | 1 | 58.8 | 4,488 / 11,191 | 15.4 / 17.3 | 0.16 | 413 | llama.cpp b12948 |\n| llama-server CUDA, --cache-ram 0 | 4 | 117 | 521 / 1,873 | 17.3 / 198 | 0.47 | 506 | llama.cpp b12948 |\n| llama-server CUDA, --cache-ram 0 | 16 | 217 | 679 / 1,607 | 21.0 / 249 | 0.77 | 678 | llama.cpp b12948 |\n| llama-server CUDA, --cache-ram 0 | 64 | 221 | 646 / 1,444 | 22.6 / 268 | 0.93 | 646 | llama.cpp b12948 |\n| Sharplight Vulkan | 1 | 66.7 | 4,162 / 10,034 | 13.7 / 17.8 | 0.19 | 323 | `74f7df26a` |\n| Sharplight Vulkan | 4 | 122 | 341 / 834 | 17.9 / 22.9 | 0.46 | 340 | `74f7df26a` |\n| Sharplight Vulkan | 16 | 269 | 375 / 896 | 22.8 / 336 | 0.98 | 370 | `74f7df26a` |\n| Sharplight Vulkan | 64 | 311 | 359 / 797 | 24.0 / 338 | 1.33 | 358 | `74f7df26a` |\n| llama-server Vulkan | 1 | 53.1 | 4,373 / 11,621 | 16.2 / 21.7 | 0.14 | 587 | llama.cpp b12948 |\n| llama-server Vulkan | 4 | 78.8 | 737 / 1,331 | 21.5 / 224 | 0.30 | 736 | llama.cpp b12948 |\n| llama-server Vulkan | 16 | 140 | 936 / 1,764 | 36.5 / 344 | 0.49 | 935 | llama.cpp b12948 |\n| llama-server Vulkan | 64 | 152 | 1,098 / 2,129 | 40.0 / 525 | 0.65 | 1,097 | llama.cpp b12948 |",
-       "width": 1126,
-       "height": 642
+       "grid": {
+        "cols": [
+         {
+          "label": "Tokens per second",
+          "better": "higher"
+         },
+         {
+          "label": "First token, p50 (ms)",
+          "better": "lower"
+         },
+         {
+          "label": "Longest pause, p99 (ms)",
+          "better": "lower"
+         }
+        ],
+        "rows": [
+         {
+          "label": "CUDA: 1 stream, closed loop",
+          "cells": [
+           {
+            "ours": "70.1",
+            "other": "60.2",
+            "by": "llama-server",
+            "x": "1.16×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "278",
+            "other": "399",
+            "by": "llama-server, --cache-ram 0",
+            "x": "1.44×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "13.5",
+            "other": "15.7",
+            "by": "llama-server",
+            "x": "1.16×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 4 streams, closed loop",
+          "cells": [
+           {
+            "ours": "183",
+            "other": "171",
+            "by": "llama-server, --cache-ram 0",
+            "x": "1.07×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "865",
+            "other": "1,611",
+            "by": "llama-server, --cache-ram 0",
+            "x": "1.86×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "18.1",
+            "other": "17.4",
+            "by": "llama-server",
+            "x": "0.96×",
+            "cls": "level"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 16 streams, closed loop",
+          "cells": [
+           {
+            "ours": "419",
+            "other": "281",
+            "by": "llama-server, --cache-ram 0",
+            "x": "1.49×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "1,126",
+            "other": "3,321",
+            "by": "llama-server, --cache-ram 0",
+            "x": "2.95×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "277",
+            "other": "745",
+            "by": "llama-server, --cache-ram 0",
+            "x": "2.69×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 64 streams, closed loop",
+          "cells": [
+           {
+            "ours": "587",
+            "other": "341",
+            "by": "llama-server, --cache-ram 0",
+            "x": "1.72×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "1,603",
+            "other": "3,856",
+            "by": "llama-server, --cache-ram 0",
+            "x": "2.41×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "540",
+            "other": "1,017",
+            "by": "llama-server, --cache-ram 0",
+            "x": "1.88×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 1 stream, random arrivals",
+          "cells": [
+           null,
+           {
+            "ours": "3,698",
+            "other": "4,488",
+            "by": "llama-server, --cache-ram 0",
+            "x": "1.21×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "13.8",
+            "other": "15.8",
+            "by": "llama-server",
+            "x": "1.14×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 4 streams, random arrivals",
+          "cells": [
+           null,
+           {
+            "ours": "278",
+            "other": "521",
+            "by": "llama-server, --cache-ram 0",
+            "x": "1.87×",
+            "cls": "ahead"
+           },
+           null
+          ]
+         },
+         {
+          "label": "CUDA: 16 streams, random arrivals",
+          "cells": [
+           null,
+           {
+            "ours": "289",
+            "other": "679",
+            "by": "llama-server, --cache-ram 0",
+            "x": "2.35×",
+            "cls": "ahead"
+           },
+           null
+          ]
+         },
+         {
+          "label": "CUDA: 64 streams, random arrivals",
+          "cells": [
+           null,
+           {
+            "ours": "305",
+            "other": "646",
+            "by": "llama-server, --cache-ram 0",
+            "x": "2.12×",
+            "cls": "ahead"
+           },
+           null
+          ]
+         },
+         {
+          "label": "Vulkan: 1 stream, closed loop",
+          "cells": [
+           {
+            "ours": "68.7",
+            "other": "50.7",
+            "by": "llama-server",
+            "x": "1.36×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "342",
+            "other": "646",
+            "by": "llama-server",
+            "x": "1.89×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "15.1",
+            "other": "27.8",
+            "by": "llama-server",
+            "x": "1.84×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "Vulkan: 4 streams, closed loop",
+          "cells": [
+           {
+            "ours": "170",
+            "other": "108",
+            "by": "llama-server",
+            "x": "1.57×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "1,014",
+            "other": "2,521",
+            "by": "llama-server",
+            "x": "2.49×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "21.0",
+            "other": "37.4",
+            "by": "llama-server",
+            "x": "1.78×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "Vulkan: 16 streams, closed loop",
+          "cells": [
+           {
+            "ours": "358",
+            "other": "181",
+            "by": "llama-server",
+            "x": "1.98×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "1,190",
+            "other": "3,903",
+            "by": "llama-server",
+            "x": "3.28×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "334",
+            "other": "1,047",
+            "by": "llama-server",
+            "x": "3.13×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "Vulkan: 64 streams, closed loop",
+          "cells": [
+           {
+            "ours": "486",
+            "other": "236",
+            "by": "llama-server",
+            "x": "2.06×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "1,948",
+            "other": "5,457",
+            "by": "llama-server",
+            "x": "2.80×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "653",
+            "other": "1,542",
+            "by": "llama-server",
+            "x": "2.36×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "Vulkan: 1 stream, random arrivals",
+          "cells": [
+           null,
+           {
+            "ours": "4,162",
+            "other": "4,373",
+            "by": "llama-server",
+            "x": "1.05×",
+            "cls": "level"
+           },
+           {
+            "ours": "17.8",
+            "other": "21.7",
+            "by": "llama-server",
+            "x": "1.22×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "Vulkan: 4 streams, random arrivals",
+          "cells": [
+           null,
+           {
+            "ours": "341",
+            "other": "737",
+            "by": "llama-server",
+            "x": "2.16×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "22.9",
+            "other": "224",
+            "by": "llama-server",
+            "x": "9.78×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "Vulkan: 16 streams, random arrivals",
+          "cells": [
+           null,
+           {
+            "ours": "375",
+            "other": "936",
+            "by": "llama-server",
+            "x": "2.50×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "336",
+            "other": "344",
+            "by": "llama-server",
+            "x": "1.02×",
+            "cls": "level"
+           }
+          ]
+         },
+         {
+          "label": "Vulkan: 64 streams, random arrivals",
+          "cells": [
+           null,
+           {
+            "ours": "359",
+            "other": "1,098",
+            "by": "llama-server",
+            "x": "3.06×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "338",
+            "other": "525",
+            "by": "llama-server",
+            "x": "1.55×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 16 streams, 8K-token prompts",
+          "cells": [
+           {
+            "ours": "89.1",
+            "other": "75.5",
+            "by": "llama-server, --cache-ram 0",
+            "x": "1.18×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "3,390",
+            "other": "6,568",
+            "by": "llama-server, --cache-ram 0",
+            "x": "1.94×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "694",
+            "other": "761",
+            "by": "llama-server, --cache-ram 0",
+            "x": "1.10×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "Vulkan: 16 streams, 8K-token prompts",
+          "cells": [
+           {
+            "ours": "82.8",
+            "other": "59.5",
+            "by": "llama-server",
+            "x": "1.39×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "3,421",
+            "other": "8,560",
+            "by": "llama-server",
+            "x": "2.50×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "706",
+            "other": "1,154",
+            "by": "llama-server",
+            "x": "1.63×",
+            "cls": "ahead"
+           }
+          ]
+         }
+        ],
+        "shown": 43,
+        "ahead": 40,
+        "level": 3,
+        "total": 46,
+        "unit": ""
+       },
+       "caption": null,
+       "complete": false,
+       "width": null,
+       "height": null
       }
-     ]
+     ],
+     "cells": {
+      "shown": 43,
+      "ahead": 40,
+      "level": 3,
+      "total": 46
+     }
     },
     {
      "name": "Gemma 4 E4B-it, FP8 (safetensors)",
@@ -100,11 +1214,251 @@
        "id": "e4b-fp8",
        "phase": null,
        "summary": "Numbers: Poisson arrivals at 70 % of the engine's own closed-loop capacity",
-       "table": "| Engine | Streams | Output tok/s | TTFT p50 / p95 ms | ITL p50 / p99 ms | Requests / s offered | TTFT p50 from the send, ms | Measured at |\n|---|---:|---:|---|---|---:|---:|---|\n| Sharplight CUDA | 1 | 208 | 2,863 / 5,475 | 4.69 / 5.57 | 0.59 | 25.2 | `74f7df26a` |\n| Sharplight CUDA | 4 | 518 | 80.9 / 2,127 | 5.84 / 11.7 | 1.77 | 28.6 | `74f7df26a` |\n| Sharplight CUDA | 16 | 1,681 | 31.1 / 44.0 | 5.59 / 23.5 | 6.21 | 30.4 | `74f7df26a` |\n| Sharplight CUDA | 64 | 3,181 | 39.2 / 69.1 | 7.91 / 29.2 | 12.61 | 38.5 | `74f7df26a` |\n| vLLM CUDA | 1 | 173 | 2,878 / 5,790 | 5.46 / 6.31 | 0.49 | 34.6 | vllm 0.33.0 |\n| vLLM CUDA | 4 | 530 | 125 / 2,139 | 5.67 / 20.3 | 1.82 | 40.4 | vllm 0.33.0 |\n| vLLM CUDA | 16 | 1,496 (1 errors) | 47.1 / 75.9 | 6.17 / 26.0 | 5.54 | 46.2 | vllm 0.33.0 |\n| vLLM CUDA | 64 | 2,777 | 57.2 / 98.7 | 7.59 / 46.6 | 10.96 | 56.5 | vllm 0.33.0 |",
+       "grid": {
+        "cols": [
+         {
+          "label": "Tokens per second",
+          "better": "higher"
+         },
+         {
+          "label": "First token, p50 (ms)",
+          "better": "lower"
+         },
+         {
+          "label": "Longest pause, p99 (ms)",
+          "better": "lower"
+         }
+        ],
+        "rows": [
+         {
+          "label": "CUDA: 1 stream, closed loop",
+          "cells": [
+           {
+            "ours": "226",
+            "other": "180",
+            "by": "vLLM",
+            "x": "1.26×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "22.5",
+            "other": "31.3",
+            "by": "vLLM",
+            "x": "1.39×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "4.54",
+            "other": "6.12",
+            "by": "vLLM",
+            "x": "1.35×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 4 streams, closed loop",
+          "cells": [
+           {
+            "ours": "797",
+            "other": "665",
+            "by": "vLLM",
+            "x": "1.20×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "50.8",
+            "other": "101",
+            "by": "vLLM",
+            "x": "1.99×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "5.12",
+            "other": "6.48",
+            "by": "vLLM",
+            "x": "1.27×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 16 streams, closed loop",
+          "cells": [
+           {
+            "ours": "2,381",
+            "other": "2,022",
+            "by": "vLLM",
+            "x": "1.18×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "174",
+            "other": "305",
+            "by": "vLLM",
+            "x": "1.75×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "6.37",
+            "other": "11.4",
+            "by": "vLLM",
+            "x": "1.79×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 64 streams, closed loop",
+          "cells": [
+           {
+            "ours": "4,612",
+            "other": "4,010",
+            "by": "vLLM",
+            "x": "1.15×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "214",
+            "other": "601",
+            "by": "vLLM",
+            "x": "2.81×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "41.2",
+            "other": "202",
+            "by": "vLLM",
+            "x": "4.90×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 1 stream, random arrivals",
+          "cells": [
+           null,
+           {
+            "ours": "2,863",
+            "other": "2,878",
+            "by": "vLLM",
+            "x": "1.01×",
+            "cls": "level"
+           },
+           {
+            "ours": "5.57",
+            "other": "6.31",
+            "by": "vLLM",
+            "x": "1.13×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 4 streams, random arrivals",
+          "cells": [
+           null,
+           {
+            "ours": "80.9",
+            "other": "125",
+            "by": "vLLM",
+            "x": "1.55×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "11.7",
+            "other": "20.3",
+            "by": "vLLM",
+            "x": "1.74×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 16 streams, random arrivals",
+          "cells": [
+           null,
+           {
+            "ours": "31.1",
+            "other": "47.1",
+            "by": "vLLM",
+            "x": "1.51×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "23.5",
+            "other": "26.0",
+            "by": "vLLM",
+            "x": "1.11×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 64 streams, random arrivals",
+          "cells": [
+           null,
+           {
+            "ours": "39.2",
+            "other": "57.2",
+            "by": "vLLM",
+            "x": "1.46×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "29.2",
+            "other": "46.6",
+            "by": "vLLM",
+            "x": "1.60×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 16 streams, 8K-token prompts",
+          "cells": [
+           {
+            "ours": "952",
+            "other": "645",
+            "by": "vLLM",
+            "x": "1.48×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "251",
+            "other": "1,035",
+            "by": "vLLM",
+            "x": "4.12×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "42.8",
+            "other": "259",
+            "by": "vLLM",
+            "x": "6.05×",
+            "cls": "ahead"
+           }
+          ]
+         }
+        ],
+        "shown": 23,
+        "ahead": 22,
+        "level": 1,
+        "total": 23,
+        "unit": ""
+       },
+       "caption": null,
+       "complete": true,
        "width": 1126,
        "height": 642
       }
-     ]
+     ],
+     "cells": {
+      "shown": 23,
+      "ahead": 22,
+      "level": 1,
+      "total": 23
+     }
     },
     {
      "name": "Gemma 4 E4B-it, NVFP4 (safetensors)",
@@ -119,11 +1473,251 @@
        "id": "e4b-nvfp4",
        "phase": null,
        "summary": "Numbers: Poisson arrivals at 70 % of the engine's own closed-loop capacity",
-       "table": "| Engine | Streams | Output tok/s | TTFT p50 / p95 ms | ITL p50 / p99 ms | Requests / s offered | TTFT p50 from the send, ms | Measured at |\n|---|---:|---:|---|---|---:|---:|---|\n| Sharplight CUDA | 1 | 238 | 2,150 / 4,295 | 4.00 / 4.26 | 0.67 | 21.4 | `74f7df26a` |\n| Sharplight CUDA | 4 | 640 | 77.7 / 1,716 | 4.68 / 6.27 | 2.19 | 24.4 | `74f7df26a` |\n| Sharplight CUDA | 16 | 1,935 | 26.9 / 39.9 | 4.87 / 20.2 | 7.14 | 26.0 | `74f7df26a` |\n| Sharplight CUDA | 64 | 3,899 | 34.2 / 63.6 | 6.44 / 26.0 | 15.45 | 33.5 | `74f7df26a` |\n| vLLM CUDA | 1 | 192 | 2,568 / 5,179 | 4.90 / 6.73 | 0.55 | 30.3 | vllm 0.33.0 |\n| vLLM CUDA | 4 | 597 | 91.7 / 1,850 | 5.07 / 20.9 | 2.06 | 34.8 | vllm 0.33.0 |\n| vLLM CUDA | 16 | 1,806 | 37.6 / 59.7 | 5.30 / 25.3 | 6.67 | 37.0 | vllm 0.33.0 |\n| vLLM CUDA | 64 | 3,699 | 50.6 / 78.4 | 6.26 / 29.0 | 14.65 | 49.7 | vllm 0.33.0 |",
+       "grid": {
+        "cols": [
+         {
+          "label": "Tokens per second",
+          "better": "higher"
+         },
+         {
+          "label": "First token, p50 (ms)",
+          "better": "lower"
+         },
+         {
+          "label": "Longest pause, p99 (ms)",
+          "better": "lower"
+         }
+        ],
+        "rows": [
+         {
+          "label": "CUDA: 1 stream, closed loop",
+          "cells": [
+           {
+            "ours": "246",
+            "other": "200",
+            "by": "vLLM",
+            "x": "1.23×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "20.2",
+            "other": "31.2",
+            "by": "vLLM",
+            "x": "1.54×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "5.98",
+            "other": "5.77",
+            "by": "vLLM",
+            "x": "0.96×",
+            "cls": "level"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 4 streams, closed loop",
+          "cells": [
+           {
+            "ours": "801",
+            "other": "752",
+            "by": "vLLM",
+            "x": "1.07×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "50.3",
+            "other": "79.9",
+            "by": "vLLM",
+            "x": "1.59×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "5.22",
+            "other": "10.2",
+            "by": "vLLM",
+            "x": "1.95×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 16 streams, closed loop",
+          "cells": [
+           {
+            "ours": "2,611",
+            "other": "2,439",
+            "by": "vLLM",
+            "x": "1.07×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "168",
+            "other": "190",
+            "by": "vLLM",
+            "x": "1.13×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "6.02",
+            "other": "10.7",
+            "by": "vLLM",
+            "x": "1.78×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 64 streams, closed loop",
+          "cells": [
+           {
+            "ours": "5,650",
+            "other": "5,358",
+            "by": "vLLM",
+            "x": "1.05×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "101",
+            "other": "459",
+            "by": "vLLM",
+            "x": "4.54×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "34.1",
+            "other": "152",
+            "by": "vLLM",
+            "x": "4.46×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 1 stream, random arrivals",
+          "cells": [
+           null,
+           {
+            "ours": "2,150",
+            "other": "2,568",
+            "by": "vLLM",
+            "x": "1.19×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "4.26",
+            "other": "6.73",
+            "by": "vLLM",
+            "x": "1.58×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 4 streams, random arrivals",
+          "cells": [
+           null,
+           {
+            "ours": "77.7",
+            "other": "91.7",
+            "by": "vLLM",
+            "x": "1.18×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "6.27",
+            "other": "20.9",
+            "by": "vLLM",
+            "x": "3.33×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 16 streams, random arrivals",
+          "cells": [
+           null,
+           {
+            "ours": "26.9",
+            "other": "37.6",
+            "by": "vLLM",
+            "x": "1.40×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "20.2",
+            "other": "25.3",
+            "by": "vLLM",
+            "x": "1.25×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 64 streams, random arrivals",
+          "cells": [
+           null,
+           {
+            "ours": "34.2",
+            "other": "50.6",
+            "by": "vLLM",
+            "x": "1.48×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "26.0",
+            "other": "29.0",
+            "by": "vLLM",
+            "x": "1.12×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 16 streams, 8K-token prompts",
+          "cells": [
+           {
+            "ours": "1,066",
+            "other": "908",
+            "by": "vLLM",
+            "x": "1.17×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "352",
+            "other": "878",
+            "by": "vLLM",
+            "x": "2.49×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "39.3",
+            "other": "176",
+            "by": "vLLM",
+            "x": "4.48×",
+            "cls": "ahead"
+           }
+          ]
+         }
+        ],
+        "shown": 23,
+        "ahead": 22,
+        "level": 1,
+        "total": 23,
+        "unit": ""
+       },
+       "caption": null,
+       "complete": true,
        "width": 1126,
        "height": 642
       }
-     ]
+     ],
+     "cells": {
+      "shown": 23,
+      "ahead": 22,
+      "level": 1,
+      "total": 23
+     }
     },
     {
      "name": "Gemma 4 E4B-it, 4-bit AWQ / W4A16 (safetensors)",
@@ -138,18 +1732,264 @@
        "id": "e4b-w4a16",
        "phase": null,
        "summary": "Numbers: Poisson arrivals at 70 % of the engine's own closed-loop capacity",
-       "table": "| Engine | Streams | Output tok/s | TTFT p50 / p95 ms | ITL p50 / p99 ms | Requests / s offered | TTFT p50 from the send, ms | Measured at |\n|---|---:|---:|---|---|---:|---:|---|\n| Sharplight CUDA | 1 | 257 | 1,915 / 3,854 | 3.63 / 3.92 | 0.73 | 29.7 | `74f7df26a` |\n| Sharplight CUDA | 4 | 635 | 70.6 / 1,709 | 4.55 / 18.1 | 2.16 | 34.2 | `74f7df26a` |\n| Sharplight CUDA | 16 | 1,694 | 37.3 / 57.9 | 4.91 / 30.3 | 6.21 | 36.7 | `74f7df26a` |\n| Sharplight CUDA | 64 | 2,574 | 45.5 / 87.9 | 6.45 / 36.8 | 10.11 | 44.8 | `74f7df26a` |\n| vLLM CUDA | 1 | 183 | 2,719 / 5,464 | 5.08 / 5.80 | 0.52 | 51.4 | vllm 0.33.0 |\n| vLLM CUDA | 4 | 549 | 124 / 2,057 | 5.15 / 19.7 | 1.88 | 58.2 | vllm 0.33.0 |\n| vLLM CUDA | 16 | 1,375 | 62.3 / 114 | 5.90 / 36.7 | 5.03 | 61.7 | vllm 0.33.0 |\n| vLLM CUDA | 64 | 2,063 | 72.2 / 146 | 7.14 / 52.6 | 8.09 | 71.5 | vllm 0.33.0 |",
+       "grid": {
+        "cols": [
+         {
+          "label": "Tokens per second",
+          "better": "higher"
+         },
+         {
+          "label": "First token, p50 (ms)",
+          "better": "lower"
+         },
+         {
+          "label": "Longest pause, p99 (ms)",
+          "better": "lower"
+         }
+        ],
+        "rows": [
+         {
+          "label": "CUDA: 1 stream, closed loop",
+          "cells": [
+           {
+            "ours": "266",
+            "other": "190",
+            "by": "vLLM",
+            "x": "1.40×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "29.4",
+            "other": "49.9",
+            "by": "vLLM",
+            "x": "1.70×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "4.34",
+            "other": "5.85",
+            "by": "vLLM",
+            "x": "1.35×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 4 streams, closed loop",
+          "cells": [
+           {
+            "ours": "791",
+            "other": "687",
+            "by": "vLLM",
+            "x": "1.15×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "88.3",
+            "other": "167",
+            "by": "vLLM",
+            "x": "1.89×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "9.22",
+            "other": "15.3",
+            "by": "vLLM",
+            "x": "1.66×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 16 streams, closed loop",
+          "cells": [
+           {
+            "ours": "2,272",
+            "other": "1,841",
+            "by": "vLLM",
+            "x": "1.23×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "250",
+            "other": "531",
+            "by": "vLLM",
+            "x": "2.12×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "10.5",
+            "other": "17.9",
+            "by": "vLLM",
+            "x": "1.70×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 64 streams, closed loop",
+          "cells": [
+           {
+            "ours": "3,696",
+            "other": "2,959",
+            "by": "vLLM",
+            "x": "1.25×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "848",
+            "other": "1,004",
+            "by": "vLLM",
+            "x": "1.18×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "16.3",
+            "other": "341",
+            "by": "vLLM",
+            "x": "20.92×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 1 stream, random arrivals",
+          "cells": [
+           null,
+           {
+            "ours": "1,915",
+            "other": "2,719",
+            "by": "vLLM",
+            "x": "1.42×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "3.92",
+            "other": "5.80",
+            "by": "vLLM",
+            "x": "1.48×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 4 streams, random arrivals",
+          "cells": [
+           null,
+           {
+            "ours": "70.6",
+            "other": "124",
+            "by": "vLLM",
+            "x": "1.76×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "18.1",
+            "other": "19.7",
+            "by": "vLLM",
+            "x": "1.09×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 16 streams, random arrivals",
+          "cells": [
+           null,
+           {
+            "ours": "37.3",
+            "other": "62.3",
+            "by": "vLLM",
+            "x": "1.67×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "30.3",
+            "other": "36.7",
+            "by": "vLLM",
+            "x": "1.21×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 64 streams, random arrivals",
+          "cells": [
+           null,
+           {
+            "ours": "45.5",
+            "other": "72.2",
+            "by": "vLLM",
+            "x": "1.59×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "36.8",
+            "other": "52.6",
+            "by": "vLLM",
+            "x": "1.43×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 16 streams, 8K-token prompts",
+          "cells": [
+           {
+            "ours": "794",
+            "other": "501",
+            "by": "vLLM",
+            "x": "1.58×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "455",
+            "other": "1,529",
+            "by": "vLLM",
+            "x": "3.36×",
+            "cls": "ahead"
+           },
+           {
+            "ours": "57.0",
+            "other": "382",
+            "by": "vLLM",
+            "x": "6.70×",
+            "cls": "ahead"
+           }
+          ]
+         }
+        ],
+        "shown": 23,
+        "ahead": 23,
+        "level": 0,
+        "total": 23,
+        "unit": ""
+       },
+       "caption": null,
+       "complete": true,
        "width": 1126,
        "height": 642
       }
-     ]
+     ],
+     "cells": {
+      "shown": 23,
+      "ahead": 23,
+      "level": 0,
+      "total": 23
+     }
     }
    ],
    "tally": [],
    "scenarios": null,
    "backends": [],
    "engines": [],
-   "hardware_short": null
+   "hardware_short": null,
+   "cells": {
+    "shown": 176,
+    "ahead": 145,
+    "level": 31,
+    "total": 184
+   }
   }
  ],
  "footer": [],
@@ -157,6 +1997,12 @@
  "scenarios": null,
  "engines": [],
  "hardware_short": null,
+ "cells": {
+  "shown": 176,
+  "ahead": 145,
+  "level": 31,
+  "total": 184
+ },
  "key": "serving",
  "source": {
   "issue": "1945",

@@ -28,7 +28,6 @@
        "id": "e4b-q4-tg",
        "phase": "decode",
        "summary": "Numbers: Writing the answer (tokens/sec generated, with N tokens already in the context; columns = N)",
-       "table": "| Backend | Files | Engine | 512 | 4K | 16K | 32K | Measured at |\n|---|---|---|---:|---:|---:|---:|---|\n| CUDA | GGUF | Sharplight (GGUF Q4_K_M) | 285 | 277 | 258 | 239 | `e628d6cb6` |\n| CUDA | GGUF | llama.cpp (GGUF Q4_K_M) | 234 | 228 | 212 | 199 |  |\n| CUDA | safetensors | Sharplight (safetensors W4A16) | 272 | 265 | 248 | 230 | `74f7df26a` |\n| CUDA | safetensors | vLLM (safetensors W4A16) | 198 | 196 | 173 | 151 |  |\n| Vulkan | GGUF | Sharplight (GGUF Q4_K_M) | 263 | 255 | 228 | 213 | `e628d6cb6` |\n| Vulkan | GGUF | llama.cpp (GGUF Q4_K_M) | 220 | 212 | 200 | 187 |  |\n| Vulkan | safetensors | Sharplight (safetensors W4A16) | 230 | 224 | 203 | 191 | `e628d6cb6` |\n| Vulkan | safetensors | vLLM (safetensors W4A16) | *not available (no Vulkan backend)* |  |  |  |  |\n| Metal | GGUF | Sharplight (GGUF Q4_K_M) | 41.0 | 40.5 | 36.3 | 31.6 | `a4ae857e1` |\n| Metal | GGUF | llama.cpp (GGUF Q4_K_M) | 42.0 | 40.3 | 36.1 | 31.5 |  |\n| Metal | safetensors vs MLX | Sharplight (safetensors W4A16) | 44.2 | 42.8 | 38.4 | 33.7 | `a4ae857e1` |\n| Metal | safetensors vs MLX | vLLM (MLX 4-bit) | 28.3 | 27.0 | 21.6 | 16.1 |  |",
        "tally": [
         {
          "against": "llama.cpp",
@@ -118,7 +117,6 @@
        "id": "e4b-q4-pp",
        "phase": "prefill",
        "summary": "Numbers: Reading the prompt (tokens/sec of prompt processing for a prompt of N tokens; columns = N)",
-       "table": "| Backend | Files | Engine | 512 | 4K | 16K | 32K | Measured at |\n|---|---|---|---:|---:|---:|---:|---|\n| CUDA | GGUF | Sharplight (GGUF Q4_K_M) | 29,492 | 37,404 | 33,566 | 29,603 | `e628d6cb6` |\n| CUDA | GGUF | llama.cpp (GGUF Q4_K_M) | 21,281 | 25,762 | 23,966 | 21,197 |  |\n| CUDA | safetensors | Sharplight (safetensors W4A16) | 33,921 | 44,470 | 39,122 | 33,986 | `74f7df26a` |\n| CUDA | safetensors | vLLM (safetensors W4A16) | 22,487 | 22,809 | 18,385 | 14,467 |  |\n| Vulkan | GGUF | Sharplight (GGUF Q4_K_M) | 26,422 | 30,772 | 26,449 | 22,706 | `e628d6cb6` |\n| Vulkan | GGUF | llama.cpp (GGUF Q4_K_M) | 19,823 | 22,869 | 20,600 | 17,349 |  |\n| Vulkan | safetensors | Sharplight (safetensors W4A16) | 26,864 | 33,115 | 28,336 | 24,251 | `e628d6cb6` |\n| Vulkan | safetensors | vLLM (safetensors W4A16) | *not available (no Vulkan backend)* |  |  |  |  |\n| Metal | GGUF | Sharplight (GGUF Q4_K_M) | 2,786 | 2,723 | 2,183 | 1,750 | `a4ae857e1` |\n| Metal | GGUF | llama.cpp (GGUF Q4_K_M) | 2,261 | 1,928 | 1,683 | 1,330 |  |\n| Metal | safetensors vs MLX | Sharplight (safetensors W4A16) | 2,996 | 2,895 | 2,366 | 1,806 | `a4ae857e1` |\n| Metal | safetensors vs MLX | vLLM (MLX 4-bit) | 2,465 | 2,705 | 2,081 | 1,610 |  |",
        "tally": [
         {
          "against": "llama.cpp",
@@ -215,7 +213,6 @@
        "id": "e4b-8bit-tg",
        "phase": "decode",
        "summary": "Numbers: Writing the answer (tokens/sec generated, with N tokens already in the context; columns = N)",
-       "table": "| Backend | Files | Engine | 512 | 4K | 16K | 32K | Measured at |\n|---|---|---|---:|---:|---:|---:|---|\n| CUDA | GGUF | Sharplight (GGUF Q8_0) | 218 | 213 | 201 | 188 | `e628d6cb6` |\n| CUDA | GGUF | llama.cpp (GGUF Q8_0) | 187 | 184 | 173 | 164 |  |\n| CUDA | safetensors | Sharplight (safetensors FP8) | 223 | 218 | 206 | 193 | `74f7df26a` |\n| CUDA | safetensors | vLLM (safetensors FP8) | 184 | 182 | 162 | 145 |  |\n| Vulkan | GGUF | Sharplight (GGUF Q8_0) | 198 | 192 | 176 | 167 | `e628d6cb6` |\n| Vulkan | GGUF | llama.cpp (GGUF Q8_0) | 176 | 170 | 163 | 154 |  |\n| Vulkan | safetensors | Sharplight (safetensors FP8) | 192 | 187 | 172 | 161 | `e628d6cb6` |\n| Vulkan | safetensors | vLLM (safetensors FP8) | *not available (no Vulkan backend)* |  |  |  |  |\n| Metal | GGUF | Sharplight (GGUF Q8_0) | 27.0 | 25.8 | 24.4 | 22.8 | `a4ae857e1` |\n| Metal | GGUF | llama.cpp (GGUF Q8_0) | 26.4 | 25.7 | 23.8 | 21.3 |  |\n| Metal | safetensors vs MLX | Sharplight (safetensors FP8) | 28.2 | 27.7 | 25.6 | 23.6 | `a4ae857e1` |\n| Metal | safetensors vs MLX | vLLM (MLX 8-bit) | 25.0 | 23.8 | 19.5 | *out of memory* |  |",
        "tally": [
         {
          "against": "llama.cpp",
@@ -305,7 +302,6 @@
        "id": "e4b-8bit-pp",
        "phase": "prefill",
        "summary": "Numbers: Reading the prompt (tokens/sec of prompt processing for a prompt of N tokens; columns = N)",
-       "table": "| Backend | Files | Engine | 512 | 4K | 16K | 32K | Measured at |\n|---|---|---|---:|---:|---:|---:|---|\n| CUDA | GGUF | Sharplight (GGUF Q8_0) | 24,138 | 30,771 | 28,140 | 25,229 | `e628d6cb6` |\n| CUDA | GGUF | llama.cpp (GGUF Q8_0) | 21,508 | 27,066 | 25,161 | 22,197 |  |\n| CUDA | safetensors | Sharplight (safetensors FP8) | 43,672 | 61,360 | 52,103 | 43,506 | `74f7df26a` |\n| CUDA | safetensors | vLLM (safetensors FP8) | 29,803 | 34,663 | 25,296 | 18,498 |  |\n| Vulkan | GGUF | Sharplight (GGUF Q8_0) | 23,761 | 28,938 | 25,012 | 21,726 | `e628d6cb6` |\n| Vulkan | GGUF | llama.cpp (GGUF Q8_0) | 18,792 | 23,087 | 20,691 | 17,388 |  |\n| Vulkan | safetensors | Sharplight (safetensors FP8) | 29,842 | 39,860 | 33,248 | 27,794 | `e628d6cb6` |\n| Vulkan | safetensors | vLLM (safetensors FP8) | *not available (no Vulkan backend)* |  |  |  |  |\n| Metal | GGUF | Sharplight (GGUF Q8_0) | 2,767 | 2,671 | 2,162 | 1,727 | `a4ae857e1` |\n| Metal | GGUF | llama.cpp (GGUF Q8_0) | 2,264 | 2,030 | 1,807 | 1,422 |  |\n| Metal | safetensors vs MLX | Sharplight (safetensors FP8) | 2,824 | 2,732 | 2,247 | 1,736 | `a4ae857e1` |\n| Metal | safetensors vs MLX | vLLM (MLX 8-bit) | 2,498 | 2,672 | 2,079 | *out of memory* |  |",
        "tally": [
         {
          "against": "llama.cpp",
@@ -402,7 +398,6 @@
        "id": "e4b-nvfp4-tg",
        "phase": "decode",
        "summary": "Numbers: Writing the answer (tokens/sec generated, with N tokens already in the context; columns = N)",
-       "table": "| Backend | Files | Engine | 512 | 4K | 16K | 32K | Measured at |\n|---|---|---|---:|---:|---:|---:|---|\n| CUDA | GGUF | Sharplight (GGUF NVFP4) | 251 | 245 | 229 | 209 | `e628d6cb6` |\n| CUDA | GGUF | llama.cpp (GGUF NVFP4) | 216 | 211 | 197 | 186 |  |\n| CUDA | safetensors | Sharplight (safetensors NVFP4) | 255 | 250 | 234 | 219 | `74f7df26a` |\n| CUDA | safetensors | vLLM (safetensors NVFP4) | 202 | 201 | 192 | 184 |  |\n| Vulkan | GGUF | Sharplight (GGUF NVFP4) | 224 | 218 | 198 | 187 | `e628d6cb6` |\n| Vulkan | GGUF | llama.cpp (GGUF NVFP4) | 175 | 170 | 164 | 155 |  |\n| Vulkan | safetensors | Sharplight (safetensors NVFP4) | 232 | 227 | 213 | 201 | `fc0b3a231` |\n| Vulkan | safetensors | vLLM (safetensors NVFP4) | *not available (no Vulkan backend)* |  |  |  |  |\n| Metal | GGUF | Sharplight (GGUF NVFP4) | 44.8 | 43.3 | 38.9 | 34.3 | `4c7054504` |\n| Metal | GGUF | llama.cpp (GGUF NVFP4) | 44.1 | 42.1 | 37.7 | 32.7 |  |\n| Metal | safetensors vs MLX | Sharplight (safetensors NVFP4) | 34.5 | 32.9 | 31.1 | 28.6 | `4c7054504` |\n| Metal | safetensors vs MLX | vLLM (MLX NVFP4) | 42.2 | 39.5 | 27.9 | 20.1 |  |",
        "tally": [
         {
          "against": "llama.cpp",
@@ -492,7 +487,6 @@
        "id": "e4b-nvfp4-pp",
        "phase": "prefill",
        "summary": "Numbers: Reading the prompt (tokens/sec of prompt processing for a prompt of N tokens; columns = N)",
-       "table": "| Backend | Files | Engine | 512 | 4K | 16K | 32K | Measured at |\n|---|---|---|---:|---:|---:|---:|---|\n| CUDA | GGUF | Sharplight (GGUF NVFP4) | 32,914 | 45,197 | 39,625 | 34,350 | `e628d6cb6` |\n| CUDA | GGUF | llama.cpp (GGUF NVFP4) | 24,270 | 31,721 | 29,500 | 25,423 |  |\n| CUDA | safetensors | Sharplight (safetensors NVFP4) | 50,066 | 74,014 | 59,317 | 47,568 | `74f7df26a` |\n| CUDA | safetensors | vLLM (safetensors NVFP4) | 34,114 | 48,956 | 37,610 | 28,567 |  |\n| Vulkan | GGUF | Sharplight (GGUF NVFP4) | 25,361 | 30,436 | 26,222 | 22,704 | `e628d6cb6` |\n| Vulkan | GGUF | llama.cpp (GGUF NVFP4) | 17,917 | 21,491 | 19,437 | 16,524 |  |\n| Vulkan | safetensors | Sharplight (safetensors NVFP4) | 29,025 | 37,564 | 31,277 | 26,339 | `fc0b3a231` |\n| Vulkan | safetensors | vLLM (safetensors NVFP4) | *not available (no Vulkan backend)* |  |  |  |  |\n| Metal | GGUF | Sharplight (GGUF NVFP4) | 2,996 | 2,849 | 2,266 | 1,846 | `4c7054504` |\n| Metal | GGUF | llama.cpp (GGUF NVFP4) | 2,391 | 2,022 | 1,812 | 1,457 |  |\n| Metal | safetensors vs MLX | Sharplight (safetensors NVFP4) | 2,901 | 2,747 | 2,261 | 1,779 | `4c7054504` |\n| Metal | safetensors vs MLX | vLLM (MLX NVFP4) | 2,697 | 2,917 | 2,235 | 1,691 |  |",
        "tally": [
         {
          "against": "llama.cpp",
@@ -657,7 +651,6 @@
        "id": "qwen27b-q4-tg",
        "phase": "decode",
        "summary": "Numbers: Writing the answer (tokens/sec generated, with N tokens already in the context; columns = N)",
-       "table": "| Backend | Files | Engine | 512 | 4K | 16K | 32K | Measured at |\n|---|---|---|---:|---:|---:|---:|---|\n| CUDA | GGUF | Sharplight (GGUF Q4_K_M) | 78.6 | 76.3 | 72.5 | 68.9 | `26244d75d` |\n| CUDA | GGUF | llama.cpp (GGUF Q4_K_M) | 69.0 | 68.6 | 66.2 | 63.1 |  |\n| CUDA | safetensors | Sharplight (safetensors W4A16) | 77.5 | 76.0 | 72.4 | 68.3 | `74f7df26a` |\n| CUDA | safetensors | vLLM (safetensors W4A16) | 73.5 | 72.2 | 68.0 | 66.5 |  |\n| Vulkan | GGUF | Sharplight (GGUF Q4_K_M) | 75.0 | 73.9 | 70.5 | 66.8 | `4c0ed42b2` |\n| Vulkan | GGUF | llama.cpp (GGUF Q4_K_M) | 65.8 | 65.2 | 62.4 | 59.5 |  |\n| Vulkan | safetensors | Sharplight (safetensors W4A16) | 76.3 | 75.5 | 70.4 | 63.5 | `4c0ed42b2` |\n| Vulkan | safetensors | vLLM (safetensors W4A16) | *not available (no Vulkan backend)* |  |  |  |  |\n| Metal | | | *not measured: 27B doesn't fit a 16 GB Mac* | | | | |",
        "tally": [
         {
          "against": "llama.cpp",
@@ -723,7 +716,6 @@
        "id": "qwen27b-q4-pp",
        "phase": "prefill",
        "summary": "Numbers: Reading the prompt (tokens/sec of prompt processing for a prompt of N tokens; columns = N)",
-       "table": "| Backend | Files | Engine | 512 | 4K | 16K | 32K | Measured at |\n|---|---|---|---:|---:|---:|---:|---|\n| CUDA | GGUF | Sharplight (GGUF Q4_K_M) | 3,861 | 3,988 | 3,726 | 3,474 | `26244d75d` |\n| CUDA | GGUF | llama.cpp (GGUF Q4_K_M) | 3,168 | 3,319 | 3,139 | 2,894 |  |\n| CUDA | safetensors | Sharplight (safetensors W4A16) | 4,622 | 4,818 | 4,518 | 4,182 | `74f7df26a` |\n| CUDA | safetensors | vLLM (safetensors W4A16) | 4,248 | 4,394 | 4,114 | 3,823 |  |\n| Vulkan | GGUF | Sharplight (GGUF Q4_K_M) | 2,988 | 3,176 | 2,922 | 2,686 | `4c0ed42b2` |\n| Vulkan | GGUF | llama.cpp (GGUF Q4_K_M) | 2,777 | 3,080 | 2,917 | 2,689 |  |\n| Vulkan | safetensors | Sharplight (safetensors W4A16) | 3,250 | 3,420 | 3,106 | 2,706 | `4c0ed42b2` |\n| Vulkan | safetensors | vLLM (safetensors W4A16) | *not available (no Vulkan backend)* |  |  |  |  |\n| Metal | | | *not measured: 27B doesn't fit a 16 GB Mac* | | | | |",
        "tally": [
         {
          "against": "llama.cpp",
@@ -796,7 +788,6 @@
        "id": "qwen27b-8bit-tg",
        "phase": "decode",
        "summary": "Numbers: Writing the answer (tokens/sec generated, with N tokens already in the context; columns = N)",
-       "table": "| Backend | Files | Engine | 512 | 4K | 16K | 32K | Measured at |\n|---|---|---|---:|---:|---:|---:|---|\n| CUDA | GGUF | Sharplight (GGUF Q8_0) | 51.5 | 50.5 | 48.8 | 47.1 | `26244d75d` |\n| CUDA | GGUF | llama.cpp (GGUF Q8_0) | 49.0 | 48.7 | 47.2 | 45.7 |  |\n| CUDA | safetensors | Sharplight (safetensors FP8) | 48.8 | 47.7 | 45.5 | 43.5 | `74f7df26a` |\n| CUDA | safetensors | vLLM (safetensors FP8) | 48.7 | 48.0 | 46.1 | 45.2 |  |\n| Vulkan | GGUF | Sharplight (GGUF Q8_0) | 51.0 | 50.4 | 48.6 | 47.0 | `4c0ed42b2` |\n| Vulkan | GGUF | llama.cpp (GGUF Q8_0) | 45.6 | 45.2 | 43.7 | 42.4 |  |\n| Vulkan | safetensors | Sharplight (safetensors FP8) | 50.3 | 49.1 | 48.2 | 46.2 | `4c0ed42b2` |\n| Vulkan | safetensors | vLLM (safetensors FP8) | *not available (no Vulkan backend)* |  |  |  |  |\n| Metal | | | *not measured: 27B doesn't fit a 16 GB Mac* | | | | |",
        "tally": [
         {
          "against": "llama.cpp",
@@ -862,7 +853,6 @@
        "id": "qwen27b-8bit-pp",
        "phase": "prefill",
        "summary": "Numbers: Reading the prompt (tokens/sec of prompt processing for a prompt of N tokens; columns = N)",
-       "table": "| Backend | Files | Engine | 512 | 4K | 16K | 32K | Measured at |\n|---|---|---|---:|---:|---:|---:|---|\n| CUDA | GGUF | Sharplight (GGUF Q8_0) | 4,084 | 4,203 | 3,914 | 3,591 | `26244d75d` |\n| CUDA | GGUF | llama.cpp (GGUF Q8_0) | 3,404 | 3,579 | 3,370 | 3,077 |  |\n| CUDA | safetensors | Sharplight (safetensors FP8) | 7,340 | 7,961 | 7,227 | 6,435 | `74f7df26a` |\n| CUDA | safetensors | vLLM (safetensors FP8) | 6,373 | 7,264 | 6,589 | 5,841 |  |\n| Vulkan | GGUF | Sharplight (GGUF Q8_0) | 2,997 | 3,172 | 2,902 | 2,679 | `4c0ed42b2` |\n| Vulkan | GGUF | llama.cpp (GGUF Q8_0) | 2,747 | 3,052 | 2,873 | 2,654 |  |\n| Vulkan | safetensors | Sharplight (safetensors FP8) | 4,139 | 4,514 | 3,990 | 3,574 | `4c0ed42b2` |\n| Vulkan | safetensors | vLLM (safetensors FP8) | *not available (no Vulkan backend)* |  |  |  |  |\n| Metal | | | *not measured: 27B doesn't fit a 16 GB Mac* | | | | |",
        "tally": [
         {
          "against": "llama.cpp",
@@ -935,7 +925,6 @@
        "id": "qwen27b-nvfp4-tg",
        "phase": "decode",
        "summary": "Numbers: Writing the answer (tokens/sec generated, with N tokens already in the context; columns = N)",
-       "table": "| Backend | Files | Engine | 512 | 4K | 16K | 32K | Measured at |\n|---|---|---|---:|---:|---:|---:|---|\n| CUDA | GGUF | Sharplight (GGUF NVFP4) | 70.8 | 69.5 | 66.5 | 62.4 | `4c0ed42b2` |\n| CUDA | GGUF | llama.cpp (GGUF NVFP4) | 66.9 | 66.5 | 64.1 | 61.2 |  |\n| CUDA | safetensors | Sharplight (safetensors NVFP4) | 66.3 | 65.6 | 63.1 | 60.4 | `74f7df26a` |\n| CUDA | safetensors | vLLM (safetensors NVFP4) | 63.9 | 63.6 | 61.6 | 59.9 |  |\n| Vulkan | GGUF | Sharplight (GGUF NVFP4) | 61.3 | 61.5 | 57.1 | 55.8 | `4c0ed42b2` |\n| Vulkan | GGUF | llama.cpp (GGUF NVFP4) | 42.8 | 42.5 | 41.0 | 39.9 |  |\n| Vulkan | safetensors | Sharplight (safetensors NVFP4) | 59.1 | 56.4 | 56.0 | 54.4 | `4c0ed42b2` |\n| Vulkan | safetensors | vLLM (safetensors NVFP4) | *not available (no Vulkan backend)* |  |  |  |  |\n| Metal | | | *not measured: 27B doesn't fit a 16 GB Mac* | | | | |",
        "tally": [
         {
          "against": "llama.cpp",
@@ -1001,7 +990,6 @@
        "id": "qwen27b-nvfp4-pp",
        "phase": "prefill",
        "summary": "Numbers: Reading the prompt (tokens/sec of prompt processing for a prompt of N tokens; columns = N)",
-       "table": "| Backend | Files | Engine | 512 | 4K | 16K | 32K | Measured at |\n|---|---|---|---:|---:|---:|---:|---|\n| CUDA | GGUF | Sharplight (GGUF NVFP4) | 7,114 | 7,464 | 6,803 | 6,071 | `4c0ed42b2` |\n| CUDA | GGUF | llama.cpp (GGUF NVFP4) | 5,173 | 5,358 | 4,922 | 4,363 |  |\n| CUDA | safetensors | Sharplight (safetensors NVFP4) | 9,426 | 10,379 | 9,071 | 7,740 | `74f7df26a` |\n| CUDA | safetensors | vLLM (safetensors NVFP4) | 9,267 | 10,529 | 9,065 | 7,461 |  |\n| Vulkan | GGUF | Sharplight (GGUF NVFP4) | 3,092 | 3,244 | 2,951 | 2,718 | `4c0ed42b2` |\n| Vulkan | GGUF | llama.cpp (GGUF NVFP4) | 2,666 | 2,829 | 2,658 | 2,486 |  |\n| Vulkan | safetensors | Sharplight (safetensors NVFP4) | 3,397 | 3,638 | 3,286 | 3,030 | `4c0ed42b2` |\n| Vulkan | safetensors | vLLM (safetensors NVFP4) | *not available (no Vulkan backend)* |  |  |  |  |\n| Metal | | | *not measured: 27B doesn't fit a 16 GB Mac* | | | | |",
        "tally": [
         {
          "against": "llama.cpp",

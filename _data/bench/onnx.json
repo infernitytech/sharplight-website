@@ -1,0 +1,271 @@
+{
+ "title": "Sharplight vs TensorRT and ONNX Runtime on ONNX models — where we stand (summary of #1491, §35-§99.5 and the gap issues after them; RTX PRO 6000 Blackwell Max-Q / RTX PRO 4500 Blackwell)",
+ "date": "2026-12-08",
+ "intro": [],
+ "models": [
+  {
+   "name": "More ONNX models",
+   "id": "onnx-models",
+   "notes": [],
+   "hardware": "NVIDIA RTX PRO 4500 Blackwell (200 W limit), CUDA.",
+   "date": "2026-11-23",
+   "groups": [
+    {
+     "name": "",
+     "id": "onnx-models-charts",
+     "notes": [],
+     "charts": [
+      {
+       "title": "More ONNX models",
+       "label": "More ONNX models",
+       "file": null,
+       "src": null,
+       "id": "onnx-models",
+       "phase": null,
+       "summary": null,
+       "grid": {
+        "cols": [
+         {
+          "label": "Time per inference (ms)",
+          "better": "lower"
+         }
+        ],
+        "rows": [
+         {
+          "label": "resnet50",
+          "cells": [
+           {
+            "ours": "0.59",
+            "other": "1.07",
+            "by": "ONNX Runtime TensorRT EP",
+            "x": "1.81×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "efficientnet-lite4",
+          "cells": [
+           {
+            "ours": "0.57",
+            "other": "0.70",
+            "by": "ONNX Runtime TensorRT EP",
+            "x": "1.23×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "mobilenetv2",
+          "cells": [
+           {
+            "ours": "0.29",
+            "other": "0.29",
+            "by": "ONNX Runtime TensorRT EP",
+            "x": "1.00×",
+            "cls": "level"
+           }
+          ]
+         },
+         {
+          "label": "mobilenetv2, batch 8",
+          "cells": [
+           {
+            "ours": "0.59",
+            "other": "0.57",
+            "by": "ONNX Runtime TensorRT EP",
+            "x": "0.97×",
+            "cls": "level"
+           }
+          ]
+         },
+         {
+          "label": "yolov8n",
+          "cells": [
+           {
+            "ours": "0.95",
+            "other": "0.99",
+            "by": "ONNX Runtime TensorRT EP",
+            "x": "1.04×",
+            "cls": "level"
+           }
+          ]
+         },
+         {
+          "label": "bert-base (16 tokens)",
+          "cells": [
+           {
+            "ours": "0.78",
+            "other": "1.16",
+            "by": "ONNX Runtime TensorRT EP",
+            "x": "1.49×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "bert-base (16 tokens), batch 8",
+          "cells": [
+           {
+            "ours": "1.84",
+            "other": "3.00",
+            "by": "ONNX Runtime TensorRT EP",
+            "x": "1.63×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "vit-base",
+          "cells": [
+           {
+            "ours": "1.06",
+            "other": "1.29",
+            "by": "ONNX Runtime TensorRT EP",
+            "x": "1.22×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "vit-base, batch 8",
+          "cells": [
+           {
+            "ours": "4.40",
+            "other": "5.25",
+            "by": "ONNX Runtime TensorRT EP",
+            "x": "1.19×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "whisper-tiny encoder",
+          "cells": [
+           {
+            "ours": "1.15",
+            "other": "1.61",
+            "by": "ONNX Runtime TensorRT EP",
+            "x": "1.40×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "segformer-b0, batch 8",
+          "cells": [
+           {
+            "ours": "19.18",
+            "other": "27.37",
+            "by": "ONNX Runtime TensorRT EP",
+            "x": "1.43×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "raft-large",
+          "cells": [
+           {
+            "ours": "35.25",
+            "other": "45.99",
+            "by": "ONNX Runtime TensorRT EP",
+            "x": "1.30×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "qwen2.5-0.5b q4 (MatMulNBits)",
+          "cells": [
+           {
+            "ours": "2.39",
+            "other": "6.12",
+            "by": "ONNX Runtime CUDA EP",
+            "x": "2.56×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "phi-3.5-mini q4f16 (GQA)",
+          "cells": [
+           {
+            "ours": "4.02",
+            "other": "4.61",
+            "by": "ONNX Runtime CUDA EP",
+            "x": "1.15×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "fasterrcnn-12",
+          "cells": [
+           {
+            "ours": "8.96",
+            "other": "11.11",
+            "by": "ONNX Runtime CUDA EP",
+            "x": "1.24×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "maskrcnn-12",
+          "cells": [
+           {
+            "ours": "9.01",
+            "other": "11.19",
+            "by": "ONNX Runtime CUDA EP",
+            "x": "1.24×",
+            "cls": "ahead"
+           }
+          ]
+         }
+        ],
+        "shown": 16,
+        "ahead": 13,
+        "level": 3,
+        "total": 23,
+        "unit": ""
+       },
+       "caption": null,
+       "complete": false,
+       "width": null,
+       "height": null
+      }
+     ],
+     "cells": {
+      "shown": 16,
+      "ahead": 13,
+      "level": 3,
+      "total": 23
+     }
+    }
+   ],
+   "cells": {
+    "shown": 16,
+    "ahead": 13,
+    "level": 3,
+    "total": 23
+   }
+  }
+ ],
+ "footer": [],
+ "cells": {
+  "shown": 16,
+  "ahead": 13,
+  "level": 3,
+  "total": 23
+ },
+ "key": "onnx",
+ "source": {
+  "issue": "2439",
+  "commit": "781df211cfdb37fc21b78b118eca186ee9e652ba",
+  "short": "781df211c",
+  "committed": "2026-12-08",
+  "url": "https://github.com/infernitytech/sharplight/blob/781df211cfdb37fc21b78b118eca186ee9e652ba/docs/benchmarks/2439.md",
+  "path": "docs/benchmarks/2439.md"
+ }
+}

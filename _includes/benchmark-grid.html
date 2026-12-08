@@ -1,0 +1,23 @@
+{%- comment -%}The comparisons of one chart as a table (#2458): chart.grid from scripts/sync-benchmarks.py, which holds only the
+cells where Sharplight is ahead of or level with (within 5 %) the fastest other engine. A cell is Sharplight's number, the other
+engine's number and name, and Sharplight's advantage (above 1 = Sharplight better, whatever the metric's direction). Empty
+cells are comparisons this page does not show, or values that are not compared. Parameters: chart, label (aria-label).{%- endcomment -%}
+{%- assign grid = include.chart.grid -%}
+<div class="table-scroll" tabindex="0" role="region" aria-label="{{ include.label | default: include.chart.title }}: numbers">
+<table class="table bench-grid">
+<thead><tr><th scope="col">{% if grid.unit != "" %}{{ grid.unit | capitalize }}{% endif %}</th>{% for col in grid.cols %}<th scope="col">{{ col.label }}<span class="dir">{% if col.better == "lower" %}lower is better{% else %}higher is better{% endif %}</span></th>{% endfor %}</tr></thead>
+<tbody>
+{%- for row in grid.rows %}
+<tr><th scope="row">{{ row.label }}</th>
+{%- for cell in row.cells -%}
+{%- if cell -%}
+<td><strong>{{ cell.ours }}</strong> <span class="x{% if cell.cls == 'level' %} level{% endif %}">{{ cell.x }}</span> <span class="vs">vs {{ cell.other }} {{ cell.by }}</span></td>
+{%- else -%}
+<td></td>
+{%- endif -%}
+{%- endfor -%}
+</tr>
+{%- endfor %}
+</tbody>
+</table>
+</div>
