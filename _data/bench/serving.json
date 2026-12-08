@@ -7,7 +7,7 @@
    "name": "Results",
    "id": "results",
    "notes": [
-    "Sharplight (defaults) against the best other engine of the same file and backend: **140 won, 26 level, 18 lost** of 184 cells (won / lost = at least 5 % better / worse, level in between; against vLLM 100 / 23 / 15 of 138). The #1452 targets: at or above 0.95x in **37 of 40** throughput cells (closed loop and 8K prompts) and within 1.5x in **142 of 144** TTFT p50 / ITL p99 cells (closed loop, Poisson, 8K prompts)."
+    "Sharplight (defaults) against the best other engine of the same file and backend: **145 won, 31 level, 8 lost** of 184 cells (won / lost = at least 5 % better / worse, level in between; against vLLM 105 / 28 / 5 of 138). The #1452 targets: at or above 0.95x in **40 of 40** throughput cells (closed loop and 8K prompts) and within 1.5x in **144 of 144** TTFT p50 / ITL p99 cells (closed loop, Poisson, 8K prompts)."
    ],
    "hardware": null,
    "groups": [
@@ -24,7 +24,7 @@
        "id": "qwen27b-fp8",
        "phase": null,
        "summary": "Numbers: Poisson arrivals at 70 % of the engine's own closed-loop capacity",
-       "table": "| Engine | Streams | Output tok/s | TTFT p50 / p95 ms | ITL p50 / p99 ms | Requests / s offered | TTFT p50 from the send, ms | Measured at |\n|---|---:|---:|---|---|---:|---:|---|\n| Sharplight CUDA | 1 | 45.1 | 5,522 / 14,254 | 21.7 / 22.7 | 0.13 | 140 | `74f7df26a` |\n| Sharplight CUDA | 4 | 107 | 157 / 896 | 23.5 / 27.0 | 0.42 | 155 | `74f7df26a` |\n| Sharplight CUDA | 16 | 352 | 168 / 313 | 22.6 / 148 | 1.33 | 167 | `74f7df26a` |\n| Sharplight CUDA | 64 | 549 | 176 / 344 | 27.9 / 165 | 2.41 | 176 | `74f7df26a` |\n| vLLM CUDA | 1 | 46.9 | 5,212 / 13,626 | 20.8 / 21.5 | 0.13 | 155 | vllm 0.33.0 |\n| vLLM CUDA | 4 | 113 | 193 / 1,075 | 22.4 / 81.9 | 0.44 | 193 | vllm 0.33.0 |\n| vLLM CUDA | 16 | 348 | 210 / 431 | 23.5 / 98.8 | 1.31 | 209 | vllm 0.33.0 |\n| vLLM CUDA | 64 | 538 | 234 / 446 | 26.9 / 163 | 2.35 | 233 | vllm 0.33.0 |",
+       "table": "| Engine | Streams | Output tok/s | TTFT p50 / p95 ms | ITL p50 / p99 ms | Requests / s offered | TTFT p50 from the send, ms | Measured at |\n|---|---:|---:|---|---|---:|---:|---|\n| Sharplight CUDA | 1 | 45.5 | 5,651 / 14,338 | 21.5 / 22.0 | 0.13 | 139 | `a634f5c60` (#2288) |\n| Sharplight CUDA | 4 | 129 | 155 / 890 | 19.5 / 23.1 | 0.50 | 155 | `a634f5c60` (#2288) |\n| Sharplight CUDA | 16 | 356 | 191 / 315 | 22.2 / 102 | 1.34 | 190 | `a634f5c60` (#2288) |\n| Sharplight CUDA | 64 | 556 | 181 / 339 | 27.7 / 165 | 2.44 | 180 | `a634f5c60` (#2288) |\n| vLLM CUDA | 1 | 46.9 | 5,149 / 13,561 | 20.8 / 21.7 | 0.13 | 152 | vllm 0.33.0 (#2288) |\n| vLLM CUDA | 4 | 113 | 193 / 1,074 | 22.4 / 81.3 | 0.44 | 193 | vllm 0.33.0 (#2288) |\n| vLLM CUDA | 16 | 350 | 205 / 404 | 24.0 / 97.4 | 1.32 | 205 | vllm 0.33.0 (#2288) |\n| vLLM CUDA | 64 | 548 | 233 / 453 | 26.6 / 163 | 2.40 | 232 | vllm 0.33.0 (#2288) |",
        "width": 1126,
        "height": 642
       }
@@ -43,7 +43,7 @@
        "id": "qwen27b-nvfp4",
        "phase": null,
        "summary": "Numbers: Poisson arrivals at 70 % of the engine's own closed-loop capacity",
-       "table": "| Engine | Streams | Output tok/s | TTFT p50 / p95 ms | ITL p50 / p99 ms | Requests / s offered | TTFT p50 from the send, ms | Measured at |\n|---|---:|---:|---|---|---:|---:|---|\n| Sharplight CUDA | 1 | 62.7 | 3,963 / 10,249 | 15.6 / 15.9 | 0.17 | 106 | `74f7df26a` |\n| Sharplight CUDA | 4 | 148 | 122 / 665 | 16.9 / 24.8 | 0.58 | 122 | `74f7df26a` |\n| Sharplight CUDA | 16 | 448 | 132 / 248 | 18.0 / 114 | 1.69 | 131 | `74f7df26a` |\n| Sharplight CUDA | 64 | 678 | 139 / 263 | 21.2 / 131 | 2.96 | 137 | `74f7df26a` |\n| vLLM CUDA | 1 | 56.0 | 6,581 / 13,063 | 16.1 / 26.0 | 0.17 | 110 | vllm 0.33.0 |\n| vLLM CUDA | 4 | 148 | 142 / 936 | 17.5 / 62.3 | 0.58 | 138 | vllm 0.33.0 |\n| vLLM CUDA | 16 | 462 | 161 / 295 | 18.0 / 111 | 1.76 | 160 | vllm 0.33.0 |\n| vLLM CUDA | 64 | 714 | 161 / 286 | 20.3 / 109 | 3.12 | 160 | vllm 0.33.0 |",
+       "table": "| Engine | Streams | Output tok/s | TTFT p50 / p95 ms | ITL p50 / p99 ms | Requests / s offered | TTFT p50 from the send, ms | Measured at |\n|---|---:|---:|---|---|---:|---:|---|\n| Sharplight CUDA | 1 | 62.7 | 3,963 / 10,249 | 15.6 / 15.9 | 0.17 | 106 | `74f7df26a` |\n| Sharplight CUDA | 4 | 148 | 122 / 665 | 16.9 / 24.8 | 0.58 | 122 | `74f7df26a` |\n| Sharplight CUDA | 16 | 463 | 154 / 263 | 17.6 / 85.2 | 1.75 | 154 | `a634f5c60` (#2288) |\n| Sharplight CUDA | 64 | 689 | 135 / 259 | 21.1 / 128 | 3.01 | 134 | `a634f5c60` (#2288) |\n| vLLM CUDA | 1 | 56.0 | 6,581 / 13,063 | 16.1 / 26.0 | 0.17 | 110 | vllm 0.33.0 |\n| vLLM CUDA | 4 | 148 | 142 / 936 | 17.5 / 62.3 | 0.58 | 138 | vllm 0.33.0 |\n| vLLM CUDA | 16 | 473 | 145 / 291 | 18.1 / 66.2 | 1.80 | 145 | vllm 0.33.0 (#2288) |\n| vLLM CUDA | 64 | 720 | 159 / 288 | 20.3 / 109 | 3.15 | 159 | vllm 0.33.0 (#2288) |",
        "width": 1126,
        "height": 642
       }
@@ -62,7 +62,7 @@
        "id": "qwen27b-w4a16",
        "phase": null,
        "summary": "Numbers: Poisson arrivals at 70 % of the engine's own closed-loop capacity",
-       "table": "| Engine | Streams | Output tok/s | TTFT p50 / p95 ms | ITL p50 / p99 ms | Requests / s offered | TTFT p50 from the send, ms | Measured at |\n|---|---:|---:|---|---|---:|---:|---|\n| Sharplight CUDA | 1 | 69.8 | 3,727 / 9,440 | 13.3 / 17.3 | 0.20 | 228 | `74f7df26a` |\n| Sharplight CUDA | 4 | 144 | 242 / 737 | 15.7 / 23.9 | 0.55 | 241 | `74f7df26a` |\n| Sharplight CUDA | 16 | 340 | 254 / 553 | 19.4 / 237 | 1.24 | 254 | `74f7df26a` |\n| Sharplight CUDA | 64 | 422 | 260 / 572 | 22.9 / 242 | 1.81 | 259 | `74f7df26a` |\n| vLLM CUDA | 1 | 67.1 | 3,899 / 9,781 | 14.0 / 14.7 | 0.19 | 240 | vllm 0.33.0 |\n| vLLM CUDA | 4 | 147 | 267 / 963 | 15.4 / 123 | 0.57 | 266 | vllm 0.33.0 |\n| vLLM CUDA | 16 | 366 | 297 / 709 | 17.4 / 137 | 1.34 | 296 | vllm 0.33.0 |\n| vLLM CUDA | 64 | 433 | 328 / 748 | 18.4 / 245 | 1.85 | 327 | vllm 0.33.0 |",
+       "table": "| Engine | Streams | Output tok/s | TTFT p50 / p95 ms | ITL p50 / p99 ms | Requests / s offered | TTFT p50 from the send, ms | Measured at |\n|---|---:|---:|---|---|---:|---:|---|\n| Sharplight CUDA | 1 | 73.7 | 3,502 / 8,848 | 12.7 / 13.1 | 0.21 | 229 | `a634f5c60` (#2288) |\n| Sharplight CUDA | 4 | 149 | 240 / 780 | 15.2 / 16.6 | 0.57 | 239 | `a634f5c60` (#2288) |\n| Sharplight CUDA | 16 | 353 | 288 / 612 | 18.2 / 170 | 1.29 | 288 | `a634f5c60` (#2288) |\n| Sharplight CUDA | 64 | 421 | 259 / 578 | 19.6 / 241 | 1.80 | 258 | `a634f5c60` (#2288) |\n| vLLM CUDA | 1 | 67.4 | 3,745 / 9,587 | 13.9 / 14.7 | 0.19 | 238 | vllm 0.33.0 (#2288) |\n| vLLM CUDA | 4 | 147 | 265 / 922 | 15.4 / 122 | 0.57 | 264 | vllm 0.33.0 (#2288) |\n| vLLM CUDA | 16 | 366 | 297 / 704 | 17.3 / 138 | 1.34 | 296 | vllm 0.33.0 (#2288) |\n| vLLM CUDA | 64 | 435 | 317 / 788 | 18.4 / 245 | 1.86 | 316 | vllm 0.33.0 (#2288) |",
        "width": 1126,
        "height": 642
       }
@@ -160,10 +160,10 @@
  "key": "serving",
  "source": {
   "issue": "1945",
-  "commit": "c4cb648a0d6eaa72b8b8014756cdff79e324b569",
-  "short": "c4cb648a0",
-  "committed": "2026-12-07",
-  "url": "https://github.com/infernitytech/sharplight/blob/c4cb648a0d6eaa72b8b8014756cdff79e324b569/docs/benchmarks/1945.md",
+  "commit": "29538f3677e18703ce8d7ada446923e014f4a3f7",
+  "short": "29538f367",
+  "committed": "2026-12-08",
+  "url": "https://github.com/infernitytech/sharplight/blob/29538f3677e18703ce8d7ada446923e014f4a3f7/docs/benchmarks/1945.md",
   "path": "docs/benchmarks/1945.md"
  }
 }
