@@ -45,7 +45,7 @@ Ihre Wahl des hellen oder dunklen Designs wird nur lokal in Ihrem Browser gespei
 
 - **Download-Seite:** Ihr Betriebssystem und Ihre Prozessorarchitektur werden im Browser erkannt, um den passenden Download vorzuschlagen; nichts davon wird gesendet{% if ga != "" %} (nur mit Ihrer Einwilligung zur Webanalyse zählen wir, welchen Download Sie anklicken){% endif %}. Die Versionsangaben sind Teil der Seite.
 - **Suche, Modellliste:** Suchbegriffe und Filter werden im Browser ausgewertet und höchstens in die Adresszeile (URL) geschrieben, damit Sie Links teilen können.
-- **Lizenz-Rechner (Enterprise-Seite):** Die Berechnung erfolgt in Ihrem Browser. Ein Klick auf „Angebot anfragen“ öffnet nur Ihr eigenes E-Mail-Programm mit einem vorausgefüllten Text; erst wenn Sie diese E-Mail selbst absenden, erhalten wir die Angaben (siehe Kontakt).
+- **Lizenz-Rechner (Seite „Sharplight Server“):** Die Berechnung erfolgt in Ihrem Browser. Ein Klick auf „Angebot anfragen“ öffnet nur Ihr eigenes E-Mail-Programm mit einem vorausgefüllten Text; erst wenn Sie diese E-Mail selbst absenden, erhalten wir die Angaben (siehe Kontakt).
 
 ### Downloads
 
@@ -59,7 +59,7 @@ Sharplight Studio und die Sharplight-Bibliothek verarbeiten Ihre Eingaben, Chats
 - den Modellkatalog und Modelle aus dem Sharplight-Modell-Feed zu laden (`download.sharplight.dev`), und
 - Modelle von Hugging Face herunterzuladen, wenn Sie das tun (es gilt die Datenschutzerklärung von Hugging Face).
 
-Diese Anfragen enthalten wie jeder Download Ihre IP-Adresse; sie enthalten keine Inhalte Ihrer Arbeit. Für Sharplight Server ist die Organisation, die ihn betreibt, Verantwortliche; siehe [Datenschutz mit Sharplight Server]({{ '/enterprise/gdpr/' | relative_url }}).
+Diese Anfragen enthalten wie jeder Download Ihre IP-Adresse; sie enthalten keine Inhalte Ihrer Arbeit. Für Sharplight Server ist die Organisation, die ihn betreibt, Verantwortliche; siehe [Datenschutz mit Sharplight Server]({{ '/server/gdpr/' | relative_url }}).
 
 ### Kontakt und Anfragen
 
@@ -108,7 +108,7 @@ Your light or dark theme is stored only in your browser (localStorage, key `sl-t
 
 - **Download page:** your operating system and processor architecture are detected in the browser to suggest the right download; nothing about them is sent{% if ga != "" %} (only with your consent to web analytics do we count which download you click){% endif %}. The version information is part of the page.
 - **Search, model list:** search terms and filters are evaluated in the browser and at most written to the address bar (URL) so you can share links.
-- **License sizing helper (Enterprise page):** the calculation runs in your browser. "Request a quote" only opens your own email program with a prefilled message; we receive the details only if you send that email yourself (see Contact).
+- **License sizing helper (Sharplight Server page):** the calculation runs in your browser. "Request a quote" only opens your own email program with a prefilled message; we receive the details only if you send that email yourself (see Contact).
 
 ### Downloads
 
@@ -122,7 +122,7 @@ Sharplight Studio and the Sharplight library process your prompts, chats, docume
 - load the model catalog and models from the Sharplight model feed (`download.sharplight.dev`), and
 - download models from Hugging Face when you do so (Hugging Face's privacy policy applies).
 
-Like any download, these requests carry your IP address; they contain nothing of your work. For Sharplight Server, the organization that runs it is the controller; see [data protection with Sharplight Server]({{ '/enterprise/gdpr/' | relative_url }}).
+Like any download, these requests carry your IP address; they contain nothing of your work. For Sharplight Server, the organization that runs it is the controller; see [data protection with Sharplight Server]({{ '/server/gdpr/' | relative_url }}).
 
 ### Contact and enquiries
 

@@ -1,6 +1,6 @@
 {%- comment -%}Sharplight Server license model (#1727) and list prices (#1701): meters with the per-device price table,
 editions, prices with the price calculator, license types. Data: _data/licensing.yml (prices: the owner-approved list,
-Q79); behaviour: assets/js/licensing.js (enterprise.md lists it in `scripts`).{%- endcomment -%}
+Q79); behaviour: assets/js/licensing.js (server.md lists it in `scripts`). The editions table shows every limit the server counts (#2608).{%- endcomment -%}
 {%- assign L = site.data.licensing -%}
 {%- assign P = L.prices -%}
 {%- assign mail = 'mailto:' | append: site.contact_email | append: '?subject=Sharplight%20Server%20quote' -%}
@@ -40,22 +40,26 @@ Q79); behaviour: assets/js/licensing.js (enterprise.md lists it in `scripts`).{%
 
 <section class="section section-alt" id="editions" aria-labelledby="editions-title"><div class="wrap">
   <h2 id="editions-title">Start free, grow into Standard or Enterprise</h2>
-  <p class="lead">Every edition runs the same software. Paid editions differ in size, scale-out and support, not in sign-in: Active Directory, Kerberos and SAML come with every paid edition at no extra charge.</p>
+  <p class="lead">Every edition runs the same software. Community is free and needs no license file. Paid editions differ in size, scale-out and support, not in sign-in: Active Directory, Kerberos and SAML come with every paid edition at no extra charge.</p>
   <div class="table-scroll"><table class="table compare editions">
     <thead><tr><th scope="col"></th><th scope="col">Community</th><th scope="col">Standard</th><th scope="col">Enterprise</th></tr></thead>
     <tbody>
       <tr><th scope="row">Price</th><td>Free, also in production</td><td>{% include eur.html n=P.standard.cu_month %} per capacity unit and {% include eur.html n=P.standard.user_month %} per user per month, billed yearly; at least {% include eur.html n=P.standard.min_year %} a year</td><td>From {% include eur.html n=P.enterprise.min_year %} a year: {% include eur.html n=P.enterprise.cu_month %} per capacity unit and {% include eur.html n=P.enterprise.user_month %} per user per month; yearly subscription or perpetual</td></tr>
-      <tr><th scope="row">Size</th><td>{{ L.community.nodes }} node, {{ L.community.gpus }} GPUs and up to {{ L.community.cu }} capacity units, {{ L.community.users }} users</td><td>Up to {{ L.standard.nodes }} nodes, {{ L.standard.cu }} capacity units, {{ L.standard.users | divided_by: 1000 }},{{ L.standard.users | modulo: 1000 | prepend: '00' | slice: -3, 3 }} users</td><td>Unlimited</td></tr>
+      <tr><th scope="row">Nodes</th><td>{{ L.community.nodes }}</td><td>Up to {{ L.standard.nodes }}</td><td>Unlimited</td></tr>
+      <tr><th scope="row">GPU memory</th><td>{{ L.community.gpus }} GPUs, up to {{ L.community.cu }} capacity units</td><td>Up to {{ L.standard.cu }} capacity units, any number of GPUs</td><td>Unlimited</td></tr>
+      <tr><th scope="row">Users</th><td>{{ L.community.users }}</td><td>Up to {% include count.html n=L.standard.users %}</td><td>Unlimited</td></tr>
+      <tr><th scope="row">Knowledge documents</th><td>Up to {% include count.html n=L.documents.community %}</td><td>Up to {% include count.html n=L.documents.standard %}</td><td>Unlimited</td></tr>
       <tr><th scope="row">Models and APIs</th><td colspan="3">All model kinds, OpenAI- and Anthropic-compatible endpoints, chat in the browser, tools and MCP with approval, the signed model feed, quotas, usage records, metrics and the audit log, in every edition</td></tr>
       <tr><th scope="row">Sign-in</th><td>Passwords, OpenID Connect</td><td>Also AD / LDAP, Kerberos, SAML, MFA</td><td>Also AD / LDAP, Kerberos, SAML, MFA</td></tr>
       <tr><th scope="row">Organization</th><td>One account</td><td>One account, unlimited spaces</td><td>Unlimited accounts, for groups and service providers</td></tr>
       <tr><th scope="row">Cluster</th><td>Single node</td><td>Placement, replicas, failover, rolling upgrades at one site</td><td>Also several sites and a redundant control plane</td></tr>
-      <tr><th scope="row">Planned modules</th><td>No</td><td>Retrieval as an add-on <span class="badge">planned</span></td><td>Retrieval, agents and models split across nodes included <span class="badge">planned</span></td></tr>
+      <tr><th scope="row">Planned modules</th><td>No</td><td>No</td><td>Agents and models split across nodes included <span class="badge">planned</span></td></tr>
       <tr><th scope="row">After expiry</th><td>Never expires</td><td>30 days grace, then read-only administration; inference never stops</td><td>60 days grace, then read-only administration; inference never stops</td></tr>
       <tr><th scope="row">Support</th><td>GitHub and community</td><td>Business hours (Mon–Fri, 8–18 CET), portal and email</td><td>24/7 for critical incidents, phone, a named contact</td></tr>
     </tbody>
   </table></div>
-  <p class="small muted">Trying it out: a free {{ L.evaluation.days }}-day evaluation license unlocks every feature on up to {{ L.evaluation.nodes }} nodes, {{ L.evaluation.gpus }} GPUs and {{ L.evaluation.users }} users.</p>
+  <p class="small muted">Knowledge documents are the documents the server has indexed for search and chat: every file, page or message of a knowledge source and every file in My documents, in all spaces together. Files attached to a single chat do not count.</p>
+  <p class="small muted">Trying it out: a free {{ L.evaluation.days }}-day evaluation license unlocks every feature on up to {{ L.evaluation.nodes }} nodes, {{ L.evaluation.gpus }} GPUs, {{ L.evaluation.users }} users and {% include count.html n=L.documents.evaluation %} knowledge documents.</p>
 </div></section>
 
 <section class="section" id="prices" aria-labelledby="prices-title"><div class="wrap">

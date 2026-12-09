@@ -1,6 +1,6 @@
 # Main navigation (header). Download is the button at the end of the bar (header.html), not an entry here.
 - { title: Product, url: /developers/ }
 - { title: Studio, url: /studio/ }
-- { title: Enterprise, url: /enterprise/ }
+- { title: Server, url: /server/ }
 - { title: Benchmarks, url: /benchmarks/ }
 - { title: Docs, url: /docs/ }

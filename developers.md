@@ -92,7 +92,7 @@ app.Run();
 ```
 
 Also: structured output (JSON schema, regex, grammars), tool calls, several models per process.
-Continuous batching for many users at once is part of [Sharplight Server]({{ '/enterprise/' | relative_url }}).
+Continuous batching for many users at once is part of [Sharplight Server]({{ '/server/' | relative_url }}).
 [Serving guide]({{ '/docs/serving/' | relative_url }})
 
 ## Microsoft.Extensions.AI
@@ -120,7 +120,7 @@ var answer = await chat.GetResponseAsync("Why is the sky blue?");
 - **`.slm` packages**: one file with optimized graphs, weights and optional precompiled GPU code.
 - **Serving**: one request at a time per model with a bounded queue, multi-turn context reuse,
   several models per process with load on demand and eviction. Continuous batching, a prefix cache shared across
-  requests, speculative decoding and multi-node inference are [Sharplight Server]({{ '/enterprise/' | relative_url }}) features.
+  requests, speculative decoding and multi-node inference are [Sharplight Server]({{ '/server/' | relative_url }}) features.
   [Open source and Server]({{ '/open-source/#open-source-and-sharplight-server' | relative_url }})
 - **Hub client**: search, download, verify and convert Hugging Face models from code or the command line.
 

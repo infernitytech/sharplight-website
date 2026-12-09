@@ -1,7 +1,7 @@
-{%- comment -%}Open source vs Sharplight Server (#1949, open-core split #1946-#1948), shared by enterprise.md and
+{%- comment -%}Open source vs Sharplight Server (#1949, open-core split #1946-#1948), shared by server.md and
 open-source.md. Only what the engine's docs (hosting.md, api-overview.md section 3, kv-cache.md) and sharplight-server's
-README / docs describe. Parameter: licensing_url (where the editions and licenses are; default the enterprise page's #licensing).{%- endcomment -%}
-{%- if include.licensing_url -%}{%- assign lic = include.licensing_url -%}{%- else -%}{%- assign lic = '/enterprise/#licensing' | relative_url -%}{%- endif -%}
+README / docs describe. Parameter: licensing_url (where the editions and licenses are; default the Sharplight Server page's #licensing).{%- endcomment -%}
+{%- if include.licensing_url -%}{%- assign lic = include.licensing_url -%}{%- else -%}{%- assign lic = '/server/#licensing' | relative_url -%}{%- endif -%}
 <div class="table-scroll"><table class="table compare">
   <thead><tr><th scope="col"></th><th scope="col">Open source: engine, Studio, CLI</th><th scope="col">Sharplight Server</th></tr></thead>
   <tbody>

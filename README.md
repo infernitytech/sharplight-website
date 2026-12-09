@@ -27,7 +27,7 @@ Local check with an id, without committing it: put `analytics: { ga_id: "G-TEST1
 
 ## Benchmarks (refresh after the engine publishes a report)
 
-The benchmark pages (`benchmarks.md`, `docs/benchmark-methodology.md`) and the home / enterprise
+The benchmark pages (`benchmarks.md`, `docs/benchmark-methodology.md`) and the home / Sharplight Server
 teaser (`_includes/benchmark-teaser.html`) render only synced data — never type numbers into them by hand.
 
 ```bash

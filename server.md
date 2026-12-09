@@ -1,17 +1,20 @@
 ---
-layout: enterprise
-title: "Sharplight Server: AI on your own hardware"
+layout: server
+title: "Sharplight Server: AI on your own hardware, free Community edition"
 headline: Run AI for your whole organization on servers you control
 lead: >-
   Sharplight Server runs language, speech and vision models for your whole organization on servers you control. It is
-  built on Sharplight's ultra fast inference engine and runs on your own GPUs.
+  built on Sharplight's ultra fast inference engine and runs on your own GPUs. The Community edition is free; Standard
+  and Enterprise add size, scale-out and support.
 description: >-
-  Sharplight Server from Infernity Technologies GmbH: on-premise AI for organizations on your own GPUs.
-  Data stays in your network. OpenAI-compatible APIs, clustering, sign-in and tenancy, plus hardware and consulting.
-permalink: /enterprise/
+  Sharplight Server from Infernity Technologies GmbH: on-premise AI for organizations on your own GPUs, with a free
+  Community edition. Editions, limits and prices. Data stays in your network. OpenAI-compatible APIs, clustering,
+  sign-in and tenancy.
+permalink: /server/
 status: Early access
 scripts: [licensing.js]
 hero_points:
+  - Free Community edition
   - Your data stays in your network
   - OpenAI- and Anthropic-compatible APIs
   - Validated on NVIDIA GPUs
@@ -31,7 +34,7 @@ closing:
     </div>
     <div class="benefit">
       <h3>Your data stays with you</h3>
-      <p>Prompts, documents and answers are processed on your servers. No external AI provider, no transfer to a third country. Designed for GDPR compliance: <a href="{{ '/enterprise/gdpr/' | relative_url }}">data protection with Sharplight Server</a>.</p>
+      <p>Prompts, documents and answers are processed on your servers. No external AI provider, no transfer to a third country. Designed for GDPR compliance: <a href="{{ '/server/gdpr/' | relative_url }}">data protection with Sharplight Server</a>.</p>
     </div>
     <div class="benefit">
       <h3>Your hardware, your choice</h3>
@@ -154,6 +157,8 @@ closing:
   <div class="faq">
     <details><summary>Can we use Sharplight Server today?</summary>
       <p>Sharplight Server is in early access with a small number of organizations. Write to us and we will tell you what fits your case. We do not announce dates we cannot keep.</p></details>
+    <details><summary>Is there a free edition?</summary>
+      <p>Yes. The Community edition is free, also in production, and never expires: {{ site.data.licensing.community.nodes }} node with {{ site.data.licensing.community.gpus }} GPUs (up to {{ site.data.licensing.community.cu }} capacity units), {{ site.data.licensing.community.users }} users and {% include count.html n=site.data.licensing.documents.community %} knowledge documents. It needs no license file. <a href="#editions">The editions and their limits</a>.</p></details>
     <details><summary>What does Sharplight Server cost?</summary>
       <p>A license counts GPU memory in capacity units of 16 GB and the people who use it (our chat, or a chat assistant of your own on the server); there are no fees per token or request. Standard costs {% include eur.html n=site.data.licensing.prices.standard.cu_month %} per capacity unit and {% include eur.html n=site.data.licensing.prices.standard.user_month %} per user per month, billed yearly, with a minimum of {% include eur.html n=site.data.licensing.prices.standard.min_year %} a year; Enterprise starts at {% include eur.html n=site.data.licensing.prices.enterprise.min_year %} a year. These list prices apply from general availability; Server is in development until then. The Community edition is free for one node with two GPUs of up to {{ site.data.licensing.community.cu }} capacity units together (two RTX 4090 or RTX 5090, for example) and ten users, also in production. <a href="#prices">See the price list and calculate your yearly price</a>.</p></details>
     <details><summary>What happens if we use more than we licensed?</summary>
@@ -161,7 +166,7 @@ closing:
     <details><summary>Does any of our data leave our network?</summary>
       <p>No. Models run on your servers and no external AI provider is involved. The license is a signed file that is checked locally, with no call home.</p></details>
     <details><summary>How does Sharplight Server help us with the GDPR?</summary>
-      <p>You stay the controller and nothing is sent to us, so we are not a processor unless you give us access for support. In the product, administrators erase users, users export their conversations, and you set the retention of chats and the audit log. <a href="{{ '/enterprise/gdpr/' | relative_url }}">Data protection with Sharplight Server</a> lists what is stored, the security measures and what you do as the operator; a data processing agreement and a TOM annex are available on request.</p></details>
+      <p>You stay the controller and nothing is sent to us, so we are not a processor unless you give us access for support. In the product, administrators erase users, users export their conversations, and you set the retention of chats and the audit log. <a href="{{ '/server/gdpr/' | relative_url }}">Data protection with Sharplight Server</a> lists what is stored, the security measures and what you do as the operator; a data processing agreement and a TOM annex are available on request.</p></details>
     <details><summary>Do we need NVIDIA GPUs?</summary>
       <p>NVIDIA GPUs on Linux are the reference hardware we validate. AMD and Intel GPUs may work through the engine's Vulkan provider, but they are not validated for the first version: ask us before you buy. A native provider for AMD GPUs over ROCm's HIP runtime is in development.</p></details>
     <details><summary>Will our existing applications work with it?</summary>

@@ -69,7 +69,7 @@ Each kind has a whole-result method, a streaming method where it makes sense, an
 - No synchronization context is captured. Results arrive on background threads; marshal UI updates yourself.
 - One request at a time per client; later requests wait. For text requests from several threads on one model, use an
   engine (`IGenerationEngine`, [chat]({{ '/docs/chat/#with-the-engine-and-modelservice' | relative_url }})): it queues them.
-  Continuous batching of many requests is part of [Sharplight Server]({{ '/enterprise/' | relative_url }}).
+  Continuous batching of many requests is part of [Sharplight Server]({{ '/server/' | relative_url }}).
 - `TaskModel.Load` and `LlmModel.Load` block; call them on a worker thread or use `TaskModel.LoadAsync`.
 
 ## Conventions

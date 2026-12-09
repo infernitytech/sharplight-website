@@ -1,4 +1,4 @@
-// Price calculator of the Enterprise page's licensing section (#1727, prices #1701): hardware rows + users -> capacity
+// Price calculator of the Sharplight Server page (/server/)'s licensing section (#1727, prices #1701): hardware rows + users -> capacity
 // units, the edition that fits, the yearly list price of Standard and Enterprise (unit price, graduated user bands,
 // minimum), and a prefilled quote request. Rules, prices and devices come from _data/licensing.yml (#lic-data).
 (function () {
@@ -84,7 +84,7 @@
     var ed, note, fitsStandard = cu <= L.standard.cu && users <= L.standard.users;
     if (gpus <= L.community.gpus && cu <= L.community.cu && cpuNodes <= 1 && users <= L.community.users) {
       ed = 'Community';
-      note = 'Free on one node with up to ' + L.community.gpus + ' GPUs (' + L.community.cu + ' capacity units) and ' + L.community.users + ' users, also in production. Download it and start; ask for a quote when you grow.';
+      note = 'Free on one node with up to ' + L.community.gpus + ' GPUs (' + L.community.cu + ' capacity units), ' + L.community.users + ' users and ' + nf.format(L.documents.community) + ' knowledge documents, also in production. Download it and start; ask for a quote when you grow.';
     } else if (fitsStandard) {
       ed = 'Standard or Enterprise';
       note = 'Fits Standard on up to ' + L.standard.nodes + ' nodes at one site. Enterprise adds unlimited accounts, several sites and 24/7 support.';

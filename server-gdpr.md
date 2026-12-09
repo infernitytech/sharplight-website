@@ -6,7 +6,7 @@ lead: >-
 description: >-
   Data protection with Sharplight Server: you are the controller, nothing goes to the vendor, where personal data lives,
   data subject rights and retention in the product, security measures (Art. 32) and what the operator does.
-permalink: /enterprise/gdpr/
+permalink: /server/gdpr/
 status: Early access
 ---
 
@@ -122,4 +122,4 @@ them.
 
 A **data processing agreement** and an annex of **technical and organizational measures** are available on request, for
 support cases where we get access to personal data. [Write to us](mailto:{{ site.contact_email }}?subject=Sharplight%20Server%20GDPR)
-for them or for any question your data protection officer has. Back to [Sharplight Server]({{ '/enterprise/' | relative_url }}).
+for them or for any question your data protection officer has. Back to [Sharplight Server]({{ '/server/' | relative_url }}).

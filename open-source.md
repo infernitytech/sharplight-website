@@ -12,7 +12,7 @@ permalink: /open-source/
 | Sharplight (engine, NuGet packages, command-line tools) | [MIT](https://github.com/infernitytech/sharplight/blob/main/LICENSE) | [public](https://github.com/infernitytech/sharplight) |
 | Sharplight Studio | MIT | public |
 | Verified-model catalog | MIT | public |
-| Sharplight Server (in development) | commercial ([editions and licensing]({{ '/enterprise/#licensing' | relative_url }})) | closed |
+| Sharplight Server (in development) | commercial ([editions and licensing]({{ '/server/#licensing' | relative_url }})) | closed |
 
 Models have their own licenses; the [model list]({{ '/models/' | relative_url }}) shows each one.
 
@@ -23,7 +23,7 @@ The open-source engine is complete for running models: every backend, every mode
 command line and the C API, and OpenAI-compatible endpoints that serve one request at a time per model. Serving many
 people at once is Sharplight Server's job: continuous batching, a prefix cache shared across requests, clusters and
 models spread over several machines. Server is built on the engine's public packages; engine fixes and speed-ups go
-into the open-source repository. [Enterprise]({{ '/enterprise/' | relative_url }})
+into the open-source repository. [Sharplight Server]({{ '/server/' | relative_url }})
 
 {% include editions-compare.html %}
 

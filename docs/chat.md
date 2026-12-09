@@ -93,13 +93,13 @@ parameter schema.
 - `engine.GetMetrics()` returns queue depth, running requests and time-to-first-token and inter-token histograms.
 
 Continuous batching (many sequences in one forward pass), a prefix cache shared across requests, `Priority` and fair
-share between tenants are features of [Sharplight Server]({{ '/enterprise/' | relative_url }}).
+share between tenants are features of [Sharplight Server]({{ '/server/' | relative_url }}).
 
 ## Speculative decoding
 
 The open engine decodes one token per step. Speculative decoding (drafts from the model's multi-token-prediction head,
 EAGLE-3 or DFlash drafters, or n-gram prompt lookup, verified in one pass) is a feature of
-[Sharplight Server]({{ '/enterprise/' | relative_url }}). The 0.6 alphas before it moved there had the options
+[Sharplight Server]({{ '/server/' | relative_url }}). The 0.6 alphas before it moved there had the options
 `ChatModelOptions.NgramDraftTokens` / `MtpDraftTokens`; they are gone.
 
 Source: [api-overview.md, sections 3 and 6](https://github.com/infernitytech/sharplight/blob/main/docs/api-overview.md).

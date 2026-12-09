@@ -98,7 +98,7 @@ Each session of a chat model serves one request at a time:
 `/metrics` exposes queue depth, running requests and time-to-first-token and inter-token histograms.
 
 Continuous batching (many requests in every forward pass), a prefix cache shared across requests, speculative decoding, priorities and fair
-sharing between tenants are [Sharplight Server]({{ '/enterprise/' | relative_url }}) features; the many-requests
+sharing between tenants are [Sharplight Server]({{ '/server/' | relative_url }}) features; the many-requests
 [benchmarks]({{ '/benchmarks/' | relative_url }}) are measured with it.
 
 ## Limits
@@ -106,7 +106,7 @@ sharing between tenants are [Sharplight Server]({{ '/enterprise/' | relative_url
 One process on one machine, with API keys, one request at a time per model. Continuous batching, several machines,
 models split across nodes, separate tenants and directory sign-in are the scope of Sharplight Server (in development):
 see [Open source and Server]({{ '/open-source/#open-source-and-sharplight-server' | relative_url }}) and
-[Enterprise]({{ '/enterprise/' | relative_url }}).
+[Sharplight Server]({{ '/server/' | relative_url }}).
 
 Source: [api-overview.md, sections 3 and 4](https://github.com/infernitytech/sharplight/blob/main/docs/api-overview.md),
 [model-hub.md](https://github.com/infernitytech/sharplight/blob/main/docs/model-hub.md).

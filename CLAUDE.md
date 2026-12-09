@@ -31,10 +31,10 @@ Jekyll 4 site, published with GitHub Pages; the repository is public, so only pu
 
 ## Layout and components
 
-- Navigation: `_data/nav.yml` (Product / Studio / Enterprise / Benchmarks / Docs; numbered by CSS). The Download button
+- Navigation: `_data/nav.yml` (Product / Studio / Server / Benchmarks / Docs). The Download button
   and theme toggle are in `_includes/header.html`.
-- Layouts: `home` (index.md: hero, proof, pillars, products, prose, CTA band, all driven by front matter), `enterprise`
-  (enterprise.md: hero with `headline`, `hero_points`, `closing`; the body is HTML sections), `page`, `doc`.
+- Layouts: `home` (index.md: hero, proof, pillars, products, prose, CTA band, all driven by front matter), `server`
+  (server.md: hero with `headline`, `hero_points`, `closing`; the body is HTML sections), `page`, `doc`.
 - Look (#1967 design audit, replaces #1544's "instrument" look): whitespace and type contrast structure the pages.
   Borders, colour and motion only where they show state or hierarchy (focus, hover, selected tab, warnings, table rows);
   no measuring grids, glows, gradient beams, crop marks or decorative animation. No eyebrow labels above headings and no
@@ -72,31 +72,38 @@ Jekyll 4 site, published with GitHub Pages; the repository is public, so only pu
 - Models page (`models.md`): `_includes/models-browser.html` renders every catalog entry as a table row at build time;
   `assets/js/models.js` adds the per-task tabs (one per `_data/kinds.yml` kind with entries; the hidden task `<select>`
   stays the no-JS fallback and the state), the word-AND search over each row's `data-q`, and keeps `?kind=&q=…` in the URL.
-- Benchmark numbers are never typed into pages. `_includes/benchmark-proof.html` (home, enterprise) shows the teaser
+- Benchmark numbers are never typed into pages. `_includes/benchmark-proof.html` (home, server.md) shows the teaser
   (`benchmark-teaser.html`: claim, the first #1444 chart, link to /benchmarks/).
 - Claim (owner wording, #2458 / #2463): "Ultra fast inference" (`benchmark-claim.html`, the home hero headline, `site.tagline`), without counts
   such as "fastest in N of M tests"; never "the fastest" or "one of the fastest". The home page and tagline also name the
   bindings (Python, Node.js, Rust, C/C++); wherever the home page names them (lead, pillar, "Other languages"
-  line) it also says they use the native library Sharplight.Native and need no .NET runtime (#2537). Enterprise copy only promises what sharplight-server's README and
+  line) it also says they use the native library Sharplight.Native and need no .NET runtime (#2537). Sharplight Server copy only promises what sharplight-server's README and
   docs/ describe; no customer names, internal hostnames or dates, and no prices except the approved list in `_data/licensing.yml`.
-- Server licensing and prices (#1727, #1701): `_includes/licensing.html` (four sections on enterprise.md: meters + the
+- Server licensing and prices (#1727, #1701): `_includes/licensing.html` (four sections on server.md: meters + the
   per-device table with CU and € per GPU per month, editions with the price row, `#prices` with the price table and the
   calculator `#sizing`, license types) renders from `_data/licensing.yml`; `assets/js/licensing.js` turns hardware rows +
   users into capacity units, the fitting edition, the yearly list price of Standard and Enterprise (CU price, graduated
   user bands, minimum) and a prefilled quote mail (no-JS: the form stays hidden, a `<noscript>` line explains the rule).
-  `/pricing/` redirects to `/enterprise/#prices`. Amounts are only typed into `licensing.yml` `prices:` and rendered with
-  `{% include eur.html n=... %}` (`count.html` for thousands commas), also in enterprise.md's FAQ. **Published list**
+  `/pricing/` redirects to `/server/#prices`. Amounts are only typed into `licensing.yml` `prices:` and rendered with
+  `{% include eur.html n=... %}` (`count.html` for thousands commas), also in server.md's FAQ. **Published list**
   (owner decision Q79, 2026-12-06): the revised list of sharplight-server `docs/marketing/pricing-revision-2026-12.md`
   (#1725), valid from general availability. Discounts, partner margins, perpetual factors, service-provider and add-on
   prices stay off the site. The model (16 GB capacity units, cap 8, unified memory half, CPU worker 1; named users;
   editions; user bands) comes from sharplight-server `docs/marketing/pricing-licensing-2026-12.md`; change both together.
   Owner decisions P13 / P14 (#2028): Community is 2 GPUs **and** `community.cu` (4) capacity units (the calculator's Community fit
   checks both); the "Users" card says people using a chat assistant of their own on the server count like users of ours.
+- Sharplight Server page (#2608, owner request): the product page is `server.md` at `/server/`, called "Sharplight Server"
+  everywhere (nav entry "Server"); it is not called the "Enterprise page" any more, because Community is a free edition —
+  "Enterprise" names only the edition. `/enterprise/` and `/enterprise/gdpr/` are redirect stubs (`enterprise.html`,
+  `enterprise-gdpr.html`). The editions table (`#editions` in `licensing.html`) has one row per limit the server counts:
+  nodes, GPU memory, users, knowledge documents (`licensing.yml` `documents:` — Community 10,000, Evaluation 100,000,
+  Standard 1,000,000, Enterprise unlimited; the server's `documents` license limit, sharplight-server docs/licensing.md
+  §4 / §6; change both together). Knowledge (retrieval over documents) is in every edition, fenced by that count.
 - Open core (#1949, engine #1946-#1948): the open engine serves one request at a time per model (FIFO queue, optional
   side-by-side sessions, multi-turn context reuse); continuous batching, the cross-request prefix cache, speculative
   decoding (engine #1947, since 2026-12-06), priorities / tenant fair share and multi-node (distributed) inference are
   Sharplight Server features.
-  Never claim them for the open packages. The comparison table is `_includes/editions-compare.html` (enterprise.md
+  Never claim them for the open packages. The comparison table is `_includes/editions-compare.html` (server.md
   `#compare`, open-source.md); serving benchmark charts are labelled Sharplight Server (`server=true` of
   `benchmark-report.html`), single-stream charts are the open engine's. Keep in step with the engine README / docs.
 - Python guide (#2048): `docs/python.md` (`/docs/python/`, sidebar group "Other languages"). Sources: the engine's
@@ -113,9 +120,9 @@ Jekyll 4 site, published with GitHub Pages; the repository is public, so only pu
   until that doc says it runs models.
 - Providers across the site (#2523): CUDA, Vulkan, Metal, CPU everywhere; WebGPU named as experimental (home meta, spec strip,
   `_config.yml` description, pillars, platform table); HIP only as "in development" (home lead / pillar / platform note,
-  developers, concepts, enterprise, editions-compare, hardware table) until engine docs/hip.md says it runs models; then
+  developers, concepts, server.md, editions-compare, hardware table) until engine docs/hip.md says it runs models; then
   update all of these together (`grep -rn HIP`).
-- GDPR page (#1733): `enterprise-gdpr.md` (`/enterprise/gdpr/`, layout `page`), linked from enterprise.md's "Your data
+- GDPR page (#1733): `server-gdpr.md` (`/server/gdpr/`, layout `page`; `/enterprise/gdpr/` redirects), linked from server.md's "Your data
   stays with you" benefit and the FAQ. Its only source is sharplight-server `docs/gdpr.md`; it lists only what that doc
   says is built (not the gaps of its §9). When a gap closes there (per-user export, MFA requirement, cluster chat
   retention, API key purge, TLS minimum), add it here too.

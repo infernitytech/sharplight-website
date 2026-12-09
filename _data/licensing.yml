@@ -1,5 +1,5 @@
 # Sharplight Server license model (issue #1727): editions, the two meters and the license types, rendered by
-# _includes/licensing.html on the Enterprise page and used by the sizing helper (assets/js/licensing.js, fed via jsonify).
+# _includes/licensing.html on the Sharplight Server page (server.md, /server/) and used by the sizing helper (assets/js/licensing.js, fed via jsonify).
 # Source: sharplight-server docs/marketing/pricing-licensing-2026-12.md (#1698) and docs/licensing.md.
 # Prices (#1701): the owner approved the revised list of sharplight-server docs/marketing/pricing-revision-2026-12.md
 # (#1725) for publication on 2026-12-06 (Q79). Only these list amounts are public; discounts, partner margins, perpetual
@@ -29,6 +29,11 @@ prices:
 community: { nodes: 1, gpus: 2, cu: 4, users: 10 }
 evaluation: { days: 60, nodes: 2, gpus: 8, users: 25 }
 standard: { nodes: 4, cu: 64, users: 1000 }
+
+# Knowledge documents per edition (#2608): published documents of all knowledge sources and My documents; files attached
+# to a chat do not count. Enterprise is unlimited. Same numbers as sharplight-server docs/licensing.md section 6
+# (licensing:unlicensed:documents, tools/licensetool/editions.json); change both together.
+documents: { community: 10000, evaluation: 100000, standard: 1000000 }
 
 # Device choices of the sizing helper and the example table. mem = GB of accelerator memory; unified = shared system
 # memory (counts half); cpu = worker node without an accelerator.

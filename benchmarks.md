@@ -46,7 +46,7 @@ backend.
 <section id="many-requests" data-tab-panel data-tab-label="Many requests (Server)" markdown="1">
 <h2 class="tab-h">Many requests at once: Sharplight Server</h2>
 
-<p class="bench-note">These charts are measured with <a href="{{ '/enterprise/' | relative_url }}">Sharplight Server</a>,
+<p class="bench-note">These charts are measured with <a href="{{ '/server/' | relative_url }}">Sharplight Server</a>,
 whose continuous batching runs many requests in every step on the GPU. The open-source engine serves one request at a
 time per model; the language model charts are its numbers. <a href="{{ '/open-source/#open-source-and-sharplight-server' | relative_url }}">Open source and Server</a></p>
 

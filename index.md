@@ -62,9 +62,9 @@ products:
     link: See Studio
   - name: Sharplight Server
     kind: For organizations
-    text: AI for your whole organization on your own servers, from one machine to a cluster. In early access.
-    url: /enterprise/
-    link: Enterprise
+    text: AI for your whole organization on your own servers, from one machine to a cluster. Free Community edition; in early access.
+    url: /server/
+    link: Editions and prices
 cta_band:
   title: Run your first model in minutes
   text: Download Studio for a desktop app, add the NuGet package to your code, or talk to us about your organization.
