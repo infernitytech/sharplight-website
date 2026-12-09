@@ -27,13 +27,13 @@ prices:
 
 # Community: 2 GPUs and at most 4 capacity units (owner decision P13, #2028: a pair of consumer / workstation cards).
 community: { nodes: 1, gpus: 2, cu: 4, users: 10 }
-evaluation: { days: 60, nodes: 2, gpus: 8, users: 25 }
 standard: { nodes: 4, cu: 64, users: 1000 }
 
 # Knowledge documents per edition (#2608): published documents of all knowledge sources and My documents; files attached
-# to a chat do not count. Enterprise is unlimited. Same numbers as sharplight-server docs/licensing.md section 6
+# to a chat do not count. Enterprise is unlimited. At the limit the server adds no new documents (owner decision Q115);
+# every other limit only warns. There is no evaluation edition (owner decision Q117). Same numbers as sharplight-server docs/licensing.md section 6
 # (licensing:unlicensed:documents, tools/licensetool/editions.json); change both together.
-documents: { community: 10000, evaluation: 100000, standard: 1000000 }
+documents: { community: 10000, standard: 1000000 }
 
 # Device choices of the sizing helper and the example table. mem = GB of accelerator memory; unified = shared system
 # memory (counts half); cpu = worker node without an accelerator.

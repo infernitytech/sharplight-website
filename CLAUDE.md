@@ -96,9 +96,11 @@ Jekyll 4 site, published with GitHub Pages; the repository is public, so only pu
   everywhere (nav entry "Server"); it is not called the "Enterprise page" any more, because Community is a free edition —
   "Enterprise" names only the edition. `/enterprise/` and `/enterprise/gdpr/` are redirect stubs (`enterprise.html`,
   `enterprise-gdpr.html`). The editions table (`#editions` in `licensing.html`) has one row per limit the server counts:
-  nodes, GPU memory, users, knowledge documents (`licensing.yml` `documents:` — Community 10,000, Evaluation 100,000,
-  Standard 1,000,000, Enterprise unlimited; the server's `documents` license limit, sharplight-server docs/licensing.md
+  nodes, GPU memory, users, knowledge documents (`licensing.yml` `documents:` — Community 10,000,
+  Standard 1,000,000, Enterprise unlimited; the only hard limit: at it the server adds no new documents, owner decision
+  Q115, every other limit only warns; the server's `documents` license limit, sharplight-server docs/licensing.md
   §4 / §6; change both together). Knowledge (retrieval over documents) is in every edition, fenced by that count.
+  There is no evaluation edition or evaluation license (owner decision Q117): never mention one; Community is the way to try it.
 - Open core (#1949, engine #1946-#1948): the open engine serves one request at a time per model (FIFO queue, optional
   side-by-side sessions, multi-turn context reuse); continuous batching, the cross-request prefix cache, speculative
   decoding (engine #1947, since 2026-12-06), priorities / tenant fair share and multi-node (distributed) inference are
