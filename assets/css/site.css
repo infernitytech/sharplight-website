@@ -223,6 +223,14 @@ blockquote{margin:1.4em 0;padding:.2em 1.1em;border-left:2px solid var(--hair);c
 .foot-brand p{max-width:22rem}
 .legal{margin:40px 0 0;color:var(--text2);line-height:1.8}.legal a{color:var(--text2)}
 @media(max-width:900px){.foot-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand{grid-column:1 / -1}}
+/* consent banner for Google Analytics (#2602, _includes/analytics.html): bottom bar, both choices look the same */
+.consent{position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--bg);border-top:1px solid var(--border);box-shadow:var(--shadow);padding:16px 0}
+.consent[hidden]{display:none}
+.consent-inner{display:flex;gap:24px;align-items:center;justify-content:space-between}
+.consent p{margin:0}.consent .consent-title{margin-bottom:4px}
+.consent-actions{display:flex;gap:10px;flex:none}
+.linkish{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+@media(max-width:700px){.consent-inner{flex-direction:column;align-items:stretch;gap:12px}.consent-actions .btn{flex:1;justify-content:center}}
 
 /* ---------- enterprise ---------- */
 .ent-hero h1{max-width:15ch}
