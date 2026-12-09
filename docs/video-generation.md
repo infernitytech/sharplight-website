@@ -1,6 +1,6 @@
 ---
 title: Video generation
-lead: Text to video and image to video with Wan, LTX-Video and HunyuanVideo, and encoding the result.
+lead: Text to video and image to video with Wan, LTX-Video, HunyuanVideo and MiniMax H3 (video with sound), and encoding the result.
 description: Text to video and image to video with Wan and LTX-Video models in Sharplight.
 permalink: /docs/video-generation/
 ---
@@ -33,6 +33,7 @@ await foreach (var update in generator.GenerateStreamingAsync(request, options))
 | Wan 2.1 (text to video), Wan 2.2 TI2V (text and image to video) | diffusers folders; transformer-only GGUF or safetensors with a Wan diffusers folder of the same family for text encoder and VAE |
 | LTX-Video | diffusers folders, single files |
 | HunyuanVideo | diffusers folders; transformer-only GGUF with a HunyuanVideo folder for the encoders and VAE |
+| MiniMax H3 (video with stereo sound: text, first and last frame, reference pictures and sounds) | transformer GGUF (fl2va / ref2va) with the Qwen3-VL text encoder GGUF and the video / audio VAE files as companions, or a ComfyUI folder tree |
 
 Verified variants: [model list]({{ '/models/?kind=video-generation' | relative_url }}).
 
