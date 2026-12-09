@@ -6,7 +6,7 @@ lead: >-
   Sharplight Server runs language, speech and vision models for your whole organization on servers you control. It is
   built on Sharplight's ultra fast inference engine and runs on your own GPUs.
 description: >-
-  Sharplight Server from Infernity Technologies GmbH: on-premise AI for organizations on your own GPUs.
+  Sharplight Server from Aitive Technologies GmbH: on-premise AI for organizations on your own GPUs.
   Data stays in your network. OpenAI-compatible APIs, clustering, sign-in and tenancy, plus hardware and consulting.
 permalink: /enterprise/
 status: Early access

@@ -119,6 +119,9 @@ Jekyll 4 site, published with GitHub Pages; the repository is public, so only pu
   stays with you" benefit and the FAQ. Its only source is sharplight-server `docs/gdpr.md`; it lists only what that doc
   says is built (not the gaps of its §9). When a gap closes there (per-user export, MFA requirement, cluster chat
   retention, API key purge, TLS minimum), add it here too.
+- Imprint (#2604): `imprint.md` (`/imprint/`, German then English). The legal entity is **Aitive Technologies GmbH** (FN 439752 w,
+  Handelsgericht Wien, owner data on #2604 / Q114); wherever the site names the company as a legal entity (imprint, privacy
+  controller, footer ©, enterprise / open-source pages) it is that name. "Infernity" is only brand wording.
 - Privacy (#1736): `privacy.md` (`/privacy/`, German then English, both kept in step) states every data flow of the site
   and of Studio's network use. The site sets no cookies and makes no third-party requests (no analytics, pixels, social
   plugins, embeds, CDN fonts, forms posting elsewhere); preferences live only in localStorage. Anything that adds a data

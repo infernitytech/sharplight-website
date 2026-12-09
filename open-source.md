@@ -18,7 +18,7 @@ Models have their own licenses; the [model list]({{ '/models/' | relative_url }}
 
 ## Open source and Sharplight Server
 
-Sharplight is developed by Infernity Technologies GmbH. Sharplight Server, hardware and consulting pay for that work.
+Sharplight is developed by Aitive Technologies GmbH. Sharplight Server, hardware and consulting pay for that work.
 The open-source engine is complete for running models: every backend, every model type, the .NET packages, Studio, the
 command line and the C API, and OpenAI-compatible endpoints that serve one request at a time per model. Serving many
 people at once is Sharplight Server's job: continuous batching, a prefix cache shared across requests, clusters and
@@ -51,7 +51,7 @@ dotnet run --project tests/<Project> -c Release --no-build
 
 ## Project
 
-- **Maintainer**: Infernity Technologies GmbH. Decisions are made in issues and pull requests.
+- **Maintainer**: Aitive Technologies GmbH. Decisions are made in issues and pull requests.
 - **Branches**: `develop` for integration, `main` stable, releases from `release/*`. CI builds and tests every push.
 - **Releases**: NuGet packages from release branches; Studio preview builds from `develop`, stable builds from releases.
 - **Roadmap**: [docs/roadmap.md](https://github.com/infernitytech/sharplight/blob/main/docs/roadmap.md).
