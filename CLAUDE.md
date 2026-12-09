@@ -76,7 +76,8 @@ Jekyll 4 site, published with GitHub Pages; the repository is public, so only pu
   (`benchmark-teaser.html`: claim, the first #1444 chart, link to /benchmarks/).
 - Claim (owner wording, #2458 / #2463): "Ultra fast inference" (`benchmark-claim.html`, the home hero headline, `site.tagline`), without counts
   such as "fastest in N of M tests"; never "the fastest" or "one of the fastest". The home page and tagline also name the
-  bindings (Python, Node.js, Rust, C/C++). Enterprise copy only promises what sharplight-server's README and
+  bindings (Python, Node.js, Rust, C/C++); wherever the home page names them (lead, pillar, "Other languages"
+  line) it also says they use the native library Sharplight.Native and need no .NET runtime (#2537). Enterprise copy only promises what sharplight-server's README and
   docs/ describe; no customer names, internal hostnames or dates, and no prices except the approved list in `_data/licensing.yml`.
 - Server licensing and prices (#1727, #1701): `_includes/licensing.html` (four sections on enterprise.md: meters + the
   per-device table with CU and € per GPU per month, editions with the price row, `#prices` with the price table and the

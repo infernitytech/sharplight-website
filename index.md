@@ -4,7 +4,8 @@ title: Ultra fast inference for .NET and other languages
 lead: >-
   One open-source engine for language, speech, vision, image and video models, on NVIDIA, AMD, Intel and Apple GPUs
   (CUDA, Vulkan, Metal; WebGPU experimental, HIP for AMD in development) or the CPU. Written from scratch in C# with its own GPU kernels, not a wrapper around another
-  engine. Native to .NET, with bindings for Python, Node.js, Rust and C/C++.
+  engine. Native to .NET, with bindings for Python, Node.js, Rust and C/C++. The bindings load the engine as a native
+  library, Sharplight.Native, and need no .NET runtime.
 description: >-
   Sharplight is an open-source .NET inference engine for language, speech, vision, image and video models on CUDA,
   Vulkan, Metal, WebGPU and CPU: ultra fast inference for .NET, with bindings for Python, Node.js, Rust and C/C++. Free desktop
@@ -40,7 +41,8 @@ pillars:
   - title: Native to .NET, bindings for other languages
     text: >-
       One NuGet package, services.AddSharplight(), Microsoft.Extensions.AI adapters, and OpenAI- and Anthropic-compatible
-      endpoints for ASP.NET Core. Bindings for Python, Node.js, Rust and C/C++ use the same engine through its C API.
+      endpoints for ASP.NET Core. Bindings for Python, Node.js, Rust and C/C++ use the same engine as a native library
+      with a C API, Sharplight.Native. They need no .NET runtime.
   - title: Checked models
     text: >-
       A catalog of open models that states how each one was checked against its reference implementation.
@@ -83,7 +85,7 @@ var completion = await generator.GenerateAsync("The capital of France is", new T
 
 [Quick start]({{ '/developers/' | relative_url }}) · Other languages: [Python]({{ '/docs/python/' | relative_url }}),
 [Node.js]({{ '/docs/nodejs/' | relative_url }}), [Rust]({{ '/docs/rust/' | relative_url }}),
-[C/C++]({{ '/docs/cpp/' | relative_url }}) · [Docs]({{ '/docs/' | relative_url }}) · [GitHub]({{ site.github_repo }})
+[C/C++]({{ '/docs/cpp/' | relative_url }}) (native library, no .NET runtime) · [Docs]({{ '/docs/' | relative_url }}) · [GitHub]({{ site.github_repo }})
 
 ## What it runs
 
