@@ -16,8 +16,10 @@ The page shows the comparisons in which Sharplight is ahead of or level with the
 - A **comparison** is one model file (or bit width), backend or device, and workload: Sharplight's number against the
   best number of any other engine measured there.
 - **Ahead** is at least 5 % better, **level** is within 5 % either way, the band the engine reports use for run-to-run
-  variation. For speeds (tokens or images per second) the ratio is Sharplight's number divided by the other engine's;
-  for times (time to first token, pauses between tokens, milliseconds per inference) it is the other way round.
+  variation. The page shows only two kinds of numbers: tokens per second, where the ratio is Sharplight's
+  number divided by the other engine's, and latency in milliseconds (time to the first token of an answer, the median
+  time of one run of a vision transformer at batch 1, 8 or 32, milliseconds per inference), where it is the other way
+  round.
 - Every comparison is drawn as bars: the language-model charts show every engine per backend and context size; the
   other charts show one pair per comparison, Sharplight and the fastest other engine, scaled within the pair.
 
@@ -69,8 +71,10 @@ Measured with Sharplight Server (continuous batching) against vLLM and llama.cpp
 streaming completions with prompts of about 1,000 tokens (about 8,000 in the 8K rows) and 256 answer tokens, greedy,
 1 to 64 streams, every prompt unique so that no engine answers from a prefix cache. Closed loop: every stream sends
 its next request when its answer is complete. Random arrivals: Poisson arrivals at 70 % of the engine's own
-closed-loop capacity. Compared per file and backend: answer tokens per second (closed loop and 8K prompts), the median
-time to first token and the 99th-percentile pause between tokens.
+closed-loop capacity. The page calls closed-loop streams "users at once" and the Poisson rows "arriving at random".
+Compared per file and backend: answer tokens per second (closed loop and 8K prompts) and the median time to first token
+(the latency). The reports also measure the pauses between tokens (inter-token latency, p50 / p99); those stay in the
+engine report.
 
 ## ONNX models
 

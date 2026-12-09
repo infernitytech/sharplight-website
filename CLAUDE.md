@@ -16,6 +16,12 @@ Jekyll 4 site, published with GitHub Pages; the repository is public, so only pu
   comparisons and no links to the engine reports. The script filters and draws: the engine's #1444 bar charts where all their
   comparisons are shown, its own pair-bar charts (`grid_chart`) everywhere else; nothing that is behind in `_data/bench`.
   The page keeps its one-paragraph statement of what it shows. One page: `/benchmarks/technical/` only redirects.
+- Benchmark metrics (owner request #2612, for non-technical readers): every chart and caption shows only **tokens per
+  second** or **latency in ms**. No decode / prefill (say "writing the answer" / "reading the prompt"), no TTFT / ITL /
+  p99 / percentiles, no images/s, no streams / closed loop / Poisson (say "N users at once", "arriving at random", "long
+  prompts"). `sync-benchmarks.py` does it: serving compares tokens/s and TTFT p50 only (`SERVING_COLS`), vision
+  transformers show the median latency of one request of 1 / 8 / 32 images (`batches_grid`), ONNX "Latency (ms)".
+  The jargon may stay in `docs/benchmark-methodology.md` (for engineers).
 - Benchmark tabs (#2463): the sections are category tabs (Language models, Many requests (Server), ONNX vision transformers,
   More ONNX models), each with sub-tabs per model / chart group (`benchmark-report.html tabs=true`; the tab shows a short
   label, the panel heading the full name). Generic `assets/js/tabs.js` (page front matter `scripts: [tabs.js]`): every

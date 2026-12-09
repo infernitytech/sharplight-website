@@ -5,192 +5,119 @@
 <text x="16" y="43" fill="#666666">Comparisons where Sharplight is ahead of or level with (within 5 %) the fastest other engine.</text>
 <rect x="16" y="58" width="14" height="10" rx="2" fill="#257de0"/><text x="36" y="67" fill="#191919">Sharplight</text>
 <rect x="122.0" y="58" width="14" height="10" rx="2" fill="#00b894"/><text x="142.0" y="67" fill="#191919">vLLM</text>
-<text x="197.6" y="67" font-size="11" fill="#666666">Each pair: Sharplight and the fastest other engine, bars scaled within the pair. N× = Sharplight's advantage.</text>
-<text x="16.0" y="102" font-size="13" font-weight="700" fill="#191919">Tokens per second<tspan font-size="11" font-weight="400" fill="#666666">  longer bar = better</tspan></text>
+<text x="197.6" y="67" font-size="11" fill="#666666">Each pair: Sharplight and the fastest other engine, bars scaled within the pair. N× = how many times faster Sharplight is.</text>
+<text x="16.0" y="102" font-size="13" font-weight="700" fill="#191919">Tokens per second<tspan font-size="11" font-weight="400" fill="#666666">  longer bar = faster</tspan></text>
 <line x1="90.0" y1="133" x2="90.0" y2="167" stroke="#bbbbbb"/>
-<text x="16.0" y="128" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 1 stream, closed loop</text>
+<text x="16.0" y="128" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 1 user</text>
 <text x="82.0" y="146" text-anchor="end" fill="#191919">Sharplight</text>
-<g><path d="M90.0 135H213.3Q217.3 135 217.3 139.0V145.0Q217.3 149 213.3 149H90.0Z" fill="#257de0"/><title>CUDA: 1 stream, closed loop, Tokens per second: Sharplight 226</title></g>
-<text x="222.3" y="146" font-size="11" font-weight="700" fill="#191919">226<tspan dx="8" font-weight="700" fill="#191919">1.26×</tspan></text>
+<g><path d="M90.0 135H378.0Q382.0 135 382.0 139.0V145.0Q382.0 149 378.0 149H90.0Z" fill="#257de0"/><title>CUDA: 1 user, Tokens per second: Sharplight 226</title></g>
+<text x="387.0" y="146" font-size="11" font-weight="700" fill="#191919">226<tspan dx="8" font-weight="700" fill="#191919">1.26×</tspan></text>
 <text x="82.0" y="162" text-anchor="end" fill="#191919">vLLM</text>
-<g><path d="M90.0 151H187.4Q191.4 151 191.4 155.0V161.0Q191.4 165 187.4 165H90.0Z" fill="#00b894"/><title>CUDA: 1 stream, closed loop, Tokens per second: vLLM 180</title></g>
-<text x="196.4" y="162" font-size="11" font-weight="400" fill="#191919">180</text>
+<g><path d="M90.0 151H318.6Q322.6 151 322.6 155.0V161.0Q322.6 165 318.6 165H90.0Z" fill="#00b894"/><title>CUDA: 1 user, Tokens per second: vLLM 180</title></g>
+<text x="327.6" y="162" font-size="11" font-weight="400" fill="#191919">180</text>
 <line x1="90.0" y1="195" x2="90.0" y2="229" stroke="#bbbbbb"/>
-<text x="16.0" y="190" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 4 streams, closed loop</text>
+<text x="16.0" y="190" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 4 users at once</text>
 <text x="82.0" y="208" text-anchor="end" fill="#191919">Sharplight</text>
-<g><path d="M90.0 197H213.3Q217.3 197 217.3 201.0V207.0Q217.3 211 213.3 211H90.0Z" fill="#257de0"/><title>CUDA: 4 streams, closed loop, Tokens per second: Sharplight 797</title></g>
-<text x="222.3" y="208" font-size="11" font-weight="700" fill="#191919">797<tspan dx="8" font-weight="700" fill="#191919">1.20×</tspan></text>
+<g><path d="M90.0 197H378.0Q382.0 197 382.0 201.0V207.0Q382.0 211 378.0 211H90.0Z" fill="#257de0"/><title>CUDA: 4 users at once, Tokens per second: Sharplight 797</title></g>
+<text x="387.0" y="208" font-size="11" font-weight="700" fill="#191919">797<tspan dx="8" font-weight="700" fill="#191919">1.20×</tspan></text>
 <text x="82.0" y="224" text-anchor="end" fill="#191919">vLLM</text>
-<g><path d="M90.0 213H192.2Q196.2 213 196.2 217.0V223.0Q196.2 227 192.2 227H90.0Z" fill="#00b894"/><title>CUDA: 4 streams, closed loop, Tokens per second: vLLM 665</title></g>
-<text x="201.2" y="224" font-size="11" font-weight="400" fill="#191919">665</text>
+<g><path d="M90.0 213H329.6Q333.6 213 333.6 217.0V223.0Q333.6 227 329.6 227H90.0Z" fill="#00b894"/><title>CUDA: 4 users at once, Tokens per second: vLLM 665</title></g>
+<text x="338.6" y="224" font-size="11" font-weight="400" fill="#191919">665</text>
 <line x1="90.0" y1="257" x2="90.0" y2="291" stroke="#bbbbbb"/>
-<text x="16.0" y="252" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 16 streams, closed loop</text>
+<text x="16.0" y="252" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 16 users at once</text>
 <text x="82.0" y="270" text-anchor="end" fill="#191919">Sharplight</text>
-<g><path d="M90.0 259H213.3Q217.3 259 217.3 263.0V269.0Q217.3 273 213.3 273H90.0Z" fill="#257de0"/><title>CUDA: 16 streams, closed loop, Tokens per second: Sharplight 2,381</title></g>
-<text x="222.3" y="270" font-size="11" font-weight="700" fill="#191919">2,381<tspan dx="8" font-weight="700" fill="#191919">1.18×</tspan></text>
+<g><path d="M90.0 259H378.0Q382.0 259 382.0 263.0V269.0Q382.0 273 378.0 273H90.0Z" fill="#257de0"/><title>CUDA: 16 users at once, Tokens per second: Sharplight 2,381</title></g>
+<text x="387.0" y="270" font-size="11" font-weight="700" fill="#191919">2,381<tspan dx="8" font-weight="700" fill="#191919">1.18×</tspan></text>
 <text x="82.0" y="286" text-anchor="end" fill="#191919">vLLM</text>
-<g><path d="M90.0 275H194.1Q198.1 275 198.1 279.0V285.0Q198.1 289 194.1 289H90.0Z" fill="#00b894"/><title>CUDA: 16 streams, closed loop, Tokens per second: vLLM 2,022</title></g>
-<text x="203.1" y="286" font-size="11" font-weight="400" fill="#191919">2,022</text>
+<g><path d="M90.0 275H334.0Q338.0 275 338.0 279.0V285.0Q338.0 289 334.0 289H90.0Z" fill="#00b894"/><title>CUDA: 16 users at once, Tokens per second: vLLM 2,022</title></g>
+<text x="343.0" y="286" font-size="11" font-weight="400" fill="#191919">2,022</text>
 <line x1="90.0" y1="319" x2="90.0" y2="353" stroke="#bbbbbb"/>
-<text x="16.0" y="314" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 64 streams, closed loop</text>
+<text x="16.0" y="314" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 64 users at once</text>
 <text x="82.0" y="332" text-anchor="end" fill="#191919">Sharplight</text>
-<g><path d="M90.0 321H213.3Q217.3 321 217.3 325.0V331.0Q217.3 335 213.3 335H90.0Z" fill="#257de0"/><title>CUDA: 64 streams, closed loop, Tokens per second: Sharplight 4,612</title></g>
-<text x="222.3" y="332" font-size="11" font-weight="700" fill="#191919">4,612<tspan dx="8" font-weight="700" fill="#191919">1.15×</tspan></text>
+<g><path d="M90.0 321H378.0Q382.0 321 382.0 325.0V331.0Q382.0 335 378.0 335H90.0Z" fill="#257de0"/><title>CUDA: 64 users at once, Tokens per second: Sharplight 4,612</title></g>
+<text x="387.0" y="332" font-size="11" font-weight="700" fill="#191919">4,612<tspan dx="8" font-weight="700" fill="#191919">1.15×</tspan></text>
 <text x="82.0" y="348" text-anchor="end" fill="#191919">vLLM</text>
-<g><path d="M90.0 337H196.7Q200.7 337 200.7 341.0V347.0Q200.7 351 196.7 351H90.0Z" fill="#00b894"/><title>CUDA: 64 streams, closed loop, Tokens per second: vLLM 4,010</title></g>
-<text x="205.7" y="348" font-size="11" font-weight="400" fill="#191919">4,010</text>
+<g><path d="M90.0 337H339.9Q343.9 337 343.9 341.0V347.0Q343.9 351 339.9 351H90.0Z" fill="#00b894"/><title>CUDA: 64 users at once, Tokens per second: vLLM 4,010</title></g>
+<text x="348.9" y="348" font-size="11" font-weight="400" fill="#191919">4,010</text>
 <line x1="90.0" y1="381" x2="90.0" y2="415" stroke="#bbbbbb"/>
-<text x="16.0" y="376" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 16 streams, 8K-token prompts</text>
+<text x="16.0" y="376" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 16 users at once, long prompts</text>
 <text x="82.0" y="394" text-anchor="end" fill="#191919">Sharplight</text>
-<g><path d="M90.0 383H213.3Q217.3 383 217.3 387.0V393.0Q217.3 397 213.3 397H90.0Z" fill="#257de0"/><title>CUDA: 16 streams, 8K-token prompts, Tokens per second: Sharplight 952</title></g>
-<text x="222.3" y="394" font-size="11" font-weight="700" fill="#191919">952<tspan dx="8" font-weight="700" fill="#191919">1.48×</tspan></text>
+<g><path d="M90.0 383H378.0Q382.0 383 382.0 387.0V393.0Q382.0 397 378.0 397H90.0Z" fill="#257de0"/><title>CUDA: 16 users at once, long prompts, Tokens per second: Sharplight 952</title></g>
+<text x="387.0" y="394" font-size="11" font-weight="700" fill="#191919">952<tspan dx="8" font-weight="700" fill="#191919">1.48×</tspan></text>
 <text x="82.0" y="410" text-anchor="end" fill="#191919">vLLM</text>
-<g><path d="M90.0 399H172.3Q176.3 399 176.3 403.0V409.0Q176.3 413 172.3 413H90.0Z" fill="#00b894"/><title>CUDA: 16 streams, 8K-token prompts, Tokens per second: vLLM 645</title></g>
-<text x="181.3" y="410" font-size="11" font-weight="400" fill="#191919">645</text>
-<text x="345.3" y="102" font-size="13" font-weight="700" fill="#191919">First token, p50 (ms)<tspan font-size="11" font-weight="400" fill="#666666">  shorter bar = better</tspan></text>
-<line x1="419.3" y1="133" x2="419.3" y2="167" stroke="#bbbbbb"/>
-<text x="345.3" y="128" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 1 stream, closed loop</text>
-<text x="411.3" y="146" text-anchor="end" fill="#191919">Sharplight</text>
-<g><path d="M419.3 135H506.9Q510.9 135 510.9 139.0V145.0Q510.9 149 506.9 149H419.3Z" fill="#257de0"/><title>CUDA: 1 stream, closed loop, First token, p50 (ms): Sharplight 22.5</title></g>
-<text x="515.9" y="146" font-size="11" font-weight="700" fill="#191919">22.5<tspan dx="8" font-weight="700" fill="#191919">1.39×</tspan></text>
-<text x="411.3" y="162" text-anchor="end" fill="#191919">vLLM</text>
-<g><path d="M419.3 151H542.7Q546.7 151 546.7 155.0V161.0Q546.7 165 542.7 165H419.3Z" fill="#00b894"/><title>CUDA: 1 stream, closed loop, First token, p50 (ms): vLLM 31.3</title></g>
-<text x="551.7" y="162" font-size="11" font-weight="400" fill="#191919">31.3</text>
-<line x1="419.3" y1="195" x2="419.3" y2="229" stroke="#bbbbbb"/>
-<text x="345.3" y="190" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 4 streams, closed loop</text>
-<text x="411.3" y="208" text-anchor="end" fill="#191919">Sharplight</text>
-<g><path d="M419.3 197H479.4Q483.4 197 483.4 201.0V207.0Q483.4 211 479.4 211H419.3Z" fill="#257de0"/><title>CUDA: 4 streams, closed loop, First token, p50 (ms): Sharplight 50.8</title></g>
-<text x="488.4" y="208" font-size="11" font-weight="700" fill="#191919">50.8<tspan dx="8" font-weight="700" fill="#191919">1.99×</tspan></text>
-<text x="411.3" y="224" text-anchor="end" fill="#191919">vLLM</text>
-<g><path d="M419.3 213H542.7Q546.7 213 546.7 217.0V223.0Q546.7 227 542.7 227H419.3Z" fill="#00b894"/><title>CUDA: 4 streams, closed loop, First token, p50 (ms): vLLM 101</title></g>
-<text x="551.7" y="224" font-size="11" font-weight="400" fill="#191919">101</text>
-<line x1="419.3" y1="257" x2="419.3" y2="291" stroke="#bbbbbb"/>
-<text x="345.3" y="252" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 16 streams, closed loop</text>
-<text x="411.3" y="270" text-anchor="end" fill="#191919">Sharplight</text>
-<g><path d="M419.3 259H488.0Q492.0 259 492.0 263.0V269.0Q492.0 273 488.0 273H419.3Z" fill="#257de0"/><title>CUDA: 16 streams, closed loop, First token, p50 (ms): Sharplight 174</title></g>
-<text x="497.0" y="270" font-size="11" font-weight="700" fill="#191919">174<tspan dx="8" font-weight="700" fill="#191919">1.75×</tspan></text>
-<text x="411.3" y="286" text-anchor="end" fill="#191919">vLLM</text>
-<g><path d="M419.3 275H542.7Q546.7 275 546.7 279.0V285.0Q546.7 289 542.7 289H419.3Z" fill="#00b894"/><title>CUDA: 16 streams, closed loop, First token, p50 (ms): vLLM 305</title></g>
-<text x="551.7" y="286" font-size="11" font-weight="400" fill="#191919">305</text>
-<line x1="419.3" y1="319" x2="419.3" y2="353" stroke="#bbbbbb"/>
-<text x="345.3" y="314" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 64 streams, closed loop</text>
-<text x="411.3" y="332" text-anchor="end" fill="#191919">Sharplight</text>
-<g><path d="M419.3 321H460.7Q464.7 321 464.7 325.0V331.0Q464.7 335 460.7 335H419.3Z" fill="#257de0"/><title>CUDA: 64 streams, closed loop, First token, p50 (ms): Sharplight 214</title></g>
-<text x="469.7" y="332" font-size="11" font-weight="700" fill="#191919">214<tspan dx="8" font-weight="700" fill="#191919">2.81×</tspan></text>
-<text x="411.3" y="348" text-anchor="end" fill="#191919">vLLM</text>
-<g><path d="M419.3 337H542.7Q546.7 337 546.7 341.0V347.0Q546.7 351 542.7 351H419.3Z" fill="#00b894"/><title>CUDA: 64 streams, closed loop, First token, p50 (ms): vLLM 601</title></g>
-<text x="551.7" y="348" font-size="11" font-weight="400" fill="#191919">601</text>
-<line x1="419.3" y1="381" x2="419.3" y2="415" stroke="#bbbbbb"/>
-<text x="345.3" y="376" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 1 stream, random arrivals</text>
-<text x="411.3" y="394" text-anchor="end" fill="#191919">Sharplight</text>
-<g><path d="M419.3 383H542.0Q546.0 383 546.0 387.0V393.0Q546.0 397 542.0 397H419.3Z" fill="#257de0"/><title>CUDA: 1 stream, random arrivals, First token, p50 (ms): Sharplight 2,863</title></g>
-<text x="551.0" y="394" font-size="11" font-weight="700" fill="#191919">2,863<tspan dx="8" font-weight="400" fill="#666666">1.01×</tspan></text>
-<text x="411.3" y="410" text-anchor="end" fill="#191919">vLLM</text>
-<g><path d="M419.3 399H542.7Q546.7 399 546.7 403.0V409.0Q546.7 413 542.7 413H419.3Z" fill="#00b894"/><title>CUDA: 1 stream, random arrivals, First token, p50 (ms): vLLM 2,878</title></g>
-<text x="551.7" y="410" font-size="11" font-weight="400" fill="#191919">2,878</text>
-<line x1="419.3" y1="443" x2="419.3" y2="477" stroke="#bbbbbb"/>
-<text x="345.3" y="438" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 4 streams, random arrivals</text>
-<text x="411.3" y="456" text-anchor="end" fill="#191919">Sharplight</text>
-<g><path d="M419.3 445H497.7Q501.7 445 501.7 449.0V455.0Q501.7 459 497.7 459H419.3Z" fill="#257de0"/><title>CUDA: 4 streams, random arrivals, First token, p50 (ms): Sharplight 80.9</title></g>
-<text x="506.7" y="456" font-size="11" font-weight="700" fill="#191919">80.9<tspan dx="8" font-weight="700" fill="#191919">1.55×</tspan></text>
-<text x="411.3" y="472" text-anchor="end" fill="#191919">vLLM</text>
-<g><path d="M419.3 461H542.7Q546.7 461 546.7 465.0V471.0Q546.7 475 542.7 475H419.3Z" fill="#00b894"/><title>CUDA: 4 streams, random arrivals, First token, p50 (ms): vLLM 125</title></g>
-<text x="551.7" y="472" font-size="11" font-weight="400" fill="#191919">125</text>
-<line x1="419.3" y1="505" x2="419.3" y2="539" stroke="#bbbbbb"/>
-<text x="345.3" y="500" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 16 streams, random arrivals</text>
-<text x="411.3" y="518" text-anchor="end" fill="#191919">Sharplight</text>
-<g><path d="M419.3 507H499.4Q503.4 507 503.4 511.0V517.0Q503.4 521 499.4 521H419.3Z" fill="#257de0"/><title>CUDA: 16 streams, random arrivals, First token, p50 (ms): Sharplight 31.1</title></g>
-<text x="508.4" y="518" font-size="11" font-weight="700" fill="#191919">31.1<tspan dx="8" font-weight="700" fill="#191919">1.51×</tspan></text>
-<text x="411.3" y="534" text-anchor="end" fill="#191919">vLLM</text>
-<g><path d="M419.3 523H542.7Q546.7 523 546.7 527.0V533.0Q546.7 537 542.7 537H419.3Z" fill="#00b894"/><title>CUDA: 16 streams, random arrivals, First token, p50 (ms): vLLM 47.1</title></g>
-<text x="551.7" y="534" font-size="11" font-weight="400" fill="#191919">47.1</text>
-<line x1="419.3" y1="567" x2="419.3" y2="601" stroke="#bbbbbb"/>
-<text x="345.3" y="562" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 64 streams, random arrivals</text>
-<text x="411.3" y="580" text-anchor="end" fill="#191919">Sharplight</text>
-<g><path d="M419.3 569H502.6Q506.6 569 506.6 573.0V579.0Q506.6 583 502.6 583H419.3Z" fill="#257de0"/><title>CUDA: 64 streams, random arrivals, First token, p50 (ms): Sharplight 39.2</title></g>
-<text x="511.6" y="580" font-size="11" font-weight="700" fill="#191919">39.2<tspan dx="8" font-weight="700" fill="#191919">1.46×</tspan></text>
-<text x="411.3" y="596" text-anchor="end" fill="#191919">vLLM</text>
-<g><path d="M419.3 585H542.7Q546.7 585 546.7 589.0V595.0Q546.7 599 542.7 599H419.3Z" fill="#00b894"/><title>CUDA: 64 streams, random arrivals, First token, p50 (ms): vLLM 57.2</title></g>
-<text x="551.7" y="596" font-size="11" font-weight="400" fill="#191919">57.2</text>
-<line x1="419.3" y1="629" x2="419.3" y2="663" stroke="#bbbbbb"/>
-<text x="345.3" y="624" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 16 streams, 8K-token prompts</text>
-<text x="411.3" y="642" text-anchor="end" fill="#191919">Sharplight</text>
-<g><path d="M419.3 631H446.2Q450.2 631 450.2 635.0V641.0Q450.2 645 446.2 645H419.3Z" fill="#257de0"/><title>CUDA: 16 streams, 8K-token prompts, First token, p50 (ms): Sharplight 251</title></g>
-<text x="455.2" y="642" font-size="11" font-weight="700" fill="#191919">251<tspan dx="8" font-weight="700" fill="#191919">4.12×</tspan></text>
-<text x="411.3" y="658" text-anchor="end" fill="#191919">vLLM</text>
-<g><path d="M419.3 647H542.7Q546.7 647 546.7 651.0V657.0Q546.7 661 542.7 661H419.3Z" fill="#00b894"/><title>CUDA: 16 streams, 8K-token prompts, First token, p50 (ms): vLLM 1,035</title></g>
-<text x="551.7" y="658" font-size="11" font-weight="400" fill="#191919">1,035</text>
-<text x="674.7" y="102" font-size="13" font-weight="700" fill="#191919">Longest pause, p99 (ms)<tspan font-size="11" font-weight="400" fill="#666666">  shorter bar = better</tspan></text>
-<line x1="748.7" y1="133" x2="748.7" y2="167" stroke="#bbbbbb"/>
-<text x="674.7" y="128" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 1 stream, closed loop</text>
-<text x="740.7" y="146" text-anchor="end" fill="#191919">Sharplight</text>
-<g><path d="M748.7 135H839.1Q843.1 135 843.1 139.0V145.0Q843.1 149 839.1 149H748.7Z" fill="#257de0"/><title>CUDA: 1 stream, closed loop, Longest pause, p99 (ms): Sharplight 4.54</title></g>
-<text x="848.1" y="146" font-size="11" font-weight="700" fill="#191919">4.54<tspan dx="8" font-weight="700" fill="#191919">1.35×</tspan></text>
-<text x="740.7" y="162" text-anchor="end" fill="#191919">vLLM</text>
-<g><path d="M748.7 151H872.0Q876.0 151 876.0 155.0V161.0Q876.0 165 872.0 165H748.7Z" fill="#00b894"/><title>CUDA: 1 stream, closed loop, Longest pause, p99 (ms): vLLM 6.12</title></g>
-<text x="881.0" y="162" font-size="11" font-weight="400" fill="#191919">6.12</text>
-<line x1="748.7" y1="195" x2="748.7" y2="229" stroke="#bbbbbb"/>
-<text x="674.7" y="190" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 4 streams, closed loop</text>
-<text x="740.7" y="208" text-anchor="end" fill="#191919">Sharplight</text>
-<g><path d="M748.7 197H845.3Q849.3 197 849.3 201.0V207.0Q849.3 211 845.3 211H748.7Z" fill="#257de0"/><title>CUDA: 4 streams, closed loop, Longest pause, p99 (ms): Sharplight 5.12</title></g>
-<text x="854.3" y="208" font-size="11" font-weight="700" fill="#191919">5.12<tspan dx="8" font-weight="700" fill="#191919">1.27×</tspan></text>
-<text x="740.7" y="224" text-anchor="end" fill="#191919">vLLM</text>
-<g><path d="M748.7 213H872.0Q876.0 213 876.0 217.0V223.0Q876.0 227 872.0 227H748.7Z" fill="#00b894"/><title>CUDA: 4 streams, closed loop, Longest pause, p99 (ms): vLLM 6.48</title></g>
-<text x="881.0" y="224" font-size="11" font-weight="400" fill="#191919">6.48</text>
-<line x1="748.7" y1="257" x2="748.7" y2="291" stroke="#bbbbbb"/>
-<text x="674.7" y="252" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 16 streams, closed loop</text>
-<text x="740.7" y="270" text-anchor="end" fill="#191919">Sharplight</text>
-<g><path d="M748.7 259H815.8Q819.8 259 819.8 263.0V269.0Q819.8 273 815.8 273H748.7Z" fill="#257de0"/><title>CUDA: 16 streams, closed loop, Longest pause, p99 (ms): Sharplight 6.37</title></g>
-<text x="824.8" y="270" font-size="11" font-weight="700" fill="#191919">6.37<tspan dx="8" font-weight="700" fill="#191919">1.79×</tspan></text>
-<text x="740.7" y="286" text-anchor="end" fill="#191919">vLLM</text>
-<g><path d="M748.7 275H872.0Q876.0 275 876.0 279.0V285.0Q876.0 289 872.0 289H748.7Z" fill="#00b894"/><title>CUDA: 16 streams, closed loop, Longest pause, p99 (ms): vLLM 11.4</title></g>
-<text x="881.0" y="286" font-size="11" font-weight="400" fill="#191919">11.4</text>
-<line x1="748.7" y1="319" x2="748.7" y2="353" stroke="#bbbbbb"/>
-<text x="674.7" y="314" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 64 streams, closed loop</text>
-<text x="740.7" y="332" text-anchor="end" fill="#191919">Sharplight</text>
-<g><path d="M748.7 321H770.6Q774.6 321 774.6 325.0V331.0Q774.6 335 770.6 335H748.7Z" fill="#257de0"/><title>CUDA: 64 streams, closed loop, Longest pause, p99 (ms): Sharplight 41.2</title></g>
-<text x="779.6" y="332" font-size="11" font-weight="700" fill="#191919">41.2<tspan dx="8" font-weight="700" fill="#191919">4.90×</tspan></text>
-<text x="740.7" y="348" text-anchor="end" fill="#191919">vLLM</text>
-<g><path d="M748.7 337H872.0Q876.0 337 876.0 341.0V347.0Q876.0 351 872.0 351H748.7Z" fill="#00b894"/><title>CUDA: 64 streams, closed loop, Longest pause, p99 (ms): vLLM 202</title></g>
-<text x="881.0" y="348" font-size="11" font-weight="400" fill="#191919">202</text>
-<line x1="748.7" y1="381" x2="748.7" y2="415" stroke="#bbbbbb"/>
-<text x="674.7" y="376" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 1 stream, random arrivals</text>
-<text x="740.7" y="394" text-anchor="end" fill="#191919">Sharplight</text>
-<g><path d="M748.7 383H857.1Q861.1 383 861.1 387.0V393.0Q861.1 397 857.1 397H748.7Z" fill="#257de0"/><title>CUDA: 1 stream, random arrivals, Longest pause, p99 (ms): Sharplight 5.57</title></g>
-<text x="866.1" y="394" font-size="11" font-weight="700" fill="#191919">5.57<tspan dx="8" font-weight="700" fill="#191919">1.13×</tspan></text>
-<text x="740.7" y="410" text-anchor="end" fill="#191919">vLLM</text>
-<g><path d="M748.7 399H872.0Q876.0 399 876.0 403.0V409.0Q876.0 413 872.0 413H748.7Z" fill="#00b894"/><title>CUDA: 1 stream, random arrivals, Longest pause, p99 (ms): vLLM 6.31</title></g>
-<text x="881.0" y="410" font-size="11" font-weight="400" fill="#191919">6.31</text>
-<line x1="748.7" y1="443" x2="748.7" y2="477" stroke="#bbbbbb"/>
-<text x="674.7" y="438" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 4 streams, random arrivals</text>
-<text x="740.7" y="456" text-anchor="end" fill="#191919">Sharplight</text>
-<g><path d="M748.7 445H818.1Q822.1 445 822.1 449.0V455.0Q822.1 459 818.1 459H748.7Z" fill="#257de0"/><title>CUDA: 4 streams, random arrivals, Longest pause, p99 (ms): Sharplight 11.7</title></g>
-<text x="827.1" y="456" font-size="11" font-weight="700" fill="#191919">11.7<tspan dx="8" font-weight="700" fill="#191919">1.74×</tspan></text>
-<text x="740.7" y="472" text-anchor="end" fill="#191919">vLLM</text>
-<g><path d="M748.7 461H872.0Q876.0 461 876.0 465.0V471.0Q876.0 475 872.0 475H748.7Z" fill="#00b894"/><title>CUDA: 4 streams, random arrivals, Longest pause, p99 (ms): vLLM 20.3</title></g>
-<text x="881.0" y="472" font-size="11" font-weight="400" fill="#191919">20.3</text>
-<line x1="748.7" y1="505" x2="748.7" y2="539" stroke="#bbbbbb"/>
-<text x="674.7" y="500" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 16 streams, random arrivals</text>
-<text x="740.7" y="518" text-anchor="end" fill="#191919">Sharplight</text>
-<g><path d="M748.7 507H859.8Q863.8 507 863.8 511.0V517.0Q863.8 521 859.8 521H748.7Z" fill="#257de0"/><title>CUDA: 16 streams, random arrivals, Longest pause, p99 (ms): Sharplight 23.5</title></g>
-<text x="868.8" y="518" font-size="11" font-weight="700" fill="#191919">23.5<tspan dx="8" font-weight="700" fill="#191919">1.11×</tspan></text>
-<text x="740.7" y="534" text-anchor="end" fill="#191919">vLLM</text>
-<g><path d="M748.7 523H872.0Q876.0 523 876.0 527.0V533.0Q876.0 537 872.0 537H748.7Z" fill="#00b894"/><title>CUDA: 16 streams, random arrivals, Longest pause, p99 (ms): vLLM 26.0</title></g>
-<text x="881.0" y="534" font-size="11" font-weight="400" fill="#191919">26.0</text>
-<line x1="748.7" y1="567" x2="748.7" y2="601" stroke="#bbbbbb"/>
-<text x="674.7" y="562" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 64 streams, random arrivals</text>
-<text x="740.7" y="580" text-anchor="end" fill="#191919">Sharplight</text>
-<g><path d="M748.7 569H824.5Q828.5 569 828.5 573.0V579.0Q828.5 583 824.5 583H748.7Z" fill="#257de0"/><title>CUDA: 64 streams, random arrivals, Longest pause, p99 (ms): Sharplight 29.2</title></g>
-<text x="833.5" y="580" font-size="11" font-weight="700" fill="#191919">29.2<tspan dx="8" font-weight="700" fill="#191919">1.60×</tspan></text>
-<text x="740.7" y="596" text-anchor="end" fill="#191919">vLLM</text>
-<g><path d="M748.7 585H872.0Q876.0 585 876.0 589.0V595.0Q876.0 599 872.0 599H748.7Z" fill="#00b894"/><title>CUDA: 64 streams, random arrivals, Longest pause, p99 (ms): vLLM 46.6</title></g>
-<text x="881.0" y="596" font-size="11" font-weight="400" fill="#191919">46.6</text>
-<line x1="748.7" y1="629" x2="748.7" y2="663" stroke="#bbbbbb"/>
-<text x="674.7" y="624" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 16 streams, 8K-token prompts</text>
-<text x="740.7" y="642" text-anchor="end" fill="#191919">Sharplight</text>
-<g><path d="M748.7 631H765.7Q769.7 631 769.7 635.0V641.0Q769.7 645 765.7 645H748.7Z" fill="#257de0"/><title>CUDA: 16 streams, 8K-token prompts, Longest pause, p99 (ms): Sharplight 42.8</title></g>
-<text x="774.7" y="642" font-size="11" font-weight="700" fill="#191919">42.8<tspan dx="8" font-weight="700" fill="#191919">6.05×</tspan></text>
-<text x="740.7" y="658" text-anchor="end" fill="#191919">vLLM</text>
-<g><path d="M748.7 647H872.0Q876.0 647 876.0 651.0V657.0Q876.0 661 872.0 661H748.7Z" fill="#00b894"/><title>CUDA: 16 streams, 8K-token prompts, Longest pause, p99 (ms): vLLM 259</title></g>
-<text x="881.0" y="658" font-size="11" font-weight="400" fill="#191919">259</text>
+<g><path d="M90.0 399H283.8Q287.8 399 287.8 403.0V409.0Q287.8 413 283.8 413H90.0Z" fill="#00b894"/><title>CUDA: 16 users at once, long prompts, Tokens per second: vLLM 645</title></g>
+<text x="292.8" y="410" font-size="11" font-weight="400" fill="#191919">645</text>
+<text x="510.0" y="102" font-size="13" font-weight="700" fill="#191919">Latency until the answer starts (ms)<tspan font-size="11" font-weight="400" fill="#666666">  shorter bar = faster</tspan></text>
+<line x1="584.0" y1="133" x2="584.0" y2="167" stroke="#bbbbbb"/>
+<text x="510.0" y="128" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 1 user</text>
+<text x="576.0" y="146" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M584.0 135H789.9Q793.9 135 793.9 139.0V145.0Q793.9 149 789.9 149H584.0Z" fill="#257de0"/><title>CUDA: 1 user, Latency until the answer starts (ms): Sharplight 22.5</title></g>
+<text x="798.9" y="146" font-size="11" font-weight="700" fill="#191919">22.5<tspan dx="8" font-weight="700" fill="#191919">1.39×</tspan></text>
+<text x="576.0" y="162" text-anchor="end" fill="#191919">vLLM</text>
+<g><path d="M584.0 151H872.0Q876.0 151 876.0 155.0V161.0Q876.0 165 872.0 165H584.0Z" fill="#00b894"/><title>CUDA: 1 user, Latency until the answer starts (ms): vLLM 31.3</title></g>
+<text x="881.0" y="162" font-size="11" font-weight="400" fill="#191919">31.3</text>
+<line x1="584.0" y1="195" x2="584.0" y2="229" stroke="#bbbbbb"/>
+<text x="510.0" y="190" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 4 users at once</text>
+<text x="576.0" y="208" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M584.0 197H726.9Q730.9 197 730.9 201.0V207.0Q730.9 211 726.9 211H584.0Z" fill="#257de0"/><title>CUDA: 4 users at once, Latency until the answer starts (ms): Sharplight 50.8</title></g>
+<text x="735.9" y="208" font-size="11" font-weight="700" fill="#191919">50.8<tspan dx="8" font-weight="700" fill="#191919">1.99×</tspan></text>
+<text x="576.0" y="224" text-anchor="end" fill="#191919">vLLM</text>
+<g><path d="M584.0 213H872.0Q876.0 213 876.0 217.0V223.0Q876.0 227 872.0 227H584.0Z" fill="#00b894"/><title>CUDA: 4 users at once, Latency until the answer starts (ms): vLLM 101</title></g>
+<text x="881.0" y="224" font-size="11" font-weight="400" fill="#191919">101</text>
+<line x1="584.0" y1="257" x2="584.0" y2="291" stroke="#bbbbbb"/>
+<text x="510.0" y="252" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 16 users at once</text>
+<text x="576.0" y="270" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M584.0 259H746.6Q750.6 259 750.6 263.0V269.0Q750.6 273 746.6 273H584.0Z" fill="#257de0"/><title>CUDA: 16 users at once, Latency until the answer starts (ms): Sharplight 174</title></g>
+<text x="755.6" y="270" font-size="11" font-weight="700" fill="#191919">174<tspan dx="8" font-weight="700" fill="#191919">1.75×</tspan></text>
+<text x="576.0" y="286" text-anchor="end" fill="#191919">vLLM</text>
+<g><path d="M584.0 275H872.0Q876.0 275 876.0 279.0V285.0Q876.0 289 872.0 289H584.0Z" fill="#00b894"/><title>CUDA: 16 users at once, Latency until the answer starts (ms): vLLM 305</title></g>
+<text x="881.0" y="286" font-size="11" font-weight="400" fill="#191919">305</text>
+<line x1="584.0" y1="319" x2="584.0" y2="353" stroke="#bbbbbb"/>
+<text x="510.0" y="314" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 64 users at once</text>
+<text x="576.0" y="332" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M584.0 321H684.0Q688.0 321 688.0 325.0V331.0Q688.0 335 684.0 335H584.0Z" fill="#257de0"/><title>CUDA: 64 users at once, Latency until the answer starts (ms): Sharplight 214</title></g>
+<text x="693.0" y="332" font-size="11" font-weight="700" fill="#191919">214<tspan dx="8" font-weight="700" fill="#191919">2.81×</tspan></text>
+<text x="576.0" y="348" text-anchor="end" fill="#191919">vLLM</text>
+<g><path d="M584.0 337H872.0Q876.0 337 876.0 341.0V347.0Q876.0 351 872.0 351H584.0Z" fill="#00b894"/><title>CUDA: 64 users at once, Latency until the answer starts (ms): vLLM 601</title></g>
+<text x="881.0" y="348" font-size="11" font-weight="400" fill="#191919">601</text>
+<line x1="584.0" y1="381" x2="584.0" y2="415" stroke="#bbbbbb"/>
+<text x="510.0" y="376" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 1 user, arriving at random</text>
+<text x="576.0" y="394" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M584.0 383H870.5Q874.5 383 874.5 387.0V393.0Q874.5 397 870.5 397H584.0Z" fill="#257de0"/><title>CUDA: 1 user, arriving at random, Latency until the answer starts (ms): Sharplight 2,863</title></g>
+<text x="879.5" y="394" font-size="11" font-weight="700" fill="#191919">2,863<tspan dx="8" font-weight="400" fill="#666666">1.01×</tspan></text>
+<text x="576.0" y="410" text-anchor="end" fill="#191919">vLLM</text>
+<g><path d="M584.0 399H872.0Q876.0 399 876.0 403.0V409.0Q876.0 413 872.0 413H584.0Z" fill="#00b894"/><title>CUDA: 1 user, arriving at random, Latency until the answer starts (ms): vLLM 2,878</title></g>
+<text x="881.0" y="410" font-size="11" font-weight="400" fill="#191919">2,878</text>
+<line x1="584.0" y1="443" x2="584.0" y2="477" stroke="#bbbbbb"/>
+<text x="510.0" y="438" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 4 users at once, arriving at random</text>
+<text x="576.0" y="456" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M584.0 445H769.0Q773.0 445 773.0 449.0V455.0Q773.0 459 769.0 459H584.0Z" fill="#257de0"/><title>CUDA: 4 users at once, arriving at random, Latency until the answer starts (ms): Sharplight 80.9</title></g>
+<text x="778.0" y="456" font-size="11" font-weight="700" fill="#191919">80.9<tspan dx="8" font-weight="700" fill="#191919">1.55×</tspan></text>
+<text x="576.0" y="472" text-anchor="end" fill="#191919">vLLM</text>
+<g><path d="M584.0 461H872.0Q876.0 461 876.0 465.0V471.0Q876.0 475 872.0 475H584.0Z" fill="#00b894"/><title>CUDA: 4 users at once, arriving at random, Latency until the answer starts (ms): vLLM 125</title></g>
+<text x="881.0" y="472" font-size="11" font-weight="400" fill="#191919">125</text>
+<line x1="584.0" y1="505" x2="584.0" y2="539" stroke="#bbbbbb"/>
+<text x="510.0" y="500" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 16 users at once, arriving at random</text>
+<text x="576.0" y="518" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M584.0 507H772.8Q776.8 507 776.8 511.0V517.0Q776.8 521 772.8 521H584.0Z" fill="#257de0"/><title>CUDA: 16 users at once, arriving at random, Latency until the answer starts (ms): Sharplight 31.1</title></g>
+<text x="781.8" y="518" font-size="11" font-weight="700" fill="#191919">31.1<tspan dx="8" font-weight="700" fill="#191919">1.51×</tspan></text>
+<text x="576.0" y="534" text-anchor="end" fill="#191919">vLLM</text>
+<g><path d="M584.0 523H872.0Q876.0 523 876.0 527.0V533.0Q876.0 537 872.0 537H584.0Z" fill="#00b894"/><title>CUDA: 16 users at once, arriving at random, Latency until the answer starts (ms): vLLM 47.1</title></g>
+<text x="881.0" y="534" font-size="11" font-weight="400" fill="#191919">47.1</text>
+<line x1="584.0" y1="567" x2="584.0" y2="601" stroke="#bbbbbb"/>
+<text x="510.0" y="562" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 64 users at once, arriving at random</text>
+<text x="576.0" y="580" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M584.0 569H780.1Q784.1 569 784.1 573.0V579.0Q784.1 583 780.1 583H584.0Z" fill="#257de0"/><title>CUDA: 64 users at once, arriving at random, Latency until the answer starts (ms): Sharplight 39.2</title></g>
+<text x="789.1" y="580" font-size="11" font-weight="700" fill="#191919">39.2<tspan dx="8" font-weight="700" fill="#191919">1.46×</tspan></text>
+<text x="576.0" y="596" text-anchor="end" fill="#191919">vLLM</text>
+<g><path d="M584.0 585H872.0Q876.0 585 876.0 589.0V595.0Q876.0 599 872.0 599H584.0Z" fill="#00b894"/><title>CUDA: 64 users at once, arriving at random, Latency until the answer starts (ms): vLLM 57.2</title></g>
+<text x="881.0" y="596" font-size="11" font-weight="400" fill="#191919">57.2</text>
+<line x1="584.0" y1="629" x2="584.0" y2="663" stroke="#bbbbbb"/>
+<text x="510.0" y="624" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA: 16 users at once, long prompts</text>
+<text x="576.0" y="642" text-anchor="end" fill="#191919">Sharplight</text>
+<g><path d="M584.0 631H650.8Q654.8 631 654.8 635.0V641.0Q654.8 645 650.8 645H584.0Z" fill="#257de0"/><title>CUDA: 16 users at once, long prompts, Latency until the answer starts (ms): Sharplight 251</title></g>
+<text x="659.8" y="642" font-size="11" font-weight="700" fill="#191919">251<tspan dx="8" font-weight="700" fill="#191919">4.12×</tspan></text>
+<text x="576.0" y="658" text-anchor="end" fill="#191919">vLLM</text>
+<g><path d="M584.0 647H872.0Q876.0 647 876.0 651.0V657.0Q876.0 661 872.0 661H584.0Z" fill="#00b894"/><title>CUDA: 16 users at once, long prompts, Latency until the answer starts (ms): vLLM 1,035</title></g>
+<text x="881.0" y="658" font-size="11" font-weight="400" fill="#191919">1,035</text>
 </svg>
