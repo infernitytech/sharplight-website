@@ -31,17 +31,13 @@
           "better": "higher"
          },
          {
-          "label": "First token, p50 (ms)",
-          "better": "lower"
-         },
-         {
-          "label": "Longest pause, p99 (ms)",
+          "label": "Latency until the answer starts (ms)",
           "better": "lower"
          }
         ],
         "rows": [
          {
-          "label": "CUDA: 1 stream, closed loop",
+          "label": "CUDA: 1 user",
           "cells": [
            {
             "ours": "46.9",
@@ -56,18 +52,11 @@
             "by": "vLLM",
             "x": "1.08×",
             "cls": "ahead"
-           },
-           {
-            "ours": "21.3",
-            "other": "21.2",
-            "by": "vLLM",
-            "x": "1.00×",
-            "cls": "level"
            }
           ]
          },
          {
-          "label": "CUDA: 4 streams, closed loop",
+          "label": "CUDA: 4 users at once",
           "cells": [
            {
             "ours": "184",
@@ -82,18 +71,11 @@
             "by": "vLLM",
             "x": "1.22×",
             "cls": "ahead"
-           },
-           {
-            "ours": "20.0",
-            "other": "23.5",
-            "by": "vLLM",
-            "x": "1.18×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 16 streams, closed loop",
+          "label": "CUDA: 16 users at once",
           "cells": [
            {
             "ours": "489",
@@ -108,18 +90,11 @@
             "by": "vLLM",
             "x": "1.37×",
             "cls": "ahead"
-           },
-           {
-            "ours": "25.1",
-            "other": "26.0",
-            "by": "vLLM",
-            "x": "1.04×",
-            "cls": "level"
            }
           ]
          },
          {
-          "label": "CUDA: 64 streams, closed loop",
+          "label": "CUDA: 64 users at once",
           "cells": [
            {
             "ours": "891",
@@ -134,32 +109,11 @@
             "by": "vLLM",
             "x": "3.75×",
             "cls": "ahead"
-           },
-           {
-            "ours": "290",
-            "other": "1,070",
-            "by": "vLLM",
-            "x": "3.69×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 1 stream, random arrivals",
-          "cells": [
-           null,
-           null,
-           {
-            "ours": "22.0",
-            "other": "21.7",
-            "by": "vLLM",
-            "x": "0.99×",
-            "cls": "level"
-           }
-          ]
-         },
-         {
-          "label": "CUDA: 4 streams, random arrivals",
+          "label": "CUDA: 4 users at once, arriving at random",
           "cells": [
            null,
            {
@@ -168,18 +122,11 @@
             "by": "vLLM",
             "x": "1.25×",
             "cls": "ahead"
-           },
-           {
-            "ours": "23.1",
-            "other": "81.3",
-            "by": "vLLM",
-            "x": "3.52×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 16 streams, random arrivals",
+          "label": "CUDA: 16 users at once, arriving at random",
           "cells": [
            null,
            {
@@ -188,18 +135,11 @@
             "by": "vLLM",
             "x": "1.07×",
             "cls": "ahead"
-           },
-           {
-            "ours": "102",
-            "other": "97.4",
-            "by": "vLLM",
-            "x": "0.95×",
-            "cls": "level"
            }
           ]
          },
          {
-          "label": "CUDA: 64 streams, random arrivals",
+          "label": "CUDA: 64 users at once, arriving at random",
           "cells": [
            null,
            {
@@ -208,18 +148,11 @@
             "by": "vLLM",
             "x": "1.29×",
             "cls": "ahead"
-           },
-           {
-            "ours": "165",
-            "other": "163",
-            "by": "vLLM",
-            "x": "0.99×",
-            "cls": "level"
            }
           ]
          },
          {
-          "label": "CUDA: 16 streams, 8K-token prompts",
+          "label": "CUDA: 16 users at once, long prompts",
           "cells": [
            {
             "ours": "162",
@@ -234,35 +167,28 @@
             "by": "vLLM",
             "x": "2.36×",
             "cls": "ahead"
-           },
-           {
-            "ours": "312",
-            "other": "1,180",
-            "by": "vLLM",
-            "x": "3.78×",
-            "cls": "ahead"
            }
           ]
          }
         ],
-        "shown": 22,
-        "ahead": 13,
-        "level": 9,
-        "total": 23,
+        "shown": 13,
+        "ahead": 9,
+        "level": 4,
+        "total": 14,
         "unit": ""
        },
        "caption": null,
        "complete": false,
        "generated": true,
        "width": 996,
-       "height": 688
+       "height": 626
       }
      ],
      "cells": {
-      "shown": 22,
-      "ahead": 13,
-      "level": 9,
-      "total": 23
+      "shown": 13,
+      "ahead": 9,
+      "level": 4,
+      "total": 14
      }
     },
     {
@@ -285,17 +211,13 @@
           "better": "higher"
          },
          {
-          "label": "First token, p50 (ms)",
-          "better": "lower"
-         },
-         {
-          "label": "Longest pause, p99 (ms)",
+          "label": "Latency until the answer starts (ms)",
           "better": "lower"
          }
         ],
         "rows": [
          {
-          "label": "CUDA: 1 stream, closed loop",
+          "label": "CUDA: 1 user",
           "cells": [
            {
             "ours": "64.0",
@@ -310,18 +232,11 @@
             "by": "vLLM",
             "x": "0.98×",
             "cls": "level"
-           },
-           {
-            "ours": "15.7",
-            "other": "16.6",
-            "by": "vLLM",
-            "x": "1.06×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 4 streams, closed loop",
+          "label": "CUDA: 4 users at once",
           "cells": [
            {
             "ours": "211",
@@ -336,18 +251,11 @@
             "by": "vLLM",
             "x": "1.17×",
             "cls": "ahead"
-           },
-           {
-            "ours": "17.8",
-            "other": "18.5",
-            "by": "vLLM",
-            "x": "1.04×",
-            "cls": "level"
            }
           ]
          },
          {
-          "label": "CUDA: 16 streams, closed loop",
+          "label": "CUDA: 16 users at once",
           "cells": [
            {
             "ours": "638",
@@ -362,18 +270,11 @@
             "by": "vLLM",
             "x": "1.31×",
             "cls": "ahead"
-           },
-           {
-            "ours": "19.4",
-            "other": "19.7",
-            "by": "vLLM",
-            "x": "1.02×",
-            "cls": "level"
            }
           ]
          },
          {
-          "label": "CUDA: 64 streams, closed loop",
+          "label": "CUDA: 64 users at once",
           "cells": [
            {
             "ours": "1,102",
@@ -388,18 +289,11 @@
             "by": "vLLM",
             "x": "3.67×",
             "cls": "ahead"
-           },
-           {
-            "ours": "223",
-            "other": "768",
-            "by": "vLLM",
-            "x": "3.44×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 1 stream, random arrivals",
+          "label": "CUDA: 1 user, arriving at random",
           "cells": [
            null,
            {
@@ -408,18 +302,11 @@
             "by": "vLLM",
             "x": "1.66×",
             "cls": "ahead"
-           },
-           {
-            "ours": "15.9",
-            "other": "26.0",
-            "by": "vLLM",
-            "x": "1.64×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 4 streams, random arrivals",
+          "label": "CUDA: 4 users at once, arriving at random",
           "cells": [
            null,
            {
@@ -428,18 +315,11 @@
             "by": "vLLM",
             "x": "1.16×",
             "cls": "ahead"
-           },
-           {
-            "ours": "24.8",
-            "other": "62.3",
-            "by": "vLLM",
-            "x": "2.51×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 64 streams, random arrivals",
+          "label": "CUDA: 64 users at once, arriving at random",
           "cells": [
            null,
            {
@@ -448,12 +328,11 @@
             "by": "vLLM",
             "x": "1.18×",
             "cls": "ahead"
-           },
-           null
+           }
           ]
          },
          {
-          "label": "CUDA: 16 streams, 8K-token prompts",
+          "label": "CUDA: 16 users at once, long prompts",
           "cells": [
            {
             "ours": "205",
@@ -468,21 +347,14 @@
             "by": "vLLM",
             "x": "2.21×",
             "cls": "ahead"
-           },
-           {
-            "ours": "248",
-            "other": "884",
-            "by": "vLLM",
-            "x": "3.56×",
-            "cls": "ahead"
            }
           ]
          }
         ],
-        "shown": 20,
-        "ahead": 12,
-        "level": 8,
-        "total": 23,
+        "shown": 13,
+        "ahead": 7,
+        "level": 6,
+        "total": 14,
         "unit": ""
        },
        "caption": null,
@@ -493,10 +365,10 @@
       }
      ],
      "cells": {
-      "shown": 20,
-      "ahead": 12,
-      "level": 8,
-      "total": 23
+      "shown": 13,
+      "ahead": 7,
+      "level": 6,
+      "total": 14
      }
     },
     {
@@ -519,17 +391,13 @@
           "better": "higher"
          },
          {
-          "label": "First token, p50 (ms)",
-          "better": "lower"
-         },
-         {
-          "label": "Longest pause, p99 (ms)",
+          "label": "Latency until the answer starts (ms)",
           "better": "lower"
          }
         ],
         "rows": [
          {
-          "label": "CUDA: 1 stream, closed loop",
+          "label": "CUDA: 1 user",
           "cells": [
            {
             "ours": "75.1",
@@ -544,18 +412,11 @@
             "by": "vLLM",
             "x": "0.97×",
             "cls": "level"
-           },
-           {
-            "ours": "12.7",
-            "other": "14.2",
-            "by": "vLLM",
-            "x": "1.12×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 4 streams, closed loop",
+          "label": "CUDA: 4 users at once",
           "cells": [
            {
             "ours": "208",
@@ -570,18 +431,11 @@
             "by": "vLLM",
             "x": "1.24×",
             "cls": "ahead"
-           },
-           {
-            "ours": "16.0",
-            "other": "16.6",
-            "by": "vLLM",
-            "x": "1.04×",
-            "cls": "level"
            }
           ]
          },
          {
-          "label": "CUDA: 16 streams, closed loop",
+          "label": "CUDA: 16 users at once",
           "cells": [
            {
             "ours": "471",
@@ -596,18 +450,11 @@
             "by": "vLLM",
             "x": "1.64×",
             "cls": "ahead"
-           },
-           {
-            "ours": "20.4",
-            "other": "20.0",
-            "by": "vLLM",
-            "x": "0.98×",
-            "cls": "level"
            }
           ]
          },
          {
-          "label": "CUDA: 64 streams, closed loop",
+          "label": "CUDA: 64 users at once",
           "cells": [
            {
             "ours": "660",
@@ -622,18 +469,11 @@
             "by": "vLLM",
             "x": "3.92×",
             "cls": "ahead"
-           },
-           {
-            "ours": "472",
-            "other": "1,830",
-            "by": "vLLM",
-            "x": "3.88×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 1 stream, random arrivals",
+          "label": "CUDA: 1 user, arriving at random",
           "cells": [
            null,
            {
@@ -642,18 +482,11 @@
             "by": "vLLM",
             "x": "1.07×",
             "cls": "ahead"
-           },
-           {
-            "ours": "13.1",
-            "other": "14.7",
-            "by": "vLLM",
-            "x": "1.12×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 4 streams, random arrivals",
+          "label": "CUDA: 4 users at once, arriving at random",
           "cells": [
            null,
            {
@@ -662,18 +495,11 @@
             "by": "vLLM",
             "x": "1.10×",
             "cls": "ahead"
-           },
-           {
-            "ours": "16.6",
-            "other": "122",
-            "by": "vLLM",
-            "x": "7.35×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 16 streams, random arrivals",
+          "label": "CUDA: 16 users at once, arriving at random",
           "cells": [
            null,
            {
@@ -682,12 +508,11 @@
             "by": "vLLM",
             "x": "1.03×",
             "cls": "level"
-           },
-           null
+           }
           ]
          },
          {
-          "label": "CUDA: 64 streams, random arrivals",
+          "label": "CUDA: 64 users at once, arriving at random",
           "cells": [
            null,
            {
@@ -696,18 +521,11 @@
             "by": "vLLM",
             "x": "1.22×",
             "cls": "ahead"
-           },
-           {
-            "ours": "241",
-            "other": "245",
-            "by": "vLLM",
-            "x": "1.02×",
-            "cls": "level"
            }
           ]
          },
          {
-          "label": "CUDA: 16 streams, 8K-token prompts",
+          "label": "CUDA: 16 users at once, long prompts",
           "cells": [
            {
             "ours": "114",
@@ -722,35 +540,28 @@
             "by": "vLLM",
             "x": "2.42×",
             "cls": "ahead"
-           },
-           {
-            "ours": "488",
-            "other": "1,932",
-            "by": "vLLM",
-            "x": "3.96×",
-            "cls": "ahead"
            }
           ]
          }
         ],
-        "shown": 22,
-        "ahead": 13,
-        "level": 9,
-        "total": 23,
+        "shown": 14,
+        "ahead": 8,
+        "level": 6,
+        "total": 14,
         "unit": ""
        },
        "caption": null,
-       "complete": false,
+       "complete": true,
        "generated": true,
        "width": 996,
        "height": 688
       }
      ],
      "cells": {
-      "shown": 22,
-      "ahead": 13,
-      "level": 9,
-      "total": 23
+      "shown": 14,
+      "ahead": 8,
+      "level": 6,
+      "total": 14
      }
     },
     {
@@ -773,17 +584,13 @@
           "better": "higher"
          },
          {
-          "label": "First token, p50 (ms)",
-          "better": "lower"
-         },
-         {
-          "label": "Longest pause, p99 (ms)",
+          "label": "Latency until the answer starts (ms)",
           "better": "lower"
          }
         ],
         "rows": [
          {
-          "label": "CUDA: 1 stream, closed loop",
+          "label": "CUDA: 1 user",
           "cells": [
            {
             "ours": "70.1",
@@ -798,18 +605,11 @@
             "by": "llama-server, --cache-ram 0",
             "x": "1.44×",
             "cls": "ahead"
-           },
-           {
-            "ours": "13.5",
-            "other": "15.7",
-            "by": "llama-server",
-            "x": "1.16×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 4 streams, closed loop",
+          "label": "CUDA: 4 users at once",
           "cells": [
            {
             "ours": "183",
@@ -824,18 +624,11 @@
             "by": "llama-server, --cache-ram 0",
             "x": "1.86×",
             "cls": "ahead"
-           },
-           {
-            "ours": "18.1",
-            "other": "17.4",
-            "by": "llama-server",
-            "x": "0.96×",
-            "cls": "level"
            }
           ]
          },
          {
-          "label": "CUDA: 16 streams, closed loop",
+          "label": "CUDA: 16 users at once",
           "cells": [
            {
             "ours": "419",
@@ -850,18 +643,11 @@
             "by": "llama-server, --cache-ram 0",
             "x": "2.95×",
             "cls": "ahead"
-           },
-           {
-            "ours": "277",
-            "other": "745",
-            "by": "llama-server, --cache-ram 0",
-            "x": "2.69×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 64 streams, closed loop",
+          "label": "CUDA: 64 users at once",
           "cells": [
            {
             "ours": "587",
@@ -876,18 +662,11 @@
             "by": "llama-server, --cache-ram 0",
             "x": "2.41×",
             "cls": "ahead"
-           },
-           {
-            "ours": "540",
-            "other": "1,017",
-            "by": "llama-server, --cache-ram 0",
-            "x": "1.88×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 1 stream, random arrivals",
+          "label": "CUDA: 1 user, arriving at random",
           "cells": [
            null,
            {
@@ -896,18 +675,11 @@
             "by": "llama-server, --cache-ram 0",
             "x": "1.21×",
             "cls": "ahead"
-           },
-           {
-            "ours": "13.8",
-            "other": "15.8",
-            "by": "llama-server",
-            "x": "1.14×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 4 streams, random arrivals",
+          "label": "CUDA: 4 users at once, arriving at random",
           "cells": [
            null,
            {
@@ -916,12 +688,11 @@
             "by": "llama-server, --cache-ram 0",
             "x": "1.87×",
             "cls": "ahead"
-           },
-           null
+           }
           ]
          },
          {
-          "label": "CUDA: 16 streams, random arrivals",
+          "label": "CUDA: 16 users at once, arriving at random",
           "cells": [
            null,
            {
@@ -930,12 +701,11 @@
             "by": "llama-server, --cache-ram 0",
             "x": "2.35×",
             "cls": "ahead"
-           },
-           null
+           }
           ]
          },
          {
-          "label": "CUDA: 64 streams, random arrivals",
+          "label": "CUDA: 64 users at once, arriving at random",
           "cells": [
            null,
            {
@@ -944,12 +714,11 @@
             "by": "llama-server, --cache-ram 0",
             "x": "2.12×",
             "cls": "ahead"
-           },
-           null
+           }
           ]
          },
          {
-          "label": "Vulkan: 1 stream, closed loop",
+          "label": "Vulkan: 1 user",
           "cells": [
            {
             "ours": "68.7",
@@ -964,18 +733,11 @@
             "by": "llama-server",
             "x": "1.89×",
             "cls": "ahead"
-           },
-           {
-            "ours": "15.1",
-            "other": "27.8",
-            "by": "llama-server",
-            "x": "1.84×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "Vulkan: 4 streams, closed loop",
+          "label": "Vulkan: 4 users at once",
           "cells": [
            {
             "ours": "170",
@@ -990,18 +752,11 @@
             "by": "llama-server",
             "x": "2.49×",
             "cls": "ahead"
-           },
-           {
-            "ours": "21.0",
-            "other": "37.4",
-            "by": "llama-server",
-            "x": "1.78×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "Vulkan: 16 streams, closed loop",
+          "label": "Vulkan: 16 users at once",
           "cells": [
            {
             "ours": "358",
@@ -1016,18 +771,11 @@
             "by": "llama-server",
             "x": "3.28×",
             "cls": "ahead"
-           },
-           {
-            "ours": "334",
-            "other": "1,047",
-            "by": "llama-server",
-            "x": "3.13×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "Vulkan: 64 streams, closed loop",
+          "label": "Vulkan: 64 users at once",
           "cells": [
            {
             "ours": "486",
@@ -1042,18 +790,11 @@
             "by": "llama-server",
             "x": "2.80×",
             "cls": "ahead"
-           },
-           {
-            "ours": "653",
-            "other": "1,542",
-            "by": "llama-server",
-            "x": "2.36×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "Vulkan: 1 stream, random arrivals",
+          "label": "Vulkan: 1 user, arriving at random",
           "cells": [
            null,
            {
@@ -1062,18 +803,11 @@
             "by": "llama-server",
             "x": "1.05×",
             "cls": "level"
-           },
-           {
-            "ours": "17.8",
-            "other": "21.7",
-            "by": "llama-server",
-            "x": "1.22×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "Vulkan: 4 streams, random arrivals",
+          "label": "Vulkan: 4 users at once, arriving at random",
           "cells": [
            null,
            {
@@ -1082,18 +816,11 @@
             "by": "llama-server",
             "x": "2.16×",
             "cls": "ahead"
-           },
-           {
-            "ours": "22.9",
-            "other": "224",
-            "by": "llama-server",
-            "x": "9.78×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "Vulkan: 16 streams, random arrivals",
+          "label": "Vulkan: 16 users at once, arriving at random",
           "cells": [
            null,
            {
@@ -1102,18 +829,11 @@
             "by": "llama-server",
             "x": "2.50×",
             "cls": "ahead"
-           },
-           {
-            "ours": "336",
-            "other": "344",
-            "by": "llama-server",
-            "x": "1.02×",
-            "cls": "level"
            }
           ]
          },
          {
-          "label": "Vulkan: 64 streams, random arrivals",
+          "label": "Vulkan: 64 users at once, arriving at random",
           "cells": [
            null,
            {
@@ -1122,18 +842,11 @@
             "by": "llama-server",
             "x": "3.06×",
             "cls": "ahead"
-           },
-           {
-            "ours": "338",
-            "other": "525",
-            "by": "llama-server",
-            "x": "1.55×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 16 streams, 8K-token prompts",
+          "label": "CUDA: 16 users at once, long prompts",
           "cells": [
            {
             "ours": "89.1",
@@ -1148,18 +861,11 @@
             "by": "llama-server, --cache-ram 0",
             "x": "1.94×",
             "cls": "ahead"
-           },
-           {
-            "ours": "694",
-            "other": "761",
-            "by": "llama-server, --cache-ram 0",
-            "x": "1.10×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "Vulkan: 16 streams, 8K-token prompts",
+          "label": "Vulkan: 16 users at once, long prompts",
           "cells": [
            {
             "ours": "82.8",
@@ -1174,35 +880,28 @@
             "by": "llama-server",
             "x": "2.50×",
             "cls": "ahead"
-           },
-           {
-            "ours": "706",
-            "other": "1,154",
-            "by": "llama-server",
-            "x": "1.63×",
-            "cls": "ahead"
            }
           ]
          }
         ],
-        "shown": 43,
-        "ahead": 40,
-        "level": 3,
-        "total": 46,
+        "shown": 28,
+        "ahead": 27,
+        "level": 1,
+        "total": 28,
         "unit": ""
        },
        "caption": null,
-       "complete": false,
+       "complete": true,
        "generated": true,
        "width": 996,
-       "height": 2214
+       "height": 1246
       }
      ],
      "cells": {
-      "shown": 43,
-      "ahead": 40,
-      "level": 3,
-      "total": 46
+      "shown": 28,
+      "ahead": 27,
+      "level": 1,
+      "total": 28
      }
     },
     {
@@ -1225,17 +924,13 @@
           "better": "higher"
          },
          {
-          "label": "First token, p50 (ms)",
-          "better": "lower"
-         },
-         {
-          "label": "Longest pause, p99 (ms)",
+          "label": "Latency until the answer starts (ms)",
           "better": "lower"
          }
         ],
         "rows": [
          {
-          "label": "CUDA: 1 stream, closed loop",
+          "label": "CUDA: 1 user",
           "cells": [
            {
             "ours": "226",
@@ -1250,18 +945,11 @@
             "by": "vLLM",
             "x": "1.39×",
             "cls": "ahead"
-           },
-           {
-            "ours": "4.54",
-            "other": "6.12",
-            "by": "vLLM",
-            "x": "1.35×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 4 streams, closed loop",
+          "label": "CUDA: 4 users at once",
           "cells": [
            {
             "ours": "797",
@@ -1276,18 +964,11 @@
             "by": "vLLM",
             "x": "1.99×",
             "cls": "ahead"
-           },
-           {
-            "ours": "5.12",
-            "other": "6.48",
-            "by": "vLLM",
-            "x": "1.27×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 16 streams, closed loop",
+          "label": "CUDA: 16 users at once",
           "cells": [
            {
             "ours": "2,381",
@@ -1302,18 +983,11 @@
             "by": "vLLM",
             "x": "1.75×",
             "cls": "ahead"
-           },
-           {
-            "ours": "6.37",
-            "other": "11.4",
-            "by": "vLLM",
-            "x": "1.79×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 64 streams, closed loop",
+          "label": "CUDA: 64 users at once",
           "cells": [
            {
             "ours": "4,612",
@@ -1328,18 +1002,11 @@
             "by": "vLLM",
             "x": "2.81×",
             "cls": "ahead"
-           },
-           {
-            "ours": "41.2",
-            "other": "202",
-            "by": "vLLM",
-            "x": "4.90×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 1 stream, random arrivals",
+          "label": "CUDA: 1 user, arriving at random",
           "cells": [
            null,
            {
@@ -1348,18 +1015,11 @@
             "by": "vLLM",
             "x": "1.01×",
             "cls": "level"
-           },
-           {
-            "ours": "5.57",
-            "other": "6.31",
-            "by": "vLLM",
-            "x": "1.13×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 4 streams, random arrivals",
+          "label": "CUDA: 4 users at once, arriving at random",
           "cells": [
            null,
            {
@@ -1368,18 +1028,11 @@
             "by": "vLLM",
             "x": "1.55×",
             "cls": "ahead"
-           },
-           {
-            "ours": "11.7",
-            "other": "20.3",
-            "by": "vLLM",
-            "x": "1.74×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 16 streams, random arrivals",
+          "label": "CUDA: 16 users at once, arriving at random",
           "cells": [
            null,
            {
@@ -1388,18 +1041,11 @@
             "by": "vLLM",
             "x": "1.51×",
             "cls": "ahead"
-           },
-           {
-            "ours": "23.5",
-            "other": "26.0",
-            "by": "vLLM",
-            "x": "1.11×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 64 streams, random arrivals",
+          "label": "CUDA: 64 users at once, arriving at random",
           "cells": [
            null,
            {
@@ -1408,18 +1054,11 @@
             "by": "vLLM",
             "x": "1.46×",
             "cls": "ahead"
-           },
-           {
-            "ours": "29.2",
-            "other": "46.6",
-            "by": "vLLM",
-            "x": "1.60×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 16 streams, 8K-token prompts",
+          "label": "CUDA: 16 users at once, long prompts",
           "cells": [
            {
             "ours": "952",
@@ -1434,21 +1073,14 @@
             "by": "vLLM",
             "x": "4.12×",
             "cls": "ahead"
-           },
-           {
-            "ours": "42.8",
-            "other": "259",
-            "by": "vLLM",
-            "x": "6.05×",
-            "cls": "ahead"
            }
           ]
          }
         ],
-        "shown": 23,
-        "ahead": 22,
+        "shown": 14,
+        "ahead": 13,
         "level": 1,
-        "total": 23,
+        "total": 14,
         "unit": ""
        },
        "caption": null,
@@ -1459,10 +1091,10 @@
       }
      ],
      "cells": {
-      "shown": 23,
-      "ahead": 22,
+      "shown": 14,
+      "ahead": 13,
       "level": 1,
-      "total": 23
+      "total": 14
      }
     },
     {
@@ -1485,17 +1117,13 @@
           "better": "higher"
          },
          {
-          "label": "First token, p50 (ms)",
-          "better": "lower"
-         },
-         {
-          "label": "Longest pause, p99 (ms)",
+          "label": "Latency until the answer starts (ms)",
           "better": "lower"
          }
         ],
         "rows": [
          {
-          "label": "CUDA: 1 stream, closed loop",
+          "label": "CUDA: 1 user",
           "cells": [
            {
             "ours": "246",
@@ -1510,18 +1138,11 @@
             "by": "vLLM",
             "x": "1.54×",
             "cls": "ahead"
-           },
-           {
-            "ours": "5.98",
-            "other": "5.77",
-            "by": "vLLM",
-            "x": "0.96×",
-            "cls": "level"
            }
           ]
          },
          {
-          "label": "CUDA: 4 streams, closed loop",
+          "label": "CUDA: 4 users at once",
           "cells": [
            {
             "ours": "801",
@@ -1536,18 +1157,11 @@
             "by": "vLLM",
             "x": "1.59×",
             "cls": "ahead"
-           },
-           {
-            "ours": "5.22",
-            "other": "10.2",
-            "by": "vLLM",
-            "x": "1.95×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 16 streams, closed loop",
+          "label": "CUDA: 16 users at once",
           "cells": [
            {
             "ours": "2,611",
@@ -1562,18 +1176,11 @@
             "by": "vLLM",
             "x": "1.13×",
             "cls": "ahead"
-           },
-           {
-            "ours": "6.02",
-            "other": "10.7",
-            "by": "vLLM",
-            "x": "1.78×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 64 streams, closed loop",
+          "label": "CUDA: 64 users at once",
           "cells": [
            {
             "ours": "5,650",
@@ -1588,18 +1195,11 @@
             "by": "vLLM",
             "x": "4.54×",
             "cls": "ahead"
-           },
-           {
-            "ours": "34.1",
-            "other": "152",
-            "by": "vLLM",
-            "x": "4.46×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 1 stream, random arrivals",
+          "label": "CUDA: 1 user, arriving at random",
           "cells": [
            null,
            {
@@ -1608,18 +1208,11 @@
             "by": "vLLM",
             "x": "1.19×",
             "cls": "ahead"
-           },
-           {
-            "ours": "4.26",
-            "other": "6.73",
-            "by": "vLLM",
-            "x": "1.58×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 4 streams, random arrivals",
+          "label": "CUDA: 4 users at once, arriving at random",
           "cells": [
            null,
            {
@@ -1628,18 +1221,11 @@
             "by": "vLLM",
             "x": "1.18×",
             "cls": "ahead"
-           },
-           {
-            "ours": "6.27",
-            "other": "20.9",
-            "by": "vLLM",
-            "x": "3.33×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 16 streams, random arrivals",
+          "label": "CUDA: 16 users at once, arriving at random",
           "cells": [
            null,
            {
@@ -1648,18 +1234,11 @@
             "by": "vLLM",
             "x": "1.40×",
             "cls": "ahead"
-           },
-           {
-            "ours": "20.2",
-            "other": "25.3",
-            "by": "vLLM",
-            "x": "1.25×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 64 streams, random arrivals",
+          "label": "CUDA: 64 users at once, arriving at random",
           "cells": [
            null,
            {
@@ -1668,18 +1247,11 @@
             "by": "vLLM",
             "x": "1.48×",
             "cls": "ahead"
-           },
-           {
-            "ours": "26.0",
-            "other": "29.0",
-            "by": "vLLM",
-            "x": "1.12×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 16 streams, 8K-token prompts",
+          "label": "CUDA: 16 users at once, long prompts",
           "cells": [
            {
             "ours": "1,066",
@@ -1694,21 +1266,14 @@
             "by": "vLLM",
             "x": "2.49×",
             "cls": "ahead"
-           },
-           {
-            "ours": "39.3",
-            "other": "176",
-            "by": "vLLM",
-            "x": "4.48×",
-            "cls": "ahead"
            }
           ]
          }
         ],
-        "shown": 23,
-        "ahead": 22,
-        "level": 1,
-        "total": 23,
+        "shown": 14,
+        "ahead": 14,
+        "level": 0,
+        "total": 14,
         "unit": ""
        },
        "caption": null,
@@ -1719,10 +1284,10 @@
       }
      ],
      "cells": {
-      "shown": 23,
-      "ahead": 22,
-      "level": 1,
-      "total": 23
+      "shown": 14,
+      "ahead": 14,
+      "level": 0,
+      "total": 14
      }
     },
     {
@@ -1745,17 +1310,13 @@
           "better": "higher"
          },
          {
-          "label": "First token, p50 (ms)",
-          "better": "lower"
-         },
-         {
-          "label": "Longest pause, p99 (ms)",
+          "label": "Latency until the answer starts (ms)",
           "better": "lower"
          }
         ],
         "rows": [
          {
-          "label": "CUDA: 1 stream, closed loop",
+          "label": "CUDA: 1 user",
           "cells": [
            {
             "ours": "266",
@@ -1770,18 +1331,11 @@
             "by": "vLLM",
             "x": "1.70×",
             "cls": "ahead"
-           },
-           {
-            "ours": "4.34",
-            "other": "5.85",
-            "by": "vLLM",
-            "x": "1.35×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 4 streams, closed loop",
+          "label": "CUDA: 4 users at once",
           "cells": [
            {
             "ours": "791",
@@ -1796,18 +1350,11 @@
             "by": "vLLM",
             "x": "1.89×",
             "cls": "ahead"
-           },
-           {
-            "ours": "9.22",
-            "other": "15.3",
-            "by": "vLLM",
-            "x": "1.66×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 16 streams, closed loop",
+          "label": "CUDA: 16 users at once",
           "cells": [
            {
             "ours": "2,272",
@@ -1822,18 +1369,11 @@
             "by": "vLLM",
             "x": "2.12×",
             "cls": "ahead"
-           },
-           {
-            "ours": "10.5",
-            "other": "17.9",
-            "by": "vLLM",
-            "x": "1.70×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 64 streams, closed loop",
+          "label": "CUDA: 64 users at once",
           "cells": [
            {
             "ours": "3,696",
@@ -1848,18 +1388,11 @@
             "by": "vLLM",
             "x": "1.18×",
             "cls": "ahead"
-           },
-           {
-            "ours": "16.3",
-            "other": "341",
-            "by": "vLLM",
-            "x": "20.92×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 1 stream, random arrivals",
+          "label": "CUDA: 1 user, arriving at random",
           "cells": [
            null,
            {
@@ -1868,18 +1401,11 @@
             "by": "vLLM",
             "x": "1.42×",
             "cls": "ahead"
-           },
-           {
-            "ours": "3.92",
-            "other": "5.80",
-            "by": "vLLM",
-            "x": "1.48×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 4 streams, random arrivals",
+          "label": "CUDA: 4 users at once, arriving at random",
           "cells": [
            null,
            {
@@ -1888,18 +1414,11 @@
             "by": "vLLM",
             "x": "1.76×",
             "cls": "ahead"
-           },
-           {
-            "ours": "18.1",
-            "other": "19.7",
-            "by": "vLLM",
-            "x": "1.09×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 16 streams, random arrivals",
+          "label": "CUDA: 16 users at once, arriving at random",
           "cells": [
            null,
            {
@@ -1908,18 +1427,11 @@
             "by": "vLLM",
             "x": "1.67×",
             "cls": "ahead"
-           },
-           {
-            "ours": "30.3",
-            "other": "36.7",
-            "by": "vLLM",
-            "x": "1.21×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 64 streams, random arrivals",
+          "label": "CUDA: 64 users at once, arriving at random",
           "cells": [
            null,
            {
@@ -1928,18 +1440,11 @@
             "by": "vLLM",
             "x": "1.59×",
             "cls": "ahead"
-           },
-           {
-            "ours": "36.8",
-            "other": "52.6",
-            "by": "vLLM",
-            "x": "1.43×",
-            "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 16 streams, 8K-token prompts",
+          "label": "CUDA: 16 users at once, long prompts",
           "cells": [
            {
             "ours": "794",
@@ -1954,21 +1459,14 @@
             "by": "vLLM",
             "x": "3.36×",
             "cls": "ahead"
-           },
-           {
-            "ours": "57.0",
-            "other": "382",
-            "by": "vLLM",
-            "x": "6.70×",
-            "cls": "ahead"
            }
           ]
          }
         ],
-        "shown": 23,
-        "ahead": 23,
+        "shown": 14,
+        "ahead": 14,
         "level": 0,
-        "total": 23,
+        "total": 14,
         "unit": ""
        },
        "caption": null,
@@ -1979,10 +1477,10 @@
       }
      ],
      "cells": {
-      "shown": 23,
-      "ahead": 23,
+      "shown": 14,
+      "ahead": 14,
       "level": 0,
-      "total": 23
+      "total": 14
      }
     }
    ],
@@ -1992,10 +1490,10 @@
    "engines": [],
    "hardware_short": null,
    "cells": {
-    "shown": 176,
-    "ahead": 145,
-    "level": 31,
-    "total": 184
+    "shown": 110,
+    "ahead": 92,
+    "level": 18,
+    "total": 112
    }
   }
  ],
@@ -2005,10 +1503,10 @@
  "engines": [],
  "hardware_short": null,
  "cells": {
-  "shown": 176,
-  "ahead": 145,
-  "level": 31,
-  "total": 184
+  "shown": 110,
+  "ahead": 92,
+  "level": 18,
+  "total": 112
  },
  "key": "serving",
  "source": {

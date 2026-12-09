@@ -16,6 +16,12 @@ Jekyll 4 site, published with GitHub Pages; the repository is public, so only pu
   comparisons and no links to the engine reports. The script filters and draws: the engine's #1444 bar charts where all their
   comparisons are shown, its own pair-bar charts (`grid_chart`) everywhere else; nothing that is behind in `_data/bench`.
   The page keeps its one-paragraph statement of what it shows. One page: `/benchmarks/technical/` only redirects.
+- Benchmark metrics (owner request #2612, for non-technical readers): every chart and caption shows only **tokens per
+  second** or **latency in ms**. No decode / prefill (say "writing the answer" / "reading the prompt"), no TTFT / ITL /
+  p99 / percentiles, no images/s, no streams / closed loop / Poisson (say "N users at once", "arriving at random", "long
+  prompts"). `sync-benchmarks.py` does it: serving compares tokens/s and TTFT p50 only (`SERVING_COLS`), vision
+  transformers show the median latency of one request of 1 / 8 / 32 images (`batches_grid`), ONNX "Latency (ms)".
+  The jargon may stay in `docs/benchmark-methodology.md` (for engineers).
 - Benchmark tabs (#2463): the sections are category tabs (Language models, Many requests (Server), ONNX vision transformers,
   More ONNX models), each with sub-tabs per model / chart group (`benchmark-report.html tabs=true`; the tab shows a short
   label, the panel heading the full name). Generic `assets/js/tabs.js` (page front matter `scripts: [tabs.js]`): every
@@ -123,8 +129,19 @@ Jekyll 4 site, published with GitHub Pages; the repository is public, so only pu
   Handelsgericht Wien, owner data on #2604 / Q114); wherever the site names the company as a legal entity (imprint, privacy
   controller, footer ©, enterprise / open-source pages) it is that name. "Infernity" is only brand wording.
 - Privacy (#1736): `privacy.md` (`/privacy/`, German then English, both kept in step) states every data flow of the site
-  and of Studio's network use. The site sets no cookies and makes no third-party requests (no analytics, pixels, social
-  plugins, embeds, CDN fonts, forms posting elsewhere); preferences live only in localStorage. Anything that adds a data
+  and of Studio's network use. Apart from Google Analytics after consent (below) the site sets no cookies and makes no
+  third-party requests (no pixels, social plugins, embeds, CDN fonts, forms posting elsewhere); preferences live only in localStorage. Anything that adds a data
   flow (a form, a script or embed from another host, analytics, a new download host, a newsletter) needs the owner's OK
   and updates `privacy.md` in both languages in the same change. Rules for marketing (email, leads, events, references,
   social media) and the processing record: sharplight-server `docs/marketing/gdpr-marketing.md`.
+- Google Analytics (#2602, owner request): GA4, off while `_config.yml` `analytics.ga_id` is empty (then no banner, no
+  script, and privacy.md shows "no cookies, no tracking"). With an id, `_includes/analytics.html` (from `default.html`)
+  renders the consent banner (`.consent`, bottom bar; Decline and Accept look the same) and `assets/js/analytics.js`;
+  gtag.js is requested only after "Accept" (consent in localStorage `sl-consent` `{v, analytics, t}`, asked again after
+  12 months; a Global Privacy Control signal counts as Decline; "Cookie settings" in the footer reopens it, Decline
+  deletes the `_ga*` cookies). Google signals / ad personalization off. Events: `sharplight_download` on every click of a
+  download link (`download_type` studio / github_release / nuget / pypi / npm / crates / model / file, `file_name`,
+  `file_extension`, `platform` rid, `channel`, `package_kind` installer / portable, `placement`, `link_url`, `link_text`;
+  rules in `classify()`), `sharplight_install_copy` (`command`) when a copy button copies an install command. A new
+  download host or link kind goes into `classify()`. privacy.md's analytics sections are conditional on `ga_id` and state
+  `analytics.retention_months`, which must match the GA property. GA property setup steps: README.md.

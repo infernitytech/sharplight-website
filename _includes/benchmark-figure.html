@@ -4,11 +4,11 @@ Parameters: chart, model, report (from _data/bench/<key>.json), prefix (id prefi
 chart, many requests at once).{%- endcomment -%}
 {%- assign c = include.chart -%}{%- assign m = include.model -%}{%- assign r = include.report -%}
 <figure class="bench-figure" id="{{ include.prefix }}{{ c.id }}">
-<a class="bench-img" href="{{ c.src | relative_url }}"><img src="{{ c.src | relative_url }}" alt="{{ c.title }}: bar chart{% if c.generated %}, one pair of bars per comparison, Sharplight and the fastest other engine, each bar labelled with its value{% else %} of tokens per second per engine and backend, each bar labelled with its value{% endif %}." loading="lazy" width="{{ c.width | default: 996 }}"{% if c.height %} height="{{ c.height }}"{% endif %}></a>
+<a class="bench-img" href="{{ c.src | relative_url }}"><img src="{{ c.src | relative_url }}" alt="{{ c.title }}: bar chart{% if c.generated %}, one pair of bars per comparison, Sharplight and the fastest other engine, each bar labelled with its {% if c.grid.unit contains "latency" %}latency in milliseconds{% else %}value{% endif %}{% else %} of tokens per second per engine and backend, each bar labelled with its value{% endif %}." loading="lazy" width="{{ c.width | default: 996 }}"{% if c.height %} height="{{ c.height }}"{% endif %}></a>
 <figcaption>
 {%- unless c.generated %}
-<p class="bench-caption"><strong>{{ c.title }}{% if c.phase == "decode" %} (decode){% elsif c.phase == "prefill" %} (prefill){% endif %}.</strong>
-{%- if c.tally and c.tally.size > 0 %} Sharplight's speed relative to {% for t in c.tally %}{{ t.against }}: {{ t.range }}{% unless forloop.last %}, {% endunless %}{% endfor %}.{% endif %}</p>
+<p class="bench-caption"><strong>{{ c.title }}, tokens per second.</strong>
+{%- if c.tally and c.tally.size > 0 %} Sharplight is {% for t in c.tally %}{{ t.range }} as fast as {{ t.against }}{% unless forloop.last %}, {% endunless %}{% endfor %}.{% endif %}</p>
 {%- endunless %}
 <p class="bench-note">{% if m.hardware %}<strong>Hardware:</strong> {{ m.hardware }} {% endif %}<strong>Date:</strong> {{ m.date | default: r.date }}. {% if include.server %}Sharplight Server, many requests at once{% else %}Sharplight engine, one request at a time{% endif %}.</p>
 </figcaption>

@@ -10,6 +10,21 @@ Do this only when the site is completely finished.
 2. Add a `CNAME` file containing `sharplight.dev` at the repository root (and set the custom domain in the repository's Pages settings).
 3. Configure DNS (apex A/AAAA records to GitHub Pages, or ALIAS) and enable "Enforce HTTPS".
 
+## Google Analytics (#2602)
+
+Off until a measurement id is set. To turn it on:
+
+1. In the GA4 property: Admin → Data collection and modification → Data retention: event data **14 months** (or change
+   `analytics.retention_months` in `_config.yml` to match — `/privacy/` states that value). Leave Google signals off.
+2. Admin → Custom definitions → create event-scoped custom dimensions for the download parameters: `download_type`,
+   `file_name`, `platform`, `channel`, `package_kind`, `placement` (and `command` for install-command copies).
+3. Admin → Events: mark `sharplight_download` as a key event. Optional: in the web stream's enhanced measurement turn off
+   "File downloads", which would count .exe / .zip / .pkg clicks a second time as `file_download`.
+4. Set `analytics.ga_id: "G-XXXXXXXXXX"` in `_config.yml`, build, check the banner and `/privacy/#analytics`, commit.
+
+Local check with an id, without committing it: put `analytics: { ga_id: "G-TEST123" }` in a file `_ga-test.yml` and run
+`bundle exec jekyll build --config _config.yml,_ga-test.yml`.
+
 ## Benchmarks (refresh after the engine publishes a report)
 
 The benchmark pages (`benchmarks.md`, `docs/benchmark-methodology.md`) and the home / enterprise

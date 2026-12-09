@@ -7,6 +7,12 @@ baseurl: /sharplight-website
 lang: en
 github_repo: https://github.com/infernitytech/sharplight
 contact_email: contact@infernity.at
+# Google Analytics 4 (#2602). Empty ga_id = no analytics: no banner, no Google request, privacy.md says "no cookies".
+# Set the property's measurement id (G-XXXXXXXXXX) to turn on the consent banner; GA loads only after "Accept".
+# retention_months must match the property's Admin → Data retention setting (privacy.md states it).
+analytics:
+  ga_id: ""
+  retention_months: 14
 plugins:
   - jekyll-sitemap
   - jekyll-seo-tag

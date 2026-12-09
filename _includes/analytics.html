@@ -1,0 +1,19 @@
+{%- comment -%}Google Analytics 4 with a consent banner (#2602). Rendered only when site.analytics.ga_id is set; nothing
+contacts Google before the visitor clicks "Accept" (assets/js/analytics.js). Without JS the banner stays hidden and GA never loads.{%- endcomment -%}
+{%- assign ga = site.analytics.ga_id | strip -%}
+{%- if ga != "" -%}
+<div class="consent" data-consent role="dialog" aria-modal="false" aria-labelledby="consent-title" aria-describedby="consent-text" hidden>
+  <div class="wrap consent-inner">
+    <div>
+      <p class="consent-title" id="consent-title"><strong>Cookies for statistics</strong></p>
+      <p class="small" id="consent-text">With your consent we use Google Analytics to count page views and downloads. It sets cookies and sends data to Google, also to the USA. You can change your choice at any time under “Cookie settings” at the bottom of every page. <a href="{{ '/privacy/' | relative_url }}#analytics">Privacy policy</a></p>
+    </div>
+    <div class="consent-actions">
+      <button type="button" class="btn btn-small btn-ghost" data-consent-choice="deny">Decline</button>
+      <button type="button" class="btn btn-small btn-ghost" data-consent-choice="grant">Accept</button>
+    </div>
+  </div>
+</div>
+<script id="sl-analytics" type="application/json">{"id":{{ ga | jsonify }},"downloadBase":{{ site.data.downloads.base | jsonify }}}</script>
+<script src="{{ '/assets/js/analytics.js' | relative_url }}" defer></script>
+{%- endif -%}
