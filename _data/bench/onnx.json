@@ -26,7 +26,7 @@
        "grid": {
         "cols": [
          {
-          "label": "Time per inference (ms)",
+          "label": "Latency (ms)",
           "better": "lower"
          }
         ],
@@ -228,7 +228,7 @@
         "ahead": 13,
         "level": 3,
         "total": 23,
-        "unit": ""
+        "unit": "latency in milliseconds"
        },
        "caption": null,
        "complete": false,

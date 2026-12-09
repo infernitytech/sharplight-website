@@ -7,7 +7,7 @@ lead: >-
   built on Sharplight's ultra fast inference engine and runs on your own GPUs. The Community edition is free; Standard
   and Enterprise add size, scale-out and support.
 description: >-
-  Sharplight Server from Infernity Technologies GmbH: on-premise AI for organizations on your own GPUs, with a free
+  Sharplight Server from Aitive Technologies GmbH: on-premise AI for organizations on your own GPUs, with a free
   Community edition. Editions, limits and prices. Data stays in your network. OpenAI-compatible APIs, clustering,
   sign-in and tenancy.
 permalink: /server/

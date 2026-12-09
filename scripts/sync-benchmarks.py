@@ -393,9 +393,16 @@ VIT_DEVICES = [  # (Sharplight row, row label, the other engines on that device)
     ("Sharplight CPU (M6)", "CPU (Apple M6)", ["ORT CPU EP (M6)"]),
 ]
 
+def ms_text(ms):
+    """A latency in milliseconds as the charts write it: 3 significant digits, thousands commas."""
+    return f"{ms:,.0f}" if ms >= 100 else f"{ms:.1f}" if ms >= 10 else f"{ms:.2f}"
+
+
 def batches_grid(chart):
     """#1491 / #1493 ONNX vision transformers: rows = Sharplight backend, columns = batch size; every Sharplight backend
-    against the fastest of ONNX Runtime's execution providers and TensorRT on the same device."""
+    against the fastest of ONNX Runtime's execution providers and TensorRT on the same device. The site shows only
+    tokens per second or latency (#2612), so a cell is the median latency of one request of that many images (the
+    table's "median / p90 ms" under the images/s; batch / images/s when a cell has no latency)."""
     header, rows = parse_table((chart.get("table") or "").splitlines())
     if not header:
         return None
@@ -404,7 +411,14 @@ def batches_grid(chart):
 
     def val(r, i):
         m = re.search(r"\*\*([\d,.]+)\*\*", r[i]) if i < len(r) else None
-        return (m.group(1), number(m.group(1))) if m else (None, None)
+        ips = number(m.group(1)) if m else None
+        if not ips:
+            return None, None
+        lat = re.search(r"([\d,.]+)\s*/\s*[\d,.]+\s*ms", r[i])
+        ms = number(lat.group(1)) if lat else None
+        if not ms:
+            ms = 1000 * int(re.sub(r"\D", "", header[i]) or 1) / ips
+        return ms_text(ms), ms
 
     out = []
     for ours, label, others in VIT_DEVICES:
@@ -415,16 +429,25 @@ def batches_grid(chart):
             t, v = val(by[ours], i)
             cells.append((t, v, [(o,) + val(by[o], i) for o in others if o in by]) if v else None)
         out.append((label, cells))
-    return dict(make_grid([{"label": header[i].capitalize(), "better": "higher"} for i in cols], out), unit="images per second")
+    def images(c):
+        n = int(re.sub(r"\D", "", c) or 1)
+        return "1 image" if n == 1 else f"{n} images at once"
+    return dict(make_grid([{"label": f"Latency, {images(header[i])} (ms)", "better": "lower"} for i in cols], out),
+                unit="latency in milliseconds")
 
 
-SERVING_COLS = [("Output tok/s", "Tokens per second", "higher", 0), ("TTFT p50 / p95 ms", "First token, p50 (ms)", "lower", 0),
-                ("ITL p50 / p99 ms", "Longest pause, p99 (ms)", "lower", 1)]
+# The site shows only tokens per second and latency (#2612): answer tokens per second of all requests together and the
+# median time until an answer starts (TTFT p50). The reports' pauses between tokens (ITL p99) stay in the engine report.
+SERVING_COLS = [("Output tok/s", "Tokens per second", "higher", 0), ("TTFT p50 / p95 ms", "Latency until the answer starts (ms)", "lower", 0)]
+
+
+def users(n, how=""):
+    return (f"{n} user" if n == 1 else f"{n} users at once") + how
 
 
 def serving_grids(text):
-    """#1945 serving matrix: per file (chart id) a grid with rows = backend x traffic x streams and columns = throughput,
-    TTFT p50 and ITL p99, Sharplight against the best other engine of the same file and backend. Poisson throughput follows
+    """#1945 serving matrix: per file (chart id) a grid with rows = backend x traffic x streams and columns = throughput
+    and TTFT p50, Sharplight against the best other engine of the same file and backend. Poisson throughput follows
     the offered rate and is not compared (bench/s1945/tally.py)."""
     files = {}  # chart id -> backend -> [(traffic label, compare throughput, engine label, row dict)]
 
@@ -441,11 +464,11 @@ def serving_grids(text):
             closed = "Closed loop" in t["summary"]
             for r in t["rows"]:
                 n = int(r[1])
-                add(t["h3"], f"{n} {'streams' if n > 1 else 'stream'}, {'closed loop' if closed else 'random arrivals'}",
+                add(t["h3"], users(n) if closed else users(n, ", arriving at random"),
                     (0 if closed else 1, n), closed, r[0], dict(zip(h, r)))
         elif h[:2] == ["File", "Engine"]:
             for r in t["rows"]:
-                add("id:" + slug(r[0]), "16 streams, 8K-token prompts", (2, 16), True, r[1], dict(zip(h, r)))
+                add("id:" + slug(r[0]), users(16, ", long prompts"), (2, 16), True, r[1], dict(zip(h, r)))
     grids = {}
     for key, backends in files.items():
         rows = []
@@ -483,7 +506,7 @@ def onnx_report(text, title, date):
             v = number(r[io])
             label = re.sub(r"`", "", r[0]) + (f", batch {r[1]}" if r[1] != "1" else "")
             rows.append((label, [(r[io], v, [(n, r[i], number(r[i])) for i, n in others]) if v else None]))
-        grid = dict(make_grid([{"label": "Time per inference (ms)", "better": "lower"}], rows), unit="")
+        grid = dict(make_grid([{"label": "Latency (ms)", "better": "lower"}], rows), unit="latency in milliseconds")
         name = "More ONNX models"
         chart = {"title": name, "label": name, "file": None, "src": None, "id": "onnx-models", "phase": None, "summary": None,
                  "table": None, "grid": grid}
@@ -574,14 +597,14 @@ def grid_chart(title, subtitle, grid):
             out.append(f'<rect x="{lx}" y="58" width="14" height="10" rx="2" fill="{colour}"/><text x="{lx + 20}" y="67" fill="#191919">{esc(name)}</text>')
             lx += 20 + len(name) * char + 22
     out.append(f'<text x="{lx + 8}" y="67" font-size="11" fill="#666666">Each pair: Sharplight and the fastest other engine, bars scaled within the pair. '
-               f'N× = Sharplight\'s advantage.</text>')
+               f'N× = how many times faster Sharplight is.</text>')
     y = y_top
     for start in range(0, len(panels), ncols):
         line = panels[start:start + ncols]
         for k, (col, cells) in enumerate(line):
             x0 = pad + k * (pw + gap)
             bx = x0 + gutter
-            better = "shorter bar = better" if col["better"] == "lower" else "longer bar = better"
+            better = "shorter bar = faster" if col["better"] == "lower" else "longer bar = faster"
             out.append(f'<text x="{x0:.1f}" y="{y + 14}" font-size="13" font-weight="700" fill="#191919">{esc(col["label"])}'
                        f'<tspan font-size="11" font-weight="400" fill="#666666">  {better}</tspan></text>')
             for j, (label, c) in enumerate(cells):

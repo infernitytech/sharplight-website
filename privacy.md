@@ -14,7 +14,7 @@ without it the page keeps saying "no cookies, no tracking", which is then true.{
 
 ### Verantwortlicher
 
-Infernity Technologies GmbH, Hohe Warte 34/1/3, 1190 Wien, Österreich, [{{ site.contact_email }}](mailto:{{ site.contact_email }}) (siehe [Impressum]({{ '/imprint/' | relative_url }})). Für alle Fragen zum Datenschutz erreichen Sie uns unter dieser Adresse.
+Aitive Technologies GmbH, Hohe Warte 34/1/3, 1190 Wien, Österreich, [{{ site.contact_email }}](mailto:{{ site.contact_email }}) (siehe [Impressum]({{ '/imprint/' | relative_url }})). Für alle Fragen zum Datenschutz erreichen Sie uns unter dieser Adresse.
 
 ### Aufruf dieser Website
 
@@ -77,7 +77,7 @@ Die Bereitstellung Ihrer Daten ist weder gesetzlich noch vertraglich vorgeschrie
 
 ### Controller
 
-Infernity Technologies GmbH, Hohe Warte 34/1/3, 1190 Vienna, Austria, [{{ site.contact_email }}](mailto:{{ site.contact_email }}) (see the [legal notice]({{ '/imprint/' | relative_url }})). Write to this address with any data protection question.
+Aitive Technologies GmbH, Hohe Warte 34/1/3, 1190 Vienna, Austria, [{{ site.contact_email }}](mailto:{{ site.contact_email }}) (see the [legal notice]({{ '/imprint/' | relative_url }})). Write to this address with any data protection question.
 
 ### Visiting this website
 

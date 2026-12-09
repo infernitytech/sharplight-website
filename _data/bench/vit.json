@@ -29,16 +29,16 @@
        "grid": {
         "cols": [
          {
-          "label": "Batch 1",
-          "better": "higher"
+          "label": "Latency, 1 image (ms)",
+          "better": "lower"
          },
          {
-          "label": "Batch 8",
-          "better": "higher"
+          "label": "Latency, 8 images at once (ms)",
+          "better": "lower"
          },
          {
-          "label": "Batch 32",
-          "better": "higher"
+          "label": "Latency, 32 images at once (ms)",
+          "better": "lower"
          }
         ],
         "rows": [
@@ -46,22 +46,22 @@
           "label": "CUDA (RTX PRO 6000)",
           "cells": [
            {
-            "ours": "1,086",
-            "other": "1,024",
+            "ours": "0.92",
+            "other": "0.98",
             "by": "TensorRT",
-            "x": "1.06×",
+            "x": "1.07×",
             "cls": "ahead"
            },
            {
-            "ours": "2,487",
-            "other": "2,084",
+            "ours": "3.22",
+            "other": "3.84",
             "by": "TensorRT",
             "x": "1.19×",
             "cls": "ahead"
            },
            {
-            "ours": "3,329",
-            "other": "2,392",
+            "ours": "9.61",
+            "other": "13.4",
             "by": "TensorRT",
             "x": "1.39×",
             "cls": "ahead"
@@ -73,15 +73,15 @@
           "cells": [
            null,
            {
-            "ours": "2,341",
-            "other": "2,084",
+            "ours": "3.42",
+            "other": "3.84",
             "by": "TensorRT",
             "x": "1.12×",
             "cls": "ahead"
            },
            {
-            "ours": "3,152",
-            "other": "2,392",
+            "ours": "10.2",
+            "other": "13.4",
             "by": "TensorRT",
             "x": "1.32×",
             "cls": "ahead"
@@ -92,24 +92,24 @@
           "label": "CPU (Ryzen 9 9950X)",
           "cells": [
            {
-            "ours": "43.1",
-            "other": "36.6",
+            "ours": "23.2",
+            "other": "27.3",
             "by": "ORT CPU EP",
             "x": "1.18×",
             "cls": "ahead"
            },
            {
-            "ours": "67.2",
-            "other": "42.3",
+            "ours": "119",
+            "other": "189",
             "by": "ORT CPU EP",
             "x": "1.59×",
             "cls": "ahead"
            },
            {
-            "ours": "63.4",
-            "other": "37.4",
+            "ours": "505",
+            "other": "855",
             "by": "ORT CPU EP",
-            "x": "1.70×",
+            "x": "1.69×",
             "cls": "ahead"
            }
           ]
@@ -120,8 +120,8 @@
            null,
            null,
            {
-            "ours": "105",
-            "other": "99.3",
+            "ours": "304",
+            "other": "322",
             "by": "ORT CoreML EP",
             "x": "1.06×",
             "cls": "ahead"
@@ -133,7 +133,7 @@
         "ahead": 9,
         "level": 0,
         "total": 15,
-        "unit": "images per second"
+        "unit": "latency in milliseconds"
        },
        "caption": "fp32",
        "complete": false,
@@ -152,16 +152,16 @@
        "grid": {
         "cols": [
          {
-          "label": "Batch 1",
-          "better": "higher"
+          "label": "Latency, 1 image (ms)",
+          "better": "lower"
          },
          {
-          "label": "Batch 8",
-          "better": "higher"
+          "label": "Latency, 8 images at once (ms)",
+          "better": "lower"
          },
          {
-          "label": "Batch 32",
-          "better": "higher"
+          "label": "Latency, 32 images at once (ms)",
+          "better": "lower"
          }
         ],
         "rows": [
@@ -169,22 +169,22 @@
           "label": "CPU (Ryzen 9 9950X)",
           "cells": [
            {
-            "ours": "48.6",
-            "other": "28.2",
+            "ours": "20.6",
+            "other": "35.5",
             "by": "ORT CPU EP",
             "x": "1.72×",
             "cls": "ahead"
            },
            {
-            "ours": "62.7",
-            "other": "34.7",
+            "ours": "128",
+            "other": "231",
             "by": "ORT CPU EP",
             "x": "1.81×",
             "cls": "ahead"
            },
            {
-            "ours": "48.4",
-            "other": "27.2",
+            "ours": "662",
+            "other": "1,176",
             "by": "ORT CPU EP",
             "x": "1.78×",
             "cls": "ahead"
@@ -195,8 +195,8 @@
           "label": "Metal (Apple M6)",
           "cells": [
            {
-            "ours": "189",
-            "other": "111",
+            "ours": "5.30",
+            "other": "9.02",
             "by": "ORT CoreML EP",
             "x": "1.70×",
             "cls": "ahead"
@@ -210,7 +210,7 @@
         "ahead": 4,
         "level": 0,
         "total": 15,
-        "unit": "images per second"
+        "unit": "latency in milliseconds"
        },
        "caption": "fp16",
        "complete": false,
@@ -229,16 +229,16 @@
        "grid": {
         "cols": [
          {
-          "label": "Batch 1",
-          "better": "higher"
+          "label": "Latency, 1 image (ms)",
+          "better": "lower"
          },
          {
-          "label": "Batch 8",
-          "better": "higher"
+          "label": "Latency, 8 images at once (ms)",
+          "better": "lower"
          },
          {
-          "label": "Batch 32",
-          "better": "higher"
+          "label": "Latency, 32 images at once (ms)",
+          "better": "lower"
          }
         ],
         "rows": [
@@ -246,22 +246,22 @@
           "label": "CPU (Ryzen 9 9950X)",
           "cells": [
            {
-            "ours": "36.6",
-            "other": "14.1",
+            "ours": "27.3",
+            "other": "71.2",
             "by": "ORT CPU EP",
             "x": "2.60×",
             "cls": "ahead"
            },
            {
-            "ours": "47.1",
-            "other": "32.0",
+            "ours": "170",
+            "other": "250",
             "by": "ORT CPU EP",
             "x": "1.47×",
             "cls": "ahead"
            },
            {
-            "ours": "32.3",
-            "other": "33.4",
+            "ours": "991",
+            "other": "957",
             "by": "ORT CPU EP",
             "x": "0.97×",
             "cls": "level"
@@ -272,24 +272,24 @@
           "label": "Metal (Apple M6)",
           "cells": [
            {
-            "ours": "124",
-            "other": "7.8",
+            "ours": "8.04",
+            "other": "128",
             "by": "ORT CoreML EP",
-            "x": "15.90×",
+            "x": "15.95×",
             "cls": "ahead"
            },
            {
-            "ours": "151",
-            "other": "19.9",
+            "ours": "53.0",
+            "other": "402",
             "by": "ORT CoreML EP",
-            "x": "7.59×",
+            "x": "7.58×",
             "cls": "ahead"
            },
            {
-            "ours": "158",
-            "other": "34.5",
+            "ours": "202",
+            "other": "928",
             "by": "ORT CoreML EP",
-            "x": "4.58×",
+            "x": "4.59×",
             "cls": "ahead"
            }
           ]
@@ -299,7 +299,7 @@
         "ahead": 5,
         "level": 1,
         "total": 15,
-        "unit": "images per second"
+        "unit": "latency in milliseconds"
        },
        "caption": "int8, static QDQ (calibrated)",
        "complete": false,
@@ -318,16 +318,16 @@
        "grid": {
         "cols": [
          {
-          "label": "Batch 1",
-          "better": "higher"
+          "label": "Latency, 1 image (ms)",
+          "better": "lower"
          },
          {
-          "label": "Batch 8",
-          "better": "higher"
+          "label": "Latency, 8 images at once (ms)",
+          "better": "lower"
          },
          {
-          "label": "Batch 32",
-          "better": "higher"
+          "label": "Latency, 32 images at once (ms)",
+          "better": "lower"
          }
         ],
         "rows": [
@@ -335,24 +335,24 @@
           "label": "CUDA (RTX PRO 6000)",
           "cells": [
            {
-            "ours": "484",
-            "other": "21.8",
+            "ours": "2.06",
+            "other": "45.8",
             "by": "ORT CUDA EP",
-            "x": "22.20×",
+            "x": "22.23×",
             "cls": "ahead"
            },
            {
-            "ours": "772",
-            "other": "43.5",
+            "ours": "10.4",
+            "other": "184",
             "by": "ORT CUDA EP",
-            "x": "17.75×",
+            "x": "17.72×",
             "cls": "ahead"
            },
            {
-            "ours": "842",
-            "other": "32.5",
+            "ours": "38.0",
+            "other": "984",
             "by": "ORT CUDA EP",
-            "x": "25.91×",
+            "x": "25.90×",
             "cls": "ahead"
            }
           ]
@@ -361,24 +361,24 @@
           "label": "Vulkan (RTX PRO 6000)",
           "cells": [
            {
-            "ours": "108",
-            "other": "21.8",
+            "ours": "9.28",
+            "other": "45.8",
             "by": "ORT CUDA EP",
-            "x": "4.95×",
+            "x": "4.93×",
             "cls": "ahead"
            },
            {
-            "ours": "121",
-            "other": "43.5",
+            "ours": "66.3",
+            "other": "184",
             "by": "ORT CUDA EP",
-            "x": "2.78×",
+            "x": "2.77×",
             "cls": "ahead"
            },
            {
-            "ours": "117",
-            "other": "32.5",
+            "ours": "274",
+            "other": "984",
             "by": "ORT CUDA EP",
-            "x": "3.60×",
+            "x": "3.59×",
             "cls": "ahead"
            }
           ]
@@ -387,24 +387,24 @@
           "label": "Metal (Apple M6)",
           "cells": [
            {
-            "ours": "167",
-            "other": "18.0",
+            "ours": "6.00",
+            "other": "55.6",
             "by": "ORT CoreML EP",
-            "x": "9.28×",
+            "x": "9.26×",
             "cls": "ahead"
            },
            {
-            "ours": "196",
-            "other": "23.4",
+            "ours": "40.8",
+            "other": "342",
             "by": "ORT CoreML EP",
-            "x": "8.38×",
+            "x": "8.37×",
             "cls": "ahead"
            },
            {
-            "ours": "193",
-            "other": "24.6",
+            "ours": "166",
+            "other": "1,301",
             "by": "ORT CoreML EP",
-            "x": "7.85×",
+            "x": "7.83×",
             "cls": "ahead"
            }
           ]
@@ -413,22 +413,22 @@
           "label": "CPU (Apple M6)",
           "cells": [
            {
-            "ours": "31.7",
-            "other": "29.8",
+            "ours": "31.6",
+            "other": "33.5",
             "by": "ORT CPU EP (M6)",
             "x": "1.06×",
             "cls": "ahead"
            },
            {
-            "ours": "33.0",
-            "other": "28.9",
+            "ours": "242",
+            "other": "277",
             "by": "ORT CPU EP (M6)",
             "x": "1.14×",
             "cls": "ahead"
            },
            {
-            "ours": "28.6",
-            "other": "29.8",
+            "ours": "1,119",
+            "other": "1,073",
             "by": "ORT CPU EP (M6)",
             "x": "0.96×",
             "cls": "level"
@@ -440,7 +440,7 @@
         "ahead": 11,
         "level": 1,
         "total": 15,
-        "unit": "images per second"
+        "unit": "latency in milliseconds"
        },
        "caption": "int8, dynamic (Hub file)",
        "complete": false,
@@ -472,16 +472,16 @@
        "grid": {
         "cols": [
          {
-          "label": "Batch 1",
-          "better": "higher"
+          "label": "Latency, 1 image (ms)",
+          "better": "lower"
          },
          {
-          "label": "Batch 8",
-          "better": "higher"
+          "label": "Latency, 8 images at once (ms)",
+          "better": "lower"
          },
          {
-          "label": "Batch 32",
-          "better": "higher"
+          "label": "Latency, 32 images at once (ms)",
+          "better": "lower"
          }
         ],
         "rows": [
@@ -489,22 +489,22 @@
           "label": "CUDA (RTX PRO 6000)",
           "cells": [
            {
-            "ours": "317",
-            "other": "300",
+            "ours": "3.16",
+            "other": "3.34",
             "by": "TensorRT",
             "x": "1.06×",
             "cls": "ahead"
            },
            {
-            "ours": "613",
-            "other": "499",
+            "ours": "13.0",
+            "other": "16.0",
             "by": "TensorRT",
             "x": "1.23×",
             "cls": "ahead"
            },
            {
-            "ours": "771",
-            "other": "505",
+            "ours": "41.5",
+            "other": "63.3",
             "by": "TensorRT",
             "x": "1.53×",
             "cls": "ahead"
@@ -515,22 +515,22 @@
           "label": "Vulkan (RTX PRO 6000)",
           "cells": [
            {
-            "ours": "290",
-            "other": "300",
+            "ours": "3.45",
+            "other": "3.34",
             "by": "TensorRT",
             "x": "0.97×",
             "cls": "level"
            },
            {
-            "ours": "591",
-            "other": "499",
+            "ours": "13.5",
+            "other": "16.0",
             "by": "TensorRT",
             "x": "1.18×",
             "cls": "ahead"
            },
            {
-            "ours": "717",
-            "other": "505",
+            "ours": "44.6",
+            "other": "63.3",
             "by": "TensorRT",
             "x": "1.42×",
             "cls": "ahead"
@@ -541,22 +541,22 @@
           "label": "CPU (Ryzen 9 9950X)",
           "cells": [
            {
-            "ours": "10.9",
-            "other": "6.6",
+            "ours": "92.0",
+            "other": "151",
             "by": "ORT CPU EP",
-            "x": "1.65×",
+            "x": "1.64×",
             "cls": "ahead"
            },
            {
-            "ours": "14.1",
-            "other": "8.2",
+            "ours": "569",
+            "other": "982",
             "by": "ORT CPU EP",
             "x": "1.72×",
             "cls": "ahead"
            },
            {
-            "ours": "13.2",
-            "other": "7.2",
+            "ours": "2,419",
+            "other": "4,436",
             "by": "ORT CPU EP",
             "x": "1.83×",
             "cls": "ahead"
@@ -569,8 +569,8 @@
            null,
            null,
            {
-            "ours": "24.8",
-            "other": "24.8",
+            "ours": "1,290",
+            "other": "1,293",
             "by": "ORT CoreML EP",
             "x": "1.00×",
             "cls": "level"
@@ -582,7 +582,7 @@
         "ahead": 8,
         "level": 2,
         "total": 14,
-        "unit": "images per second"
+        "unit": "latency in milliseconds"
        },
        "caption": "fp32",
        "complete": false,
@@ -601,16 +601,16 @@
        "grid": {
         "cols": [
          {
-          "label": "Batch 1",
-          "better": "higher"
+          "label": "Latency, 1 image (ms)",
+          "better": "lower"
          },
          {
-          "label": "Batch 8",
-          "better": "higher"
+          "label": "Latency, 8 images at once (ms)",
+          "better": "lower"
          },
          {
-          "label": "Batch 32",
-          "better": "higher"
+          "label": "Latency, 32 images at once (ms)",
+          "better": "lower"
          }
         ],
         "rows": [
@@ -618,24 +618,24 @@
           "label": "CPU (Ryzen 9 9950X)",
           "cells": [
            {
-            "ours": "11.2",
-            "other": "5.5",
+            "ours": "89.3",
+            "other": "180",
             "by": "ORT CPU EP",
-            "x": "2.04×",
+            "x": "2.02×",
             "cls": "ahead"
            },
            {
-            "ours": "14.7",
-            "other": "6.5",
+            "ours": "544",
+            "other": "1,239",
             "by": "ORT CPU EP",
-            "x": "2.26×",
+            "x": "2.28×",
             "cls": "ahead"
            },
            {
-            "ours": "10.7",
-            "other": "5.2",
+            "ours": "2,984",
+            "other": "6,104",
             "by": "ORT CPU EP",
-            "x": "2.06×",
+            "x": "2.05×",
             "cls": "ahead"
            }
           ]
@@ -646,10 +646,10 @@
            null,
            null,
            {
-            "ours": "36.4",
-            "other": "2.2",
+            "ours": "880",
+            "other": "14,380",
             "by": "ORT CoreML EP",
-            "x": "16.55×",
+            "x": "16.35×",
             "cls": "ahead"
            }
           ]
@@ -659,7 +659,7 @@
         "ahead": 4,
         "level": 0,
         "total": 15,
-        "unit": "images per second"
+        "unit": "latency in milliseconds"
        },
        "caption": "fp16",
        "complete": false,
@@ -678,16 +678,16 @@
        "grid": {
         "cols": [
          {
-          "label": "Batch 1",
-          "better": "higher"
+          "label": "Latency, 1 image (ms)",
+          "better": "lower"
          },
          {
-          "label": "Batch 8",
-          "better": "higher"
+          "label": "Latency, 8 images at once (ms)",
+          "better": "lower"
          },
          {
-          "label": "Batch 32",
-          "better": "higher"
+          "label": "Latency, 32 images at once (ms)",
+          "better": "lower"
          }
         ],
         "rows": [
@@ -697,8 +697,8 @@
            null,
            null,
            {
-            "ours": "738",
-            "other": "767",
+            "ours": "43.4",
+            "other": "41.7",
             "by": "TensorRT",
             "x": "0.96×",
             "cls": "level"
@@ -709,24 +709,24 @@
           "label": "CPU (Ryzen 9 9950X)",
           "cells": [
            {
-            "ours": "10.8",
-            "other": "3.4",
+            "ours": "92.8",
+            "other": "293",
             "by": "ORT CPU EP",
-            "x": "3.18×",
+            "x": "3.16×",
             "cls": "ahead"
            },
            {
-            "ours": "10.8",
-            "other": "7.3",
+            "ours": "742",
+            "other": "1,090",
             "by": "ORT CPU EP",
-            "x": "1.48×",
+            "x": "1.47×",
             "cls": "ahead"
            },
            {
-            "ours": "7.6",
-            "other": "7.3",
+            "ours": "4,219",
+            "other": "4,410",
             "by": "ORT CPU EP",
-            "x": "1.04×",
+            "x": "1.05×",
             "cls": "level"
            }
           ]
@@ -735,17 +735,17 @@
           "label": "Metal (Apple M6)",
           "cells": [
            {
-            "ours": "30.1",
-            "other": "2.2",
+            "ours": "33.2",
+            "other": "450",
             "by": "ORT CoreML EP",
-            "x": "13.68×",
+            "x": "13.55×",
             "cls": "ahead"
            },
            {
-            "ours": "37.1",
-            "other": "5.6",
+            "ours": "215",
+            "other": "1,421",
             "by": "ORT CoreML EP",
-            "x": "6.63×",
+            "x": "6.60×",
             "cls": "ahead"
            },
            null
@@ -755,10 +755,10 @@
           "label": "CPU (Apple M6)",
           "cells": [
            {
-            "ours": "5.1",
-            "other": "5.2",
+            "ours": "197",
+            "other": "194",
             "by": "ORT CPU EP (M6)",
-            "x": "0.98×",
+            "x": "0.99×",
             "cls": "level"
            },
            null,
@@ -770,7 +770,7 @@
         "ahead": 4,
         "level": 3,
         "total": 14,
-        "unit": "images per second"
+        "unit": "latency in milliseconds"
        },
        "caption": "int8, static QDQ (calibrated)",
        "complete": false,
@@ -789,16 +789,16 @@
        "grid": {
         "cols": [
          {
-          "label": "Batch 1",
-          "better": "higher"
+          "label": "Latency, 1 image (ms)",
+          "better": "lower"
          },
          {
-          "label": "Batch 8",
-          "better": "higher"
+          "label": "Latency, 8 images at once (ms)",
+          "better": "lower"
          },
          {
-          "label": "Batch 32",
-          "better": "higher"
+          "label": "Latency, 32 images at once (ms)",
+          "better": "lower"
          }
         ],
         "rows": [
@@ -806,24 +806,24 @@
           "label": "CUDA (RTX PRO 6000)",
           "cells": [
            {
-            "ours": "157",
-            "other": "7.2",
+            "ours": "6.35",
+            "other": "138",
             "by": "ORT CUDA EP",
-            "x": "21.81×",
+            "x": "21.76×",
             "cls": "ahead"
            },
            {
-            "ours": "217",
-            "other": "13.3",
+            "ours": "36.8",
+            "other": "601",
             "by": "ORT CUDA EP",
-            "x": "16.32×",
+            "x": "16.34×",
             "cls": "ahead"
            },
            {
             "ours": "179",
-            "other": "11.3",
+            "other": "2,837",
             "by": "ORT CUDA EP",
-            "x": "15.84×",
+            "x": "15.83×",
             "cls": "ahead"
            }
           ]
@@ -832,22 +832,22 @@
           "label": "Vulkan (RTX PRO 6000)",
           "cells": [
            {
-            "ours": "32.2",
-            "other": "7.2",
+            "ours": "31.0",
+            "other": "138",
             "by": "ORT CUDA EP",
-            "x": "4.47×",
+            "x": "4.46×",
             "cls": "ahead"
            },
            {
-            "ours": "34.9",
-            "other": "13.3",
+            "ours": "229",
+            "other": "601",
             "by": "ORT CUDA EP",
-            "x": "2.62×",
+            "x": "2.63×",
             "cls": "ahead"
            },
            {
-            "ours": "21.6",
-            "other": "11.3",
+            "ours": "1,483",
+            "other": "2,837",
             "by": "ORT CUDA EP",
             "x": "1.91×",
             "cls": "ahead"
@@ -858,17 +858,17 @@
           "label": "Metal (Apple M6)",
           "cells": [
            {
-            "ours": "42.4",
-            "other": "4.6",
+            "ours": "23.6",
+            "other": "217",
             "by": "ORT CoreML EP",
-            "x": "9.22×",
+            "x": "9.21×",
             "cls": "ahead"
            },
            {
-            "ours": "50.4",
-            "other": "5.6",
+            "ours": "159",
+            "other": "1,431",
             "by": "ORT CoreML EP",
-            "x": "9.00×",
+            "x": "9.02×",
             "cls": "ahead"
            },
            null
@@ -879,7 +879,7 @@
         "ahead": 8,
         "level": 0,
         "total": 14,
-        "unit": "images per second"
+        "unit": "latency in milliseconds"
        },
        "caption": "int8, dynamic (Hub file)",
        "complete": false,

@@ -2,92 +2,92 @@
 <title>DINOv2 ViT-L/14 (facebook/dinov2-large), fp32</title>
 <rect width="996" height="378" rx="8" fill="#ffffff" stroke="#d8d8d8"/>
 <text x="16" y="24" font-size="15" font-weight="700" fill="#191919">DINOv2 ViT-L/14 (facebook/dinov2-large), fp32</text>
-<text x="16" y="43" fill="#666666">Images per second. Comparisons where Sharplight is ahead of or level with (within 5 %) the fastest other engine.</text>
+<text x="16" y="43" fill="#666666">Latency in milliseconds. Comparisons where Sharplight is ahead of or level with (within 5 %) the fastest other engine.</text>
 <rect x="16" y="58" width="14" height="10" rx="2" fill="#257de0"/><text x="36" y="67" fill="#191919">Sharplight</text>
 <rect x="122.0" y="58" width="14" height="10" rx="2" fill="#ec4647"/><text x="142.0" y="67" fill="#191919">ONNX Runtime (ORT)</text>
 <rect x="279.2" y="58" width="14" height="10" rx="2" fill="#008a17"/><text x="299.2" y="67" fill="#191919">TensorRT</text>
-<text x="380.4" y="67" font-size="11" fill="#666666">Each pair: Sharplight and the fastest other engine, bars scaled within the pair. N× = Sharplight's advantage.</text>
-<text x="16.0" y="102" font-size="13" font-weight="700" fill="#191919">Batch 1<tspan font-size="11" font-weight="400" fill="#666666">  longer bar = better</tspan></text>
+<text x="380.4" y="67" font-size="11" fill="#666666">Each pair: Sharplight and the fastest other engine, bars scaled within the pair. N× = how many times faster Sharplight is.</text>
+<text x="16.0" y="102" font-size="13" font-weight="700" fill="#191919">Latency, 1 image (ms)<tspan font-size="11" font-weight="400" fill="#666666">  shorter bar = faster</tspan></text>
 <line x1="109.2" y1="133" x2="109.2" y2="167" stroke="#bbbbbb"/>
 <text x="16.0" y="128" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA (RTX PRO 6000)</text>
 <text x="101.2" y="146" text-anchor="end" fill="#191919">Sharplight</text>
-<g><path d="M109.2 135H213.3Q217.3 135 217.3 139.0V145.0Q217.3 149 213.3 149H109.2Z" fill="#257de0"/><title>CUDA (RTX PRO 6000), Batch 1: Sharplight 317</title></g>
-<text x="222.3" y="146" font-size="11" font-weight="700" fill="#191919">317<tspan dx="8" font-weight="700" fill="#191919">1.06×</tspan></text>
+<g><path d="M109.2 135H207.5Q211.5 135 211.5 139.0V145.0Q211.5 149 207.5 149H109.2Z" fill="#257de0"/><title>CUDA (RTX PRO 6000), Latency, 1 image (ms): Sharplight 3.16</title></g>
+<text x="216.5" y="146" font-size="11" font-weight="700" fill="#191919">3.16<tspan dx="8" font-weight="700" fill="#191919">1.06×</tspan></text>
 <text x="101.2" y="162" text-anchor="end" fill="#191919">TensorRT</text>
-<g><path d="M109.2 151H207.5Q211.5 151 211.5 155.0V161.0Q211.5 165 207.5 165H109.2Z" fill="#008a17"/><title>CUDA (RTX PRO 6000), Batch 1: TensorRT 300</title></g>
-<text x="216.5" y="162" font-size="11" font-weight="400" fill="#191919">300</text>
+<g><path d="M109.2 151H213.3Q217.3 151 217.3 155.0V161.0Q217.3 165 213.3 165H109.2Z" fill="#008a17"/><title>CUDA (RTX PRO 6000), Latency, 1 image (ms): TensorRT 3.34</title></g>
+<text x="222.3" y="162" font-size="11" font-weight="400" fill="#191919">3.34</text>
 <line x1="109.2" y1="195" x2="109.2" y2="229" stroke="#bbbbbb"/>
 <text x="16.0" y="190" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">Vulkan (RTX PRO 6000)</text>
 <text x="101.2" y="208" text-anchor="end" fill="#191919">Sharplight</text>
-<g><path d="M109.2 197H209.7Q213.7 197 213.7 201.0V207.0Q213.7 211 209.7 211H109.2Z" fill="#257de0"/><title>Vulkan (RTX PRO 6000), Batch 1: Sharplight 290</title></g>
-<text x="218.7" y="208" font-size="11" font-weight="700" fill="#191919">290<tspan dx="8" font-weight="400" fill="#666666">0.97×</tspan></text>
+<g><path d="M109.2 197H213.3Q217.3 197 217.3 201.0V207.0Q217.3 211 213.3 211H109.2Z" fill="#257de0"/><title>Vulkan (RTX PRO 6000), Latency, 1 image (ms): Sharplight 3.45</title></g>
+<text x="222.3" y="208" font-size="11" font-weight="700" fill="#191919">3.45<tspan dx="8" font-weight="400" fill="#666666">0.97×</tspan></text>
 <text x="101.2" y="224" text-anchor="end" fill="#191919">TensorRT</text>
-<g><path d="M109.2 213H213.3Q217.3 213 217.3 217.0V223.0Q217.3 227 213.3 227H109.2Z" fill="#008a17"/><title>Vulkan (RTX PRO 6000), Batch 1: TensorRT 300</title></g>
-<text x="222.3" y="224" font-size="11" font-weight="400" fill="#191919">300</text>
+<g><path d="M109.2 213H209.9Q213.9 213 213.9 217.0V223.0Q213.9 227 209.9 227H109.2Z" fill="#008a17"/><title>Vulkan (RTX PRO 6000), Latency, 1 image (ms): TensorRT 3.34</title></g>
+<text x="218.9" y="224" font-size="11" font-weight="400" fill="#191919">3.34</text>
 <line x1="109.2" y1="257" x2="109.2" y2="291" stroke="#bbbbbb"/>
 <text x="16.0" y="252" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CPU (Ryzen 9 9950X)</text>
 <text x="101.2" y="270" text-anchor="end" fill="#191919">Sharplight</text>
-<g><path d="M109.2 259H213.3Q217.3 259 217.3 263.0V269.0Q217.3 273 213.3 273H109.2Z" fill="#257de0"/><title>CPU (Ryzen 9 9950X), Batch 1: Sharplight 10.9</title></g>
-<text x="222.3" y="270" font-size="11" font-weight="700" fill="#191919">10.9<tspan dx="8" font-weight="700" fill="#191919">1.65×</tspan></text>
+<g><path d="M109.2 259H171.1Q175.1 259 175.1 263.0V269.0Q175.1 273 171.1 273H109.2Z" fill="#257de0"/><title>CPU (Ryzen 9 9950X), Latency, 1 image (ms): Sharplight 92.0</title></g>
+<text x="180.1" y="270" font-size="11" font-weight="700" fill="#191919">92.0<tspan dx="8" font-weight="700" fill="#191919">1.64×</tspan></text>
 <text x="101.2" y="286" text-anchor="end" fill="#191919">ORT CPU EP</text>
-<g><path d="M109.2 275H170.7Q174.7 275 174.7 279.0V285.0Q174.7 289 170.7 289H109.2Z" fill="#ec4647"/><title>CPU (Ryzen 9 9950X), Batch 1: ORT CPU EP 6.6</title></g>
-<text x="179.7" y="286" font-size="11" font-weight="400" fill="#191919">6.6</text>
-<text x="345.3" y="102" font-size="13" font-weight="700" fill="#191919">Batch 8<tspan font-size="11" font-weight="400" fill="#666666">  longer bar = better</tspan></text>
+<g><path d="M109.2 275H213.3Q217.3 275 217.3 279.0V285.0Q217.3 289 213.3 289H109.2Z" fill="#ec4647"/><title>CPU (Ryzen 9 9950X), Latency, 1 image (ms): ORT CPU EP 151</title></g>
+<text x="222.3" y="286" font-size="11" font-weight="400" fill="#191919">151</text>
+<text x="345.3" y="102" font-size="13" font-weight="700" fill="#191919">Latency, 8 images at once (ms)<tspan font-size="11" font-weight="400" fill="#666666">  shorter bar = faster</tspan></text>
 <line x1="438.5" y1="133" x2="438.5" y2="167" stroke="#bbbbbb"/>
 <text x="345.3" y="128" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA (RTX PRO 6000)</text>
 <text x="430.5" y="146" text-anchor="end" fill="#191919">Sharplight</text>
-<g><path d="M438.5 135H542.7Q546.7 135 546.7 139.0V145.0Q546.7 149 542.7 149H438.5Z" fill="#257de0"/><title>CUDA (RTX PRO 6000), Batch 8: Sharplight 613</title></g>
-<text x="551.7" y="146" font-size="11" font-weight="700" fill="#191919">613<tspan dx="8" font-weight="700" fill="#191919">1.23×</tspan></text>
+<g><path d="M438.5 135H522.4Q526.4 135 526.4 139.0V145.0Q526.4 149 522.4 149H438.5Z" fill="#257de0"/><title>CUDA (RTX PRO 6000), Latency, 8 images at once (ms): Sharplight 13.0</title></g>
+<text x="531.4" y="146" font-size="11" font-weight="700" fill="#191919">13.0<tspan dx="8" font-weight="700" fill="#191919">1.23×</tspan></text>
 <text x="430.5" y="162" text-anchor="end" fill="#191919">TensorRT</text>
-<g><path d="M438.5 151H522.6Q526.6 151 526.6 155.0V161.0Q526.6 165 522.6 165H438.5Z" fill="#008a17"/><title>CUDA (RTX PRO 6000), Batch 8: TensorRT 499</title></g>
-<text x="531.6" y="162" font-size="11" font-weight="400" fill="#191919">499</text>
+<g><path d="M438.5 151H542.7Q546.7 151 546.7 155.0V161.0Q546.7 165 542.7 165H438.5Z" fill="#008a17"/><title>CUDA (RTX PRO 6000), Latency, 8 images at once (ms): TensorRT 16.0</title></g>
+<text x="551.7" y="162" font-size="11" font-weight="400" fill="#191919">16.0</text>
 <line x1="438.5" y1="195" x2="438.5" y2="229" stroke="#bbbbbb"/>
 <text x="345.3" y="190" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">Vulkan (RTX PRO 6000)</text>
 <text x="430.5" y="208" text-anchor="end" fill="#191919">Sharplight</text>
-<g><path d="M438.5 197H542.7Q546.7 197 546.7 201.0V207.0Q546.7 211 542.7 211H438.5Z" fill="#257de0"/><title>Vulkan (RTX PRO 6000), Batch 8: Sharplight 591</title></g>
-<text x="551.7" y="208" font-size="11" font-weight="700" fill="#191919">591<tspan dx="8" font-weight="700" fill="#191919">1.18×</tspan></text>
+<g><path d="M438.5 197H525.8Q529.8 197 529.8 201.0V207.0Q529.8 211 525.8 211H438.5Z" fill="#257de0"/><title>Vulkan (RTX PRO 6000), Latency, 8 images at once (ms): Sharplight 13.5</title></g>
+<text x="534.8" y="208" font-size="11" font-weight="700" fill="#191919">13.5<tspan dx="8" font-weight="700" fill="#191919">1.18×</tspan></text>
 <text x="430.5" y="224" text-anchor="end" fill="#191919">TensorRT</text>
-<g><path d="M438.5 213H525.8Q529.8 213 529.8 217.0V223.0Q529.8 227 525.8 227H438.5Z" fill="#008a17"/><title>Vulkan (RTX PRO 6000), Batch 8: TensorRT 499</title></g>
-<text x="534.8" y="224" font-size="11" font-weight="400" fill="#191919">499</text>
+<g><path d="M438.5 213H542.7Q546.7 213 546.7 217.0V223.0Q546.7 227 542.7 227H438.5Z" fill="#008a17"/><title>Vulkan (RTX PRO 6000), Latency, 8 images at once (ms): TensorRT 16.0</title></g>
+<text x="551.7" y="224" font-size="11" font-weight="400" fill="#191919">16.0</text>
 <line x1="438.5" y1="257" x2="438.5" y2="291" stroke="#bbbbbb"/>
 <text x="345.3" y="252" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CPU (Ryzen 9 9950X)</text>
 <text x="430.5" y="270" text-anchor="end" fill="#191919">Sharplight</text>
-<g><path d="M438.5 259H542.7Q546.7 259 546.7 263.0V269.0Q546.7 273 542.7 273H438.5Z" fill="#257de0"/><title>CPU (Ryzen 9 9950X), Batch 8: Sharplight 14.1</title></g>
-<text x="551.7" y="270" font-size="11" font-weight="700" fill="#191919">14.1<tspan dx="8" font-weight="700" fill="#191919">1.72×</tspan></text>
+<g><path d="M438.5 259H497.2Q501.2 259 501.2 263.0V269.0Q501.2 273 497.2 273H438.5Z" fill="#257de0"/><title>CPU (Ryzen 9 9950X), Latency, 8 images at once (ms): Sharplight 569</title></g>
+<text x="506.2" y="270" font-size="11" font-weight="700" fill="#191919">569<tspan dx="8" font-weight="700" fill="#191919">1.72×</tspan></text>
 <text x="430.5" y="286" text-anchor="end" fill="#191919">ORT CPU EP</text>
-<g><path d="M438.5 275H497.4Q501.4 275 501.4 279.0V285.0Q501.4 289 497.4 289H438.5Z" fill="#ec4647"/><title>CPU (Ryzen 9 9950X), Batch 8: ORT CPU EP 8.2</title></g>
-<text x="506.4" y="286" font-size="11" font-weight="400" fill="#191919">8.2</text>
-<text x="674.7" y="102" font-size="13" font-weight="700" fill="#191919">Batch 32<tspan font-size="11" font-weight="400" fill="#666666">  longer bar = better</tspan></text>
+<g><path d="M438.5 275H542.7Q546.7 275 546.7 279.0V285.0Q546.7 289 542.7 289H438.5Z" fill="#ec4647"/><title>CPU (Ryzen 9 9950X), Latency, 8 images at once (ms): ORT CPU EP 982</title></g>
+<text x="551.7" y="286" font-size="11" font-weight="400" fill="#191919">982</text>
+<text x="674.7" y="102" font-size="13" font-weight="700" fill="#191919">Latency, 32 images at once (ms)<tspan font-size="11" font-weight="400" fill="#666666">  shorter bar = faster</tspan></text>
 <line x1="767.9" y1="133" x2="767.9" y2="167" stroke="#bbbbbb"/>
 <text x="674.7" y="128" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CUDA (RTX PRO 6000)</text>
 <text x="759.9" y="146" text-anchor="end" fill="#191919">Sharplight</text>
-<g><path d="M767.9 135H872.0Q876.0 135 876.0 139.0V145.0Q876.0 149 872.0 149H767.9Z" fill="#257de0"/><title>CUDA (RTX PRO 6000), Batch 32: Sharplight 771</title></g>
-<text x="881.0" y="146" font-size="11" font-weight="700" fill="#191919">771<tspan dx="8" font-weight="700" fill="#191919">1.53×</tspan></text>
+<g><path d="M767.9 135H834.8Q838.8 135 838.8 139.0V145.0Q838.8 149 834.8 149H767.9Z" fill="#257de0"/><title>CUDA (RTX PRO 6000), Latency, 32 images at once (ms): Sharplight 41.5</title></g>
+<text x="843.8" y="146" font-size="11" font-weight="700" fill="#191919">41.5<tspan dx="8" font-weight="700" fill="#191919">1.53×</tspan></text>
 <text x="759.9" y="162" text-anchor="end" fill="#191919">TensorRT</text>
-<g><path d="M767.9 151H834.7Q838.7 151 838.7 155.0V161.0Q838.7 165 834.7 165H767.9Z" fill="#008a17"/><title>CUDA (RTX PRO 6000), Batch 32: TensorRT 505</title></g>
-<text x="843.7" y="162" font-size="11" font-weight="400" fill="#191919">505</text>
+<g><path d="M767.9 151H872.0Q876.0 151 876.0 155.0V161.0Q876.0 165 872.0 165H767.9Z" fill="#008a17"/><title>CUDA (RTX PRO 6000), Latency, 32 images at once (ms): TensorRT 63.3</title></g>
+<text x="881.0" y="162" font-size="11" font-weight="400" fill="#191919">63.3</text>
 <line x1="767.9" y1="195" x2="767.9" y2="229" stroke="#bbbbbb"/>
 <text x="674.7" y="190" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">Vulkan (RTX PRO 6000)</text>
 <text x="759.9" y="208" text-anchor="end" fill="#191919">Sharplight</text>
-<g><path d="M767.9 197H872.0Q876.0 197 876.0 201.0V207.0Q876.0 211 872.0 211H767.9Z" fill="#257de0"/><title>Vulkan (RTX PRO 6000), Batch 32: Sharplight 717</title></g>
-<text x="881.0" y="208" font-size="11" font-weight="700" fill="#191919">717<tspan dx="8" font-weight="700" fill="#191919">1.42×</tspan></text>
+<g><path d="M767.9 197H840.1Q844.1 197 844.1 201.0V207.0Q844.1 211 840.1 211H767.9Z" fill="#257de0"/><title>Vulkan (RTX PRO 6000), Latency, 32 images at once (ms): Sharplight 44.6</title></g>
+<text x="849.1" y="208" font-size="11" font-weight="700" fill="#191919">44.6<tspan dx="8" font-weight="700" fill="#191919">1.42×</tspan></text>
 <text x="759.9" y="224" text-anchor="end" fill="#191919">TensorRT</text>
-<g><path d="M767.9 213H840.0Q844.0 213 844.0 217.0V223.0Q844.0 227 840.0 227H767.9Z" fill="#008a17"/><title>Vulkan (RTX PRO 6000), Batch 32: TensorRT 505</title></g>
-<text x="849.0" y="224" font-size="11" font-weight="400" fill="#191919">505</text>
+<g><path d="M767.9 213H872.0Q876.0 213 876.0 217.0V223.0Q876.0 227 872.0 227H767.9Z" fill="#008a17"/><title>Vulkan (RTX PRO 6000), Latency, 32 images at once (ms): TensorRT 63.3</title></g>
+<text x="881.0" y="224" font-size="11" font-weight="400" fill="#191919">63.3</text>
 <line x1="767.9" y1="257" x2="767.9" y2="291" stroke="#bbbbbb"/>
 <text x="674.7" y="252" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">CPU (Ryzen 9 9950X)</text>
 <text x="759.9" y="270" text-anchor="end" fill="#191919">Sharplight</text>
-<g><path d="M767.9 259H872.0Q876.0 259 876.0 263.0V269.0Q876.0 273 872.0 273H767.9Z" fill="#257de0"/><title>CPU (Ryzen 9 9950X), Batch 32: Sharplight 13.2</title></g>
-<text x="881.0" y="270" font-size="11" font-weight="700" fill="#191919">13.2<tspan dx="8" font-weight="700" fill="#191919">1.83×</tspan></text>
+<g><path d="M767.9 259H822.8Q826.8 259 826.8 263.0V269.0Q826.8 273 822.8 273H767.9Z" fill="#257de0"/><title>CPU (Ryzen 9 9950X), Latency, 32 images at once (ms): Sharplight 2,419</title></g>
+<text x="831.8" y="270" font-size="11" font-weight="700" fill="#191919">2,419<tspan dx="8" font-weight="700" fill="#191919">1.83×</tspan></text>
 <text x="759.9" y="286" text-anchor="end" fill="#191919">ORT CPU EP</text>
-<g><path d="M767.9 275H822.8Q826.8 275 826.8 279.0V285.0Q826.8 289 822.8 289H767.9Z" fill="#ec4647"/><title>CPU (Ryzen 9 9950X), Batch 32: ORT CPU EP 7.2</title></g>
-<text x="831.8" y="286" font-size="11" font-weight="400" fill="#191919">7.2</text>
+<g><path d="M767.9 275H872.0Q876.0 275 876.0 279.0V285.0Q876.0 289 872.0 289H767.9Z" fill="#ec4647"/><title>CPU (Ryzen 9 9950X), Latency, 32 images at once (ms): ORT CPU EP 4,436</title></g>
+<text x="881.0" y="286" font-size="11" font-weight="400" fill="#191919">4,436</text>
 <line x1="767.9" y1="319" x2="767.9" y2="353" stroke="#bbbbbb"/>
 <text x="674.7" y="314" font-size="12" font-weight="700" fill="#333333" stroke="#ffffff" stroke-width="4" paint-order="stroke">Metal (Apple M6)</text>
 <text x="759.9" y="332" text-anchor="end" fill="#191919">Sharplight</text>
-<g><path d="M767.9 321H872.0Q876.0 321 876.0 325.0V331.0Q876.0 335 872.0 335H767.9Z" fill="#257de0"/><title>Metal (Apple M6), Batch 32: Sharplight 24.8</title></g>
-<text x="881.0" y="332" font-size="11" font-weight="700" fill="#191919">24.8<tspan dx="8" font-weight="400" fill="#666666">1.00×</tspan></text>
+<g><path d="M767.9 321H871.7Q875.7 321 875.7 325.0V331.0Q875.7 335 871.7 335H767.9Z" fill="#257de0"/><title>Metal (Apple M6), Latency, 32 images at once (ms): Sharplight 1,290</title></g>
+<text x="880.7" y="332" font-size="11" font-weight="700" fill="#191919">1,290<tspan dx="8" font-weight="400" fill="#666666">1.00×</tspan></text>
 <text x="759.9" y="348" text-anchor="end" fill="#191919">ORT CoreML EP</text>
-<g><path d="M767.9 337H872.0Q876.0 337 876.0 341.0V347.0Q876.0 351 872.0 351H767.9Z" fill="#ec4647"/><title>Metal (Apple M6), Batch 32: ORT CoreML EP 24.8</title></g>
-<text x="881.0" y="348" font-size="11" font-weight="400" fill="#191919">24.8</text>
+<g><path d="M767.9 337H872.0Q876.0 337 876.0 341.0V347.0Q876.0 351 872.0 351H767.9Z" fill="#ec4647"/><title>Metal (Apple M6), Latency, 32 images at once (ms): ORT CoreML EP 1,293</title></g>
+<text x="881.0" y="348" font-size="11" font-weight="400" fill="#191919">1,293</text>
 </svg>
