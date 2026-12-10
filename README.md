@@ -44,7 +44,7 @@ changes. Report keys:
 | key | engine report | shown |
 |---|---|---|
 | `llm_bars` | #1444 bar charts of the LLM matrix (Gemma 4 E4B, Qwen3.8-27B; CUDA / Vulkan / Metal) | section "Language models, one request at a time", the teaser's chart |
-| `serving` | #1945 many requests at once (with the cells re-run in #2288) | section "Many requests at once" |
+| `serving` | #1945 many requests at once (with the cells re-run in #2288 and #2828) | section "Many requests at once" |
 | `vit` | #1493 ONNX vision transformers against ONNX Runtime / TensorRT (#1491's matrix plus the Mac mini) | section "ONNX models", "Vision transformers" |
 | `onnx` | #2439 summary: its table of the broad ONNX set (§99.5) against ONNX Runtime's CUDA / TensorRT EPs | section "ONNX models", "More ONNX models" |
 

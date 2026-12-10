@@ -7,7 +7,7 @@
    "name": "Results",
    "id": "results",
    "notes": [
-    "Sharplight (defaults) against the best other engine of the same file and backend: **145 won, 31 level, 8 lost** of 184 cells (won / lost = at least 5 % better / worse, level in between; against vLLM 105 / 28 / 5 of 138). The #1452 targets: at or above 0.95x in **40 of 40** throughput cells (closed loop and 8K prompts) and within 1.5x in **144 of 144** TTFT p50 / ITL p99 cells (closed loop, Poisson, 8K prompts)."
+    "Sharplight (defaults) against the best other engine of the same file and backend: **156 won, 22 level, 6 lost** of 184 cells (won / lost = at least 5 % better / worse, level in between; against vLLM 116 / 19 / 3 of 138). The #1452 targets: at or above 0.95x in **39 of 40** throughput cells (closed loop and 8K prompts) and within 1.5x in **144 of 144** TTFT p50 / ITL p99 cells (closed loop, Poisson, 8K prompts)."
    ],
    "hardware": null,
    "groups": [
@@ -40,17 +40,17 @@
           "label": "CUDA: 1 user",
           "cells": [
            {
-            "ours": "46.9",
-            "other": "47.4",
+            "ours": "47.5",
+            "other": "45.5",
             "by": "vLLM",
-            "x": "0.99×",
+            "x": "1.04×",
             "cls": "level"
            },
            {
-            "ours": "138",
-            "other": "149",
+            "ours": "149",
+            "other": "159",
             "by": "vLLM",
-            "x": "1.08×",
+            "x": "1.07×",
             "cls": "ahead"
            }
           ]
@@ -59,17 +59,17 @@
           "label": "CUDA: 4 users at once",
           "cells": [
            {
-            "ours": "184",
-            "other": "161",
+            "ours": "177",
+            "other": "155",
             "by": "vLLM",
             "x": "1.14×",
             "cls": "ahead"
            },
            {
-            "ours": "456",
-            "other": "556",
+            "ours": "443",
+            "other": "608",
             "by": "vLLM",
-            "x": "1.22×",
+            "x": "1.37×",
             "cls": "ahead"
            }
           ]
@@ -78,17 +78,17 @@
           "label": "CUDA: 16 users at once",
           "cells": [
            {
-            "ours": "489",
-            "other": "484",
+            "ours": "468",
+            "other": "464",
             "by": "vLLM",
             "x": "1.01×",
             "cls": "level"
            },
            {
-            "ours": "1,200",
-            "other": "1,640",
+            "ours": "1,311",
+            "other": "1,787",
             "by": "vLLM",
-            "x": "1.37×",
+            "x": "1.36×",
             "cls": "ahead"
            }
           ]
@@ -97,17 +97,30 @@
           "label": "CUDA: 64 users at once",
           "cells": [
            {
-            "ours": "891",
-            "other": "877",
+            "ours": "857",
+            "other": "837",
             "by": "vLLM",
             "x": "1.02×",
             "cls": "level"
            },
            {
-            "ours": "858",
-            "other": "3,214",
+            "ours": "1,191",
+            "other": "3,482",
             "by": "vLLM",
-            "x": "3.75×",
+            "x": "2.92×",
+            "cls": "ahead"
+           }
+          ]
+         },
+         {
+          "label": "CUDA: 1 user, arriving at random",
+          "cells": [
+           null,
+           {
+            "ours": "4,939",
+            "other": "5,401",
+            "by": "vLLM",
+            "x": "1.09×",
             "cls": "ahead"
            }
           ]
@@ -117,10 +130,10 @@
           "cells": [
            null,
            {
-            "ours": "155",
-            "other": "193",
+            "ours": "167",
+            "other": "207",
             "by": "vLLM",
-            "x": "1.25×",
+            "x": "1.24×",
             "cls": "ahead"
            }
           ]
@@ -130,10 +143,10 @@
           "cells": [
            null,
            {
-            "ours": "191",
-            "other": "205",
+            "ours": "205",
+            "other": "227",
             "by": "vLLM",
-            "x": "1.07×",
+            "x": "1.11×",
             "cls": "ahead"
            }
           ]
@@ -143,11 +156,11 @@
           "cells": [
            null,
            {
-            "ours": "181",
-            "other": "233",
+            "ours": "246",
+            "other": "258",
             "by": "vLLM",
-            "x": "1.29×",
-            "cls": "ahead"
+            "x": "1.05×",
+            "cls": "level"
            }
           ]
          },
@@ -155,39 +168,39 @@
           "label": "CUDA: 16 users at once, long prompts",
           "cells": [
            {
-            "ours": "162",
-            "other": "158",
+            "ours": "155",
+            "other": "150",
             "by": "vLLM",
             "x": "1.03×",
             "cls": "level"
            },
            {
-            "ours": "1,496",
-            "other": "3,538",
+            "ours": "1,637",
+            "other": "3,737",
             "by": "vLLM",
-            "x": "2.36×",
+            "x": "2.28×",
             "cls": "ahead"
            }
           ]
          }
         ],
-        "shown": 13,
+        "shown": 14,
         "ahead": 9,
-        "level": 4,
+        "level": 5,
         "total": 14,
         "unit": ""
        },
        "caption": null,
-       "complete": false,
+       "complete": true,
        "generated": true,
        "width": 996,
-       "height": 626
+       "height": 688
       }
      ],
      "cells": {
-      "shown": 13,
+      "shown": 14,
       "ahead": 9,
-      "level": 4,
+      "level": 5,
       "total": 14
      }
     },
@@ -220,18 +233,18 @@
           "label": "CUDA: 1 user",
           "cells": [
            {
-            "ours": "64.0",
-            "other": "61.9",
+            "ours": "63.5",
+            "other": "59.2",
             "by": "vLLM",
-            "x": "1.03×",
-            "cls": "level"
+            "x": "1.07×",
+            "cls": "ahead"
            },
            {
-            "ours": "107",
-            "other": "105",
+            "ours": "106",
+            "other": "113",
             "by": "vLLM",
-            "x": "0.98×",
-            "cls": "level"
+            "x": "1.07×",
+            "cls": "ahead"
            }
           ]
          },
@@ -239,17 +252,17 @@
           "label": "CUDA: 4 users at once",
           "cells": [
            {
-            "ours": "211",
-            "other": "211",
+            "ours": "226",
+            "other": "202",
             "by": "vLLM",
-            "x": "1.00×",
-            "cls": "level"
+            "x": "1.12×",
+            "cls": "ahead"
            },
            {
-            "ours": "327",
-            "other": "383",
+            "ours": "335",
+            "other": "413",
             "by": "vLLM",
-            "x": "1.17×",
+            "x": "1.23×",
             "cls": "ahead"
            }
           ]
@@ -258,17 +271,17 @@
           "label": "CUDA: 16 users at once",
           "cells": [
            {
-            "ours": "638",
-            "other": "658",
+            "ours": "606",
+            "other": "614",
             "by": "vLLM",
-            "x": "0.97×",
+            "x": "0.99×",
             "cls": "level"
            },
            {
-            "ours": "904",
-            "other": "1,184",
+            "ours": "956",
+            "other": "1,281",
             "by": "vLLM",
-            "x": "1.31×",
+            "x": "1.34×",
             "cls": "ahead"
            }
           ]
@@ -277,17 +290,17 @@
           "label": "CUDA: 64 users at once",
           "cells": [
            {
-            "ours": "1,102",
-            "other": "1,154",
+            "ours": "1,067",
+            "other": "1,098",
             "by": "vLLM",
-            "x": "0.95×",
+            "x": "0.97×",
             "cls": "level"
            },
            {
-            "ours": "660",
-            "other": "2,425",
+            "ours": "674",
+            "other": "2,549",
             "by": "vLLM",
-            "x": "3.67×",
+            "x": "3.78×",
             "cls": "ahead"
            }
           ]
@@ -297,10 +310,10 @@
           "cells": [
            null,
            {
-            "ours": "3,963",
-            "other": "6,581",
+            "ours": "3,845",
+            "other": "4,084",
             "by": "vLLM",
-            "x": "1.66×",
+            "x": "1.06×",
             "cls": "ahead"
            }
           ]
@@ -311,23 +324,23 @@
            null,
            {
             "ours": "122",
-            "other": "142",
+            "other": "146",
             "by": "vLLM",
-            "x": "1.16×",
+            "x": "1.20×",
             "cls": "ahead"
            }
           ]
          },
          {
-          "label": "CUDA: 64 users at once, arriving at random",
+          "label": "CUDA: 16 users at once, arriving at random",
           "cells": [
            null,
            {
-            "ours": "135",
-            "other": "159",
+            "ours": "152",
+            "other": "152",
             "by": "vLLM",
-            "x": "1.18×",
-            "cls": "ahead"
+            "x": "1.00×",
+            "cls": "level"
            }
           ]
          },
@@ -335,15 +348,15 @@
           "label": "CUDA: 16 users at once, long prompts",
           "cells": [
            {
-            "ours": "205",
-            "other": "215",
+            "ours": "201",
+            "other": "204",
             "by": "vLLM",
-            "x": "0.95×",
+            "x": "0.99×",
             "cls": "level"
            },
            {
-            "ours": "1,201",
-            "other": "2,657",
+            "ours": "1,281",
+            "other": "2,829",
             "by": "vLLM",
             "x": "2.21×",
             "cls": "ahead"
@@ -352,8 +365,8 @@
          }
         ],
         "shown": 13,
-        "ahead": 7,
-        "level": 6,
+        "ahead": 9,
+        "level": 4,
         "total": 14,
         "unit": ""
        },
@@ -366,8 +379,8 @@
      ],
      "cells": {
       "shown": 13,
-      "ahead": 7,
-      "level": 6,
+      "ahead": 9,
+      "level": 4,
       "total": 14
      }
     },
@@ -400,17 +413,17 @@
           "label": "CUDA: 1 user",
           "cells": [
            {
-            "ours": "75.1",
-            "other": "68.3",
+            "ours": "72.9",
+            "other": "65.7",
             "by": "vLLM",
-            "x": "1.10×",
+            "x": "1.11×",
             "cls": "ahead"
            },
            {
-            "ours": "241",
-            "other": "234",
+            "ours": "242",
+            "other": "246",
             "by": "vLLM",
-            "x": "0.97×",
+            "x": "1.02×",
             "cls": "level"
            }
           ]
@@ -419,17 +432,17 @@
           "label": "CUDA: 4 users at once",
           "cells": [
            {
-            "ours": "208",
-            "other": "208",
+            "ours": "213",
+            "other": "200",
             "by": "vLLM",
-            "x": "1.00×",
-            "cls": "level"
+            "x": "1.06×",
+            "cls": "ahead"
            },
            {
-            "ours": "738",
-            "other": "918",
+            "ours": "694",
+            "other": "961",
             "by": "vLLM",
-            "x": "1.24×",
+            "x": "1.38×",
             "cls": "ahead"
            }
           ]
@@ -437,18 +450,12 @@
          {
           "label": "CUDA: 16 users at once",
           "cells": [
+           null,
            {
-            "ours": "471",
-            "other": "490",
+            "ours": "1,967",
+            "other": "3,376",
             "by": "vLLM",
-            "x": "0.96×",
-            "cls": "level"
-           },
-           {
-            "ours": "1,951",
-            "other": "3,201",
-            "by": "vLLM",
-            "x": "1.64×",
+            "x": "1.72×",
             "cls": "ahead"
            }
           ]
@@ -457,17 +464,17 @@
           "label": "CUDA: 64 users at once",
           "cells": [
            {
-            "ours": "660",
-            "other": "679",
+            "ours": "664",
+            "other": "650",
             "by": "vLLM",
-            "x": "0.97×",
+            "x": "1.02×",
             "cls": "level"
            },
            {
-            "ours": "1,404",
-            "other": "5,497",
+            "ours": "1,861",
+            "other": "5,764",
             "by": "vLLM",
-            "x": "3.92×",
+            "x": "3.10×",
             "cls": "ahead"
            }
           ]
@@ -477,10 +484,10 @@
           "cells": [
            null,
            {
-            "ours": "3,502",
-            "other": "3,745",
+            "ours": "3,491",
+            "other": "3,855",
             "by": "vLLM",
-            "x": "1.07×",
+            "x": "1.10×",
             "cls": "ahead"
            }
           ]
@@ -490,10 +497,10 @@
           "cells": [
            null,
            {
-            "ours": "240",
-            "other": "265",
+            "ours": "244",
+            "other": "282",
             "by": "vLLM",
-            "x": "1.10×",
+            "x": "1.16×",
             "cls": "ahead"
            }
           ]
@@ -503,11 +510,11 @@
           "cells": [
            null,
            {
-            "ours": "288",
-            "other": "297",
+            "ours": "275",
+            "other": "314",
             "by": "vLLM",
-            "x": "1.03×",
-            "cls": "level"
+            "x": "1.14×",
+            "cls": "ahead"
            }
           ]
          },
@@ -516,11 +523,11 @@
           "cells": [
            null,
            {
-            "ours": "259",
-            "other": "317",
+            "ours": "338",
+            "other": "338",
             "by": "vLLM",
-            "x": "1.22×",
-            "cls": "ahead"
+            "x": "1.00×",
+            "cls": "level"
            }
           ]
          },
@@ -528,39 +535,39 @@
           "label": "CUDA: 16 users at once, long prompts",
           "cells": [
            {
-            "ours": "114",
-            "other": "113",
+            "ours": "113",
+            "other": "108",
             "by": "vLLM",
-            "x": "1.01×",
+            "x": "1.05×",
             "cls": "level"
            },
            {
-            "ours": "2,380",
-            "other": "5,755",
+            "ours": "2,486",
+            "other": "6,037",
             "by": "vLLM",
-            "x": "2.42×",
+            "x": "2.43×",
             "cls": "ahead"
            }
           ]
          }
         ],
-        "shown": 14,
-        "ahead": 8,
-        "level": 6,
+        "shown": 13,
+        "ahead": 9,
+        "level": 4,
         "total": 14,
         "unit": ""
        },
        "caption": null,
-       "complete": true,
+       "complete": false,
        "generated": true,
        "width": 996,
        "height": 688
       }
      ],
      "cells": {
-      "shown": 14,
-      "ahead": 8,
-      "level": 6,
+      "shown": 13,
+      "ahead": 9,
+      "level": 4,
       "total": 14
      }
     },
@@ -933,15 +940,15 @@
           "label": "CUDA: 1 user",
           "cells": [
            {
-            "ours": "226",
-            "other": "180",
+            "ours": "223",
+            "other": "172",
             "by": "vLLM",
-            "x": "1.26×",
+            "x": "1.30×",
             "cls": "ahead"
            },
            {
-            "ours": "22.5",
-            "other": "31.3",
+            "ours": "23.4",
+            "other": "32.6",
             "by": "vLLM",
             "x": "1.39×",
             "cls": "ahead"
@@ -952,17 +959,17 @@
           "label": "CUDA: 4 users at once",
           "cells": [
            {
-            "ours": "797",
-            "other": "665",
+            "ours": "770",
+            "other": "634",
             "by": "vLLM",
-            "x": "1.20×",
+            "x": "1.21×",
             "cls": "ahead"
            },
            {
-            "ours": "50.8",
-            "other": "101",
+            "ours": "52.0",
+            "other": "110",
             "by": "vLLM",
-            "x": "1.99×",
+            "x": "2.12×",
             "cls": "ahead"
            }
           ]
@@ -971,17 +978,17 @@
           "label": "CUDA: 16 users at once",
           "cells": [
            {
-            "ours": "2,381",
-            "other": "2,022",
+            "ours": "2,291",
+            "other": "1,939",
             "by": "vLLM",
             "x": "1.18×",
             "cls": "ahead"
            },
            {
-            "ours": "174",
-            "other": "305",
+            "ours": "187",
+            "other": "326",
             "by": "vLLM",
-            "x": "1.75×",
+            "x": "1.74×",
             "cls": "ahead"
            }
           ]
@@ -1010,10 +1017,10 @@
           "cells": [
            null,
            {
-            "ours": "2,863",
-            "other": "2,878",
+            "ours": "2,838",
+            "other": "2,968",
             "by": "vLLM",
-            "x": "1.01×",
+            "x": "1.05×",
             "cls": "level"
            }
           ]
@@ -1023,10 +1030,10 @@
           "cells": [
            null,
            {
-            "ours": "80.9",
-            "other": "125",
+            "ours": "61.6",
+            "other": "81.5",
             "by": "vLLM",
-            "x": "1.55×",
+            "x": "1.32×",
             "cls": "ahead"
            }
           ]
@@ -1036,10 +1043,10 @@
           "cells": [
            null,
            {
-            "ours": "31.1",
-            "other": "47.1",
+            "ours": "34.1",
+            "other": "46.4",
             "by": "vLLM",
-            "x": "1.51×",
+            "x": "1.36×",
             "cls": "ahead"
            }
           ]
@@ -1126,17 +1133,17 @@
           "label": "CUDA: 1 user",
           "cells": [
            {
-            "ours": "246",
-            "other": "200",
+            "ours": "244",
+            "other": "193",
             "by": "vLLM",
-            "x": "1.23×",
+            "x": "1.26×",
             "cls": "ahead"
            },
            {
-            "ours": "20.2",
-            "other": "31.2",
+            "ours": "19.7",
+            "other": "26.6",
             "by": "vLLM",
-            "x": "1.54×",
+            "x": "1.35×",
             "cls": "ahead"
            }
           ]
@@ -1145,17 +1152,17 @@
           "label": "CUDA: 4 users at once",
           "cells": [
            {
-            "ours": "801",
-            "other": "752",
+            "ours": "842",
+            "other": "726",
             "by": "vLLM",
-            "x": "1.07×",
+            "x": "1.16×",
             "cls": "ahead"
            },
            {
-            "ours": "50.3",
-            "other": "79.9",
+            "ours": "46.4",
+            "other": "77.7",
             "by": "vLLM",
-            "x": "1.59×",
+            "x": "1.67×",
             "cls": "ahead"
            }
           ]
@@ -1491,8 +1498,8 @@
    "hardware_short": null,
    "cells": {
     "shown": 110,
-    "ahead": 92,
-    "level": 18,
+    "ahead": 95,
+    "level": 15,
     "total": 112
    }
   }
@@ -1504,17 +1511,17 @@
  "hardware_short": null,
  "cells": {
   "shown": 110,
-  "ahead": 92,
-  "level": 18,
+  "ahead": 95,
+  "level": 15,
   "total": 112
  },
  "key": "serving",
  "source": {
   "issue": "1945",
-  "commit": "29538f3677e18703ce8d7ada446923e014f4a3f7",
-  "short": "29538f367",
-  "committed": "2026-12-08",
-  "url": "https://github.com/infernitytech/sharplight/blob/29538f3677e18703ce8d7ada446923e014f4a3f7/docs/benchmarks/1945.md",
+  "commit": "8ae1d4100faf55e7133e3ffc701935fec156973e",
+  "short": "8ae1d4100",
+  "committed": "2026-12-10",
+  "url": "https://github.com/infernitytech/sharplight/blob/8ae1d4100faf55e7133e3ffc701935fec156973e/docs/benchmarks/1945.md",
   "path": "docs/benchmarks/1945.md"
  }
 }
