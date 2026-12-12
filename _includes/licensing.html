@@ -40,7 +40,7 @@ Q79); behaviour: assets/js/licensing.js (server.md lists it in `scripts`). The e
 
 <section class="section section-alt" id="editions" aria-labelledby="editions-title"><div class="wrap">
   <h2 id="editions-title">Start free, grow into Standard or Enterprise</h2>
-  <p class="lead">Every edition runs the same software. Community is free and needs no license file. Paid editions differ in size, scale-out and support, not in sign-in: Active Directory, Kerberos and SAML come with every paid edition at no extra charge.</p>
+  <p class="lead">Every edition runs the same software. Community is free and needs no license file. Paid editions differ in size, scale-out and support. Community and Standard sign in with passwords and with Google, GitLab.com or Microsoft personal accounts; Active Directory / LDAP, Kerberos, SAML and single sign-on with Microsoft Entra ID, Okta or any other OpenID Connect provider come with Enterprise.</p>
   <div class="table-scroll"><table class="table compare editions">
     <thead><tr><th scope="col"></th><th scope="col">Community</th><th scope="col">Standard</th><th scope="col">Enterprise</th></tr></thead>
     <tbody>
@@ -50,7 +50,7 @@ Q79); behaviour: assets/js/licensing.js (server.md lists it in `scripts`). The e
       <tr><th scope="row">Users</th><td>{{ L.community.users }}</td><td>Up to {% include count.html n=L.standard.users %}</td><td>Unlimited</td></tr>
       <tr><th scope="row">Knowledge documents</th><td>Up to {% include count.html n=L.documents.community %}</td><td>Up to {% include count.html n=L.documents.standard %}</td><td>Unlimited</td></tr>
       <tr><th scope="row">Models and APIs</th><td colspan="3">All model kinds, OpenAI- and Anthropic-compatible endpoints, chat in the browser, tools and MCP with approval, the signed model feed, quotas, usage records, metrics and the audit log, in every edition</td></tr>
-      <tr><th scope="row">Sign-in</th><td>Passwords, OpenID Connect</td><td>Also AD / LDAP, Kerberos, SAML, MFA</td><td>Also AD / LDAP, Kerberos, SAML, MFA</td></tr>
+      <tr><th scope="row">Sign-in</th><td>Passwords with MFA; Google, GitLab.com and Microsoft personal accounts (OpenID Connect)</td><td>Passwords with MFA; Google, GitLab.com and Microsoft personal accounts (OpenID Connect)</td><td>Also AD / LDAP, Kerberos, SAML and any OpenID Connect provider, such as Microsoft Entra ID, Okta or Keycloak</td></tr>
       <tr><th scope="row">Organization</th><td>One account</td><td>One account, unlimited spaces</td><td>Unlimited accounts, for groups and service providers</td></tr>
       <tr><th scope="row">Cluster</th><td>Single node</td><td>Placement, replicas, failover, rolling upgrades at one site</td><td>Also several sites and a redundant control plane</td></tr>
       <tr><th scope="row">Planned modules</th><td>No</td><td>No</td><td>Agents and models split across nodes included <span class="badge">planned</span></td></tr>

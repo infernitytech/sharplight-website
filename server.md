@@ -54,7 +54,7 @@ closing:
     </div>
     <div class="benefit">
       <h3>Built for organizations</h3>
-      <p>Isolated spaces per department or client. Sign-in through Active Directory / LDAP, Kerberos, OpenID Connect or SAML with multi-factor authentication. Roles, API keys, quotas, usage records and an audit log.</p>
+      <p>Isolated spaces per department or client. Sign-in with passwords and multi-factor authentication or with Google, GitLab.com and Microsoft personal accounts; Enterprise adds Active Directory / LDAP, Kerberos, SAML and any OpenID Connect provider such as Microsoft Entra ID. Roles, API keys, quotas, usage records and an audit log.</p>
     </div>
     <div class="benefit">
       <h3>Help from the people who build it</h3>
